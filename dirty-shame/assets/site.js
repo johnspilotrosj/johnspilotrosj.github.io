@@ -1,6 +1,6 @@
 // The Dirty Shame Saloon & Restaurant: concept site effects (shared by every page)
 // Lenis (smooth scroll) · anime.js (neon power-on, split text, map route draw, show-date flips)
-// Motion (scroll-linked ridge parallax, in-view reveals, menu scroll-spy)
+// Motion (in-view reveals, menu scroll-spy). The hero background (sky, ridges, saloon) stays still.
 // Every block checks that its element is on the current page.
 
 const root = document.documentElement;
@@ -91,7 +91,7 @@ if (neon) {
   neonChars = $$('.char', neon);
 }
 
-// Power-on: letters stutter on one after another, then one letter keeps a loose wire.
+// Power-on: letters stutter on one after another once, then the sign stays lit.
 function neonPowerOn() {
   if (!neonChars.length) return;
   neonChars.forEach((c) => c.classList.add('is-off'));
@@ -100,15 +100,6 @@ function neonPowerOn() {
     const flick = [0, 60, 110, 190, 240];
     flick.forEach((t, k) => setTimeout(() => c.classList.toggle('is-off', k % 2 === 1), base + t));
   });
-  const done = 260 + neonChars.length * 95 + 320;
-  const looseAt = Number(neon.dataset.neonLoose || 0); // which letter has the loose wire
-  const loose = neonChars[Math.min(looseAt, neonChars.length - 1)];
-  const buzz = () => {
-    const pattern = [0, 70, 120, 200];
-    pattern.forEach((t, k) => setTimeout(() => loose.classList.toggle('is-off', k % 2 === 0), t));
-    setTimeout(buzz, 3800 + Math.random() * 4200);
-  };
-  setTimeout(buzz, done + 1800);
 }
 
 /* ------------------------------------------------------------------
@@ -146,19 +137,8 @@ function startEffects(anime, motion, Lenis) {
   const lenis = new Lenis({ autoRaf: true, lerp: 0.11, anchors: true });
   window.__lenis = lenis;
 
-  /* Hero: ridges, barn and moon drift at different depths as you scroll */
+  /* Hero: the background stays put; only the words ease back as you scroll on */
   if (hero) {
-    const layers = [
-      ['[data-depth="far"]', 60],
-      ['[data-depth="mid"]', 34],
-      ['[data-depth="near"]', 12],
-    ];
-    layers.forEach(([sel, px]) => {
-      const el = $(sel, hero);
-      if (el) scroll(animate(el, { y: [0, px] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
-    });
-    const moon = $('.moon', hero);
-    if (moon) scroll(animate(moon, { y: [0, 120] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
     const copy = $('.hero-inner', hero);
     if (copy) scroll(animate(copy, { y: [0, -60], opacity: [1, 0.2] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
   }

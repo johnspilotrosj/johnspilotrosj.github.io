@@ -1,6 +1,6 @@
 // Triangle Tavern ("The T"): concept site effects (shared by every page)
-// Lenis (smooth scroll) · anime.js (triangle draws in, balls rack up, title words rise)
-// Motion (scroll-linked "break" of the rack, 9-ball roll, in-view reveals)
+// Lenis (smooth scroll) · anime.js (title words rise, the rack draws in and the balls drop on the felt)
+// Motion (in-view reveals, hero copy easing away on scroll). The hero background itself stays still.
 // Every block checks that its element is on the current page.
 
 const root = document.documentElement;
@@ -65,81 +65,7 @@ if (ticker) {
 }
 
 /* ------------------------------------------------------------------
-   2. Neon "the T": letters stutter on, then one letter keeps a loose wire
------------------------------------------------------------------- */
-const neon = $('[data-neon]');
-let neonChars = [];
-if (neon) {
-  const label = neon.textContent.trim();
-  neon.setAttribute('aria-label', label);
-  neon.textContent = '';
-  [...label].forEach((ch) => {
-    if (ch === ' ') { neon.append(' '); return; }
-    const s = document.createElement('span');
-    s.className = 'char';
-    s.setAttribute('aria-hidden', 'true');
-    s.textContent = ch;
-    neon.append(s);
-  });
-  neonChars = $$('.char', neon);
-}
-function neonPowerOn() {
-  if (!neonChars.length) return;
-  neonChars.forEach((c) => c.classList.add('is-off'));
-  neonChars.forEach((c, i) => {
-    const base = 1500 + i * 140;
-    [0, 70, 130, 220, 300].forEach((t, k) => setTimeout(() => c.classList.toggle('is-off', k % 2 === 1), base + t));
-  });
-  const loose = neonChars[neonChars.length - 1]; // the T itself
-  const buzz = () => {
-    [0, 80, 140, 230].forEach((t, k) => setTimeout(() => loose.classList.toggle('is-off', k % 2 === 0), t));
-    setTimeout(buzz, 4200 + Math.random() * 5000);
-  };
-  setTimeout(buzz, 4200);
-}
-
-/* ------------------------------------------------------------------
-   3. Snow outside (canvas, no library). "It may be snowing and blowing..."
------------------------------------------------------------------- */
-function startSnow(canvas) {
-  const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, dpr = 1, flakes = [], running = true, wind = 0;
-  const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round(Math.min(140, (w * h) / 9000));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: .6 + Math.random() * 2.1,
-      vy: .35 + Math.random() * .9, sway: Math.random() * Math.PI * 2, a: .25 + Math.random() * .6,
-    }));
-  };
-  resize();
-  addEventListener('resize', resize);
-  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(tick); }).observe(canvas);
-  let t = 0;
-  function tick() {
-    if (!running) return;
-    t += 0.008;
-    wind = Math.sin(t) * .6 + .5;
-    ctx.clearRect(0, 0, w, h);
-    for (const f of flakes) {
-      f.sway += 0.02;
-      f.x += Math.sin(f.sway) * .35 + wind * f.r * .35;
-      f.y += f.vy * (0.7 + f.r * .25);
-      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-      if (f.x > w + 4) f.x = -4;
-      ctx.globalAlpha = f.a;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = '#eaf4ff'; ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
-
-/* ------------------------------------------------------------------
-   4. Effects: Lenis + anime.js + Motion
+   2. Effects: Lenis + anime.js + Motion
 ------------------------------------------------------------------ */
 function showStatic() {
   root.classList.remove('fx');
@@ -150,8 +76,6 @@ if (reduce || capture) {
   showStatic();
 } else {
   root.classList.add('fx');
-  $$('[data-snow]').forEach(startSnow);
-  neonPowerOn();
   const t0 = performance.now();
   try {
     const [anime, motion, lenisMod] = await Promise.all([
@@ -182,40 +106,23 @@ function startEffects(anime, motion, Lenis, intro = true) {
     aAnimate(split.words, { y: ['110%', '0%'], duration: 900, delay: stagger(70, { start: 120 }), ease: 'outExpo' });
   }
 
-  /* Hero rack: the brass triangle draws itself, then the balls drop into the rack */
-  const tri = $('[data-tri]');
-  const drops = $$('.ball-drop');
-  if (tri && intro) {
+  /* Hero copy eases back as you scroll on (the building behind it stays put) */
+  const hero = $('.hero');
+  const copy = hero && $('.hero-copy', hero);
+  if (copy) scroll(animate(copy, { y: [0, -40], opacity: [1, 0.35] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
+
+  /* Pool section: when the felt comes into view, the brass rack draws itself and the balls drop in */
+  const rack = $('.felt .rack');
+  if (rack) {
+    const tri = $('[data-tri]', rack);
+    const drops = $$('.ball-drop', rack);
     const [drawable] = createDrawable(tri);
     drawable.setAttribute('draw', '0 0');
-    aAnimate(drawable, { draw: ['0 0', '0 1'], duration: 1300, delay: 250, ease: 'inOutQuad' });
-  }
-  if (drops.length && intro) {
     drops.forEach((d) => { d.style.opacity = '0'; });
-    aAnimate(drops, {
-      y: [-240, 0], opacity: [0, 1], duration: 900,
-      delay: stagger(55, { start: 700 }), ease: 'outBounce',
-    });
-  }
-
-  /* Scroll the hero away and the rack breaks: every ball rolls off on its own line */
-  const hero = $('.hero');
-  if (hero) {
-    $$('.ball-spread', hero).forEach((b) => {
-      const bx = Number(b.dataset.bx), by = Number(b.dataset.by), spin = Number(b.dataset.spin);
-      scroll(animate(b, { x: [0, bx], y: [0, by], rotate: [0, spin] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
-    });
-    const copy = $('.hero-copy', hero);
-    if (copy) scroll(animate(copy, { y: [0, -50], opacity: [1, 0.25] }, { ease: 'linear' }), { target: hero, offset: ['start start', 'end start'] });
-  }
-
-  /* Pool section: the 9 ball rolls as you scroll past, the cue draws back */
-  const felt = $('.felt');
-  if (felt) {
-    const nine = $('.nine-ball', felt);
-    const cue = $('.cue', felt);
-    if (nine) scroll(animate(nine, { rotate: [-40, 200], x: [-60, 50] }, { ease: 'linear' }), { target: felt, offset: ['start end', 'end start'] });
-    if (cue) scroll(animate(cue, { x: [60, -30] }, { ease: 'linear' }), { target: felt, offset: ['start end', 'end start'] });
+    inView(rack, () => {
+      aAnimate(drawable, { draw: ['0 0', '0 1'], duration: 1100, ease: 'inOutQuad' });
+      aAnimate(drops, { y: [-200, 0], opacity: [0, 1], duration: 850, delay: stagger(50, { start: 450 }), ease: 'outBounce' });
+    }, { amount: 0.45 });
   }
 
   /* Section reveals */
