@@ -101,7 +101,8 @@ function neonPowerOn() {
     flick.forEach((t, k) => setTimeout(() => c.classList.toggle('is-off', k % 2 === 1), base + t));
   });
   const done = 260 + neonChars.length * 95 + 320;
-  const loose = neonChars[Math.min(6, neonChars.length - 1)]; // the "S" in Shame
+  const looseAt = Number(neon.dataset.neonLoose || 0); // which letter has the loose wire
+  const loose = neonChars[Math.min(looseAt, neonChars.length - 1)];
   const buzz = () => {
     const pattern = [0, 70, 120, 200];
     pattern.forEach((t, k) => setTimeout(() => loose.classList.toggle('is-off', k % 2 === 0), t));
