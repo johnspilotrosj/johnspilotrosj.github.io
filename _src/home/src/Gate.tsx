@@ -5,6 +5,7 @@ const SITES = [
   { href: '/mccall-accounting/', label: 'McCall Accounting & Tax' },
   { href: '/faithroyrealty/', label: 'Faith Roy Real Estate' },
   { href: '/dirty-shame/', label: 'The Dirty Shame Saloon' },
+  { href: '/triangle-tavern/', label: 'Triangle Tavern' },
 ];
 /* The first clip spilotrosrealty.com's hero plays. */
 const VIDEO = 'https://videos.pexels.com/video-files/4761059/4761059-hd_1920_1080_30fps.mp4';
