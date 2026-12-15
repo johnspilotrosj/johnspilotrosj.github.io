@@ -72,7 +72,7 @@ p { margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name { font-family: var(--serif); font-size: 1.45rem; }
-.brand-sub { font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.brand-sub { font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: 1; }
 .nav { display: flex; gap: 26px; }
 .nav a { text-decoration: none; font-size: .95rem; opacity: .88; position: relative; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease-out); }
@@ -181,6 +181,7 @@ legend { padding: 0; margin-bottom: 14px; color: var(--wheat-deep); }
 .form-status { min-height: 1.2em; color: var(--muted); text-transform: none; letter-spacing: .02em; font-size: .8rem; }
 .form-status.ok { color: #3f6b3a; }
 .form-status.bad { color: #b4533a; }
+.hv-note { margin: 14px 0 0; font-size: .82rem; line-height: 1.5; color: var(--muted); }
 
 /* Prairie towns */
 .prairie { background: var(--paper-2); overflow: hidden; }
