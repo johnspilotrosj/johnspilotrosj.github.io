@@ -466,3 +466,33 @@ h1, h2, h3 { margin: 0; font-family: var(--f-head); font-weight: 600; text-trans
 .scene .pole-small { fill: var(--ink); font: 600 7.4px var(--f-head); letter-spacing: .12em; }
 .scene .pole-red { fill: var(--barn); font-size: 8.4px; }
 .hours-note { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+
+/* ---------- Hero photo: the real saloon in Crouch ---------- */
+.hero { background: var(--night); }
+.hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%;
+  filter: saturate(1.1) contrast(1.06) brightness(.86);
+}
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 13, 11, .82) 0%, rgba(18, 13, 11, .2) 24%, rgba(18, 13, 11, 0) 40%),
+    linear-gradient(90deg, rgba(18, 13, 11, .08) 0%, rgba(18, 13, 11, .28) 36%, rgba(18, 13, 11, .8) 56%, rgba(18, 13, 11, .88) 100%),
+    linear-gradient(0deg, var(--night) 0%, rgba(18, 13, 11, 0) 16%);
+}
+.photo-credit { position: absolute; right: var(--gutter); bottom: 14px; z-index: 1; margin: 0; font: 500 .68rem/1.3 var(--f-head); letter-spacing: .08em; color: rgba(242, 231, 213, .55); }
+@media (min-width: 1001px) {
+  .hero-inner { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); padding-bottom: clamp(70px, 10vh, 120px); }
+  .hero-inner > * { grid-column: 2; }
+  .hero--page .hero-inner { padding-bottom: clamp(60px, 9vh, 100px); }
+}
+@media (max-width: 1000px) {
+  .hero { background: linear-gradient(180deg, #1a1614 0%, var(--night) 100%); }
+  .hero-photo { top: auto; height: min(70%, 640px); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+  .hero-photo img { object-position: 10% 100%; }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(18, 13, 11, .7) 0%, rgba(18, 13, 11, .35) 40%, rgba(18, 13, 11, .1) 62%, rgba(18, 13, 11, .2) 85%, var(--night) 100%); }
+  .hero-inner { padding-bottom: clamp(250px, 38vh, 380px); }
+  .hero--page .hero-inner { padding-bottom: clamp(200px, 30vh, 300px); }
+  .photo-credit { left: var(--gutter); right: auto; }
+}
