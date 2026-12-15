@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
-/* The McCall Accounting & Tax concept site, hosted on spilo.xyz. */
-const MCCALL = '/mccall-accounting/';
+/* Client concept sites hosted on spilo.xyz. Every one gets its own button here. */
+const SITES = [
+  { href: '/mccall-accounting/', label: 'McCall Accounting & Tax' },
+  { href: '/faithroyrealty/', label: 'Faith Roy Real Estate' },
+];
 /* The first clip spilotrosrealty.com's hero plays. */
 const VIDEO = 'https://videos.pexels.com/video-files/4761059/4761059-hd_1920_1080_30fps.mp4';
 
 /**
- * What every visitor sees: the hero video over the whole screen, the
- * McCall Accounting & Tax button, and nothing of spilo.xyz. The owner link
+ * What every visitor sees: the hero video over the whole screen, one
+ * button per client concept site, and nothing of spilo.xyz. The owner link
  * opens the password sign in; nothing else of the site renders until it
  * succeeds.
  *
@@ -33,13 +36,13 @@ export default function Gate({ still, hideButtons = false, onOwner }: { still: b
     return () => window.removeEventListener('pageshow', onShow);
   }, []);
 
-  function enter(e: MouseEvent<HTMLAnchorElement>) {
+  function enter(e: MouseEvent<HTMLAnchorElement>, href: string) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     if (leaving) return;
-    if (still) { window.location.href = MCCALL; return; }
+    if (still) { window.location.href = href; return; }
     setLeaving(true);
-    window.setTimeout(() => { window.location.href = MCCALL; }, VIDEO_OUT);
+    window.setTimeout(() => { window.location.href = href; }, VIDEO_OUT);
   }
 
   return (
@@ -64,9 +67,13 @@ export default function Gate({ still, hideButtons = false, onOwner }: { still: b
         className={`relative grid h-full place-items-center px-5 transition-opacity ease-out ${leaving || hideButtons ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       >
         <div className="flex flex-col items-center gap-5">
-          <a href={MCCALL} onClick={enter} className="gate-btn">
-            McCall Accounting &amp; Tax <span aria-hidden="true">→</span>
-          </a>
+          <div className="flex flex-col items-stretch gap-3">
+            {SITES.map((site) => (
+              <a key={site.href} href={site.href} onClick={(e) => enter(e, site.href)} className="gate-btn">
+                {site.label} <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
           <button
             type="button"
             onClick={onOwner}

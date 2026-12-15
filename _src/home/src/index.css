@@ -73,7 +73,7 @@ body {
     radial-gradient(90% 70% at 20% 75%, oklch(0.22 0.012 250 / 0.5), transparent 60%);
 }
 .gate-btn {
-  display: inline-flex; align-items: center; gap: 0.55em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;
   padding: 0.95em 1.7em; border: 1px solid #ffffff73; border-radius: 3px;
   background: #ffffff1f; color: #fff;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
