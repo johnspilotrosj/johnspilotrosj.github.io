@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
-const REALTY = 'https://spilotrosrealty.com/';
-/* The first clip spilotrosrealty.com's hero plays, so the hand-off is the same picture. */
+/* The McCall Accounting & Tax concept site, hosted on spilo.xyz. */
+const MCCALL = '/mccall-accounting/';
+/* The first clip spilotrosrealty.com's hero plays. */
 const VIDEO = 'https://videos.pexels.com/video-files/4761059/4761059-hd_1920_1080_30fps.mp4';
 
 /**
- * What every visitor sees: spilotrosrealty.com's hero video over the whole
- * screen, "enter site", and nothing of spilo.xyz. The owner link opens the
- * password sign in; nothing else of the site renders until it succeeds.
+ * What every visitor sees: the hero video over the whole screen, the
+ * McCall Accounting & Tax button, and nothing of spilo.xyz. The owner link
+ * opens the password sign in; nothing else of the site renders until it
+ * succeeds.
  *
- * Entering dips to the realty hero's own first frame (its charcoal under
- * the same scrim): the buttons fade, then the video, and only then does
- * the browser leave. The realty page opens on that same frame and brings
- * its video up, so the hand-off reads as one fade instead of a cut.
+ * Leaving dips to charcoal: the buttons fade, then the video, and only then
+ * does the browser go, so the hand-off reads as one fade instead of a cut.
  */
 const BUTTONS_OUT = 350;
 const VIDEO_OUT = 800;
@@ -37,9 +37,9 @@ export default function Gate({ still, hideButtons = false, onOwner }: { still: b
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     if (leaving) return;
-    if (still) { window.location.href = REALTY; return; }
+    if (still) { window.location.href = MCCALL; return; }
     setLeaving(true);
-    window.setTimeout(() => { window.location.href = REALTY; }, VIDEO_OUT);
+    window.setTimeout(() => { window.location.href = MCCALL; }, VIDEO_OUT);
   }
 
   return (
@@ -64,8 +64,8 @@ export default function Gate({ still, hideButtons = false, onOwner }: { still: b
         className={`relative grid h-full place-items-center px-5 transition-opacity ease-out ${leaving || hideButtons ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       >
         <div className="flex flex-col items-center gap-5">
-          <a href={REALTY} onClick={enter} className="gate-btn">
-            Enter site <span aria-hidden="true">→</span>
+          <a href={MCCALL} onClick={enter} className="gate-btn">
+            McCall Accounting &amp; Tax <span aria-hidden="true">→</span>
           </a>
           <button
             type="button"
