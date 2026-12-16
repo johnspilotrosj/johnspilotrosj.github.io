@@ -2913,7 +2913,7 @@
      Templates panel
      ================================================================= */
 
-  var MAIL_FOOT = '\n\n--\nJohn Spilotros, Keller Williams Realty Boise\n[office address goes here]\nYou are getting this because you signed in at one of my open houses. Say the word and I will take you off the list.';
+  var MAIL_FOOT = '\n\n--\nJohn Spilotros, Keller Williams Realty Boise\n1065 S Allante Pl, Boise, ID 83709\nYou are getting this because you signed in at one of my open houses. Reply "stop" and I will take you off the list.';
 
   var STARTER_TEMPLATES = [
     { slug: 'a-day1-email', channel: 'email', name: 'A day 1, listing sheet',
@@ -2961,7 +2961,7 @@
 
     { slug: 'c-value', channel: 'email', name: 'C, what it is worth now',
       subject: 'What {street} is worth right now',
-      body: '{firstName},\n\nYou mentioned you might sell at some point. Here is where {street} lands today: about {value}, based on what has closed nearby in the last ninety days.\n\nThat number moves. If it is useful I will refresh it every quarter so you are never guessing.\n\nJohn' + MAIL_FOOT },
+      body: '{firstName},\n\nYou mentioned you might sell at some point. Here is where {street} lands today: about {value}, based on what has closed nearby in the last ninety days. That is a comparative market analysis, not an appraisal.\n\nThat number moves. If it is useful I will refresh it every quarter so you are never guessing.\n\nJohn' + MAIL_FOOT },
 
     { slug: 'c-w2-text', channel: 'text', name: 'C week 2, did that look right',
       body: '{firstName}, did that number on {street} land about where you expected, or higher or lower?' },
@@ -2980,17 +2980,17 @@
     { slug: 'c-quarterly-call', channel: 'call', name: 'C quarterly, refreshed value',
       body: 'Hey {firstName}, John Spilotros. Ran the numbers on {street} again, it is sitting around {value} now.\n\nGive them the number first, then ask what has changed on their end.' },
 
-    { slug: 'e-just-listed', channel: 'mail', name: 'E mail, just listed',
-      body: 'JUST LISTED near you\n\n{street}\n\nAsking {price}\n\nIf you have wondered what that does to your own place, I will tell you. No appointment, no pitch.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n[office address goes here]' },
+    { slug: 'e-just-listed', channel: 'mail', name: 'E mail, just listed (listing broker OK first)',
+      body: 'JUST LISTED near you\n\n{street}\n\nAsking {price}\nListed by [listing brokerage]\n\nIf you have wondered what that does to your own place, I will tell you. No appointment, no pitch.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n1065 S Allante Pl, Boise, ID 83709\nEqual Housing Opportunity' },
 
-    { slug: 'e-just-sold', channel: 'mail', name: 'E mail, just sold',
-      body: 'JUST SOLD near you\n\n{street}\n\nSold for {price}\n\nWhat that means for your place depends on your street, your lot, and your condition. Ask me and I will run it.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n[office address goes here]' },
+    { slug: 'e-just-sold', channel: 'mail', name: 'E mail, just sold (credit the listing brokerage)',
+      body: 'JUST SOLD near you\n\n{street}\n\nSold for {price}\nListed by [listing brokerage]\n\nWhat that means for your place depends on your street, your lot, and your condition. Ask me and I will run it.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n1065 S Allante Pl, Boise, ID 83709\nEqual Housing Opportunity' },
 
     { slug: 'e-snapshot', channel: 'mail', name: 'E mail, market snapshot',
-      body: '{area} MARKET SNAPSHOT\n\nWhat listed. What sold. How long it took. What it went for against asking.\n\nOne page, no sales pitch, every couple of months.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n[office address goes here]' },
+      body: '{area} MARKET SNAPSHOT\n\nWhat listed. What sold. How long it took. What it went for against asking.\n\nOne page, no sales pitch, every couple of months. Source: [data source and dates].\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n1065 S Allante Pl, Boise, ID 83709\nEqual Housing Opportunity' },
 
     { slug: 'e-value-offer', channel: 'mail', name: 'E mail, what is yours worth',
-      body: 'WHAT IS YOUR PLACE WORTH?\n\nNot an online guess. An actual number off what has closed on your street in the last ninety days.\n\nText me your address and I will send it back same day.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n[office address goes here]' }
+      body: 'WHAT IS YOUR PLACE WORTH?\n\nNot an online guess. An actual number off what has closed on your street in the last ninety days.\n\nText me your address and I will send it back same day. It is a comparative market analysis for a possible sale, not an appraisal.\n\nJohn Spilotros\nKeller Williams Realty Boise\n(215) 859-3267\n1065 S Allante Pl, Boise, ID 83709\nEqual Housing Opportunity' }
   ];
 
   function renderTemplates() {
