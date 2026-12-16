@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 /* Client concept sites hosted on spilo.xyz. Every one gets its own button here. */
 const SITES = [
   { href: '/mccall-accounting/', label: 'McCall Accounting & Tax' },
-  { href: '/faithroyrealty/', label: 'Faith Roy Real Estate' },
+  { href: '/faithroyrealty/', label: 'Faith Roy · Real estate agent' },
   { href: '/dirty-shame/', label: 'The Dirty Shame Saloon' },
   { href: '/triangle-tavern/', label: 'Triangle Tavern' },
 ];

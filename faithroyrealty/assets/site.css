@@ -237,6 +237,7 @@ legend { padding: 0; margin-bottom: 14px; color: var(--wheat-deep); }
 .contact-list a:hover { color: var(--wheat-deep); }
 .contact-form { grid-template-columns: 1fr 1fr; gap: 16px 14px; background: #fbf7ee; border: 1px solid var(--rule); }
 .contact-form .btn, .contact-form .form-status { grid-column: 1 / -1; }
+.contact-form .form-consent { grid-column: 1 / -1; margin: 0; }
 
 /* Footer */
 .site-footer { background: var(--ink); color: var(--paper); padding: 70px 0 34px; }
