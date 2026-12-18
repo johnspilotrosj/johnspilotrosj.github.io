@@ -1,7 +1,7 @@
 /* Triangle Tavern ("The T"), Grangeville, Idaho: concept site
    Palette (Dec 18 revision, owner asked for black instead of brown + yellow):
    true black bar, chalk white type, pool-table felt, and one accent the owner can switch
-   between white, red and green with the swatches in the concept note. */
+   between blue (default), white, red and green with the swatches in the concept note. */
 
 :root {
   --bar-0: #060607;
@@ -52,6 +52,30 @@
   --gutter: clamp(20px, 4.2vw, 48px);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
+
+/* Accent: black & blue (default since Dec 18 PM: their triangle neons are blue and the
+   pool table is being recovered in blue, so the felt turns blue too) */
+[data-colors="blue"] {
+  --accent: #2f7bff;
+  --accent-2: #6aa8ff;
+  --accent-deep: #1d4fb0;
+  --accent-text: #6aa8ff;
+  --accent-rgb: 47 123 255;
+  --accent-2-rgb: 106 168 255;
+  --on-accent: #06101f;
+  --glow: rgb(47 123 255 / .2);
+  --glow-2: rgb(47 123 255 / .08);
+  --neon-core: #f0f6ff;
+  --neon-a: #ffffff;
+  --neon-b: #6aa8ff;
+  --neon-c: #2f7bff;
+  --neon-d: #0a4dff;
+  --felt: #0e2f66;
+  --felt-2: #164185;
+  --felt-3: #0a224b;
+}
+[data-colors="blue"] .rack-tri-glow { fill: rgba(14, 47, 102, .55); }
+[data-colors="blue"] .lamp .shade { background: linear-gradient(180deg, #1f5bc4, #0e2f66 70%, #0a224b); }
 
 /* Accent: black & red */
 [data-colors="red"] {

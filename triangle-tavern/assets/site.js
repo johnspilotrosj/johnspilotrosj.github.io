@@ -53,7 +53,7 @@ function setColors(name, save) {
   if (save) { try { localStorage.setItem('tt-colors', name); } catch (e) { /* private mode */ } }
 }
 if (colorBtns.length) {
-  setColors(root.dataset.colors || 'white', false);
+  setColors(root.dataset.colors || 'blue', false);
   colorBtns.forEach((b) => b.addEventListener('click', () => setColors(b.dataset.colorsBtn, true)));
 }
 
