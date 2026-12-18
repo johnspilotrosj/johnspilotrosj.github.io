@@ -45,6 +45,18 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 onScroll();
 
 // Concept tag (hidden for the rest of the visit once closed)
+// Color options: the owner can try the schemes; the choice carries across the three pages.
+const colorBtns = $$('[data-colors-btn]');
+function setColors(name, save) {
+  root.dataset.colors = name;
+  colorBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colorsBtn === name)));
+  if (save) { try { localStorage.setItem('tt-colors', name); } catch (e) { /* private mode */ } }
+}
+if (colorBtns.length) {
+  setColors(root.dataset.colors || 'white', false);
+  colorBtns.forEach((b) => b.addEventListener('click', () => setColors(b.dataset.colorsBtn, true)));
+}
+
 const concept = $('[data-concept]');
 if (concept) {
   if (sessionStorage.getItem('tt-concept-hidden')) concept.hidden = true;
@@ -182,7 +194,7 @@ function startEffects(anime, motion, Lenis, intro = true) {
     aAnimate(split.words, { y: ['110%', '0%'], duration: 900, delay: stagger(70, { start: 120 }), ease: 'outExpo' });
   }
 
-  /* Hero rack: the brass triangle draws itself, then the balls drop into the rack */
+  /* Hero rack: the triangle draws itself, then the balls drop into the rack */
   const tri = $('[data-tri]');
   const drops = $$('.ball-drop');
   if (tri && intro) {
