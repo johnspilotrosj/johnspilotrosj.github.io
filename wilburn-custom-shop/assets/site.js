@@ -167,3 +167,30 @@ if (band) {
   size();
   window.__strings = { pluck, strum, state: () => ({ W, H, ys, amps: str.map(s => +s.amp.toFixed(2)), audio: ctx ? ctx.state : 'locked', bufs: bufs.length }) };
 }
+
+
+// Studio songs: one compact player per track; starting one pauses the others.
+const songs = $$('[data-song]');
+const fmt = s => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
+songs.forEach(li => {
+  const audio = $('audio', li), btn = $('.play', li), bar = $('.bar', li), fill = $('.bar i', li), time = $('.time', li);
+  const title = $('b', li).textContent;
+  const sync = () => {
+    const playing = !audio.paused;
+    li.classList.toggle('playing', playing);
+    btn.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title}`);
+  };
+  btn.addEventListener('click', () => {
+    if (audio.paused) { songs.forEach(o => { if (o !== li) $('audio', o).pause(); }); audio.play(); } else audio.pause();
+  });
+  audio.addEventListener('play', sync); audio.addEventListener('pause', sync);
+  audio.addEventListener('ended', () => { audio.currentTime = 0; sync(); });
+  audio.addEventListener('timeupdate', () => {
+    fill.style.width = audio.duration ? `${(audio.currentTime / audio.duration) * 100}%` : '0';
+    time.textContent = audio.duration ? `${fmt(audio.currentTime)} / ${fmt(audio.duration)}` : fmt(audio.currentTime);
+  });
+  bar.addEventListener('click', e => {
+    if (!audio.duration) return;
+    const r = bar.getBoundingClientRect(); audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+  });
+});
