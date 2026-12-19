@@ -160,8 +160,9 @@
 
 <script>
 (function () {
-  var SB_URL = 'https://zwsjdcrjwqkzsxollwnc.supabase.co';
-  var SB_KEY = 'sb_publishable_FBnSV2WoIc_7MXSAXM0Xww_uEElzvkk';
+  /* Sign-ins go to John by email through Formspree (the form spilotrosrealty.com
+     uses). The old Supabase database behind this page was deleted. */
+  var FORM_URL = 'https://formspree.io/f/mvzjjkjb';
   var PHONE_DISPLAY = '(215) 859-3267';
   var PHONE_TEL = '+12158593267';
 
@@ -233,16 +234,13 @@
   }
 
   function postLead(row) {
-    return fetch(SB_URL + '/rest/v1/leads', {
+    var mail = {};
+    for (var k in row) mail[k] = row[k];
+    mail._subject = 'Open house sign-in: ' + row.name + (row.property ? ' (' + row.property + ')' : '');
+    return fetch(FORM_URL, {
       method: 'POST',
-      headers: {
-        apikey: SB_KEY,
-        Authorization: 'Bearer ' + SB_KEY,
-        'Content-Type': 'application/json',
-        /* Guests can insert but never read, so do not ask for the row back. */
-        Prefer: 'return=minimal'
-      },
-      body: JSON.stringify(row)
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(mail)
     }).then(function (r) {
       if (r.ok) return { ok: true };
       return r.text().then(function (t) { return { ok: false, status: r.status, body: t }; });

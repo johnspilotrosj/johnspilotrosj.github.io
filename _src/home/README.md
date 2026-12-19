@@ -1,32 +1,36 @@
-# spilo.xyz homepage
+# spilo.xyz: John Spilotros, web design
 
-React + TypeScript + Tailwind CSS (v4), built with Vite into the site root
-(`/index.html` and `/assets/home/*`). Everything else on spilo.xyz is plain
-HTML and is not touched by this build.
+React + TypeScript + Tailwind CSS (v4) + Motion, built with Vite into the site
+root as four pages: `/` (front page), `/work/` (directory of sites), `/pay/`
+(Stripe payment links) and `/crm/` (owner only). The client mockups in their
+own folders (`/mccall-accounting/` etc.) are plain HTML and are not touched by
+this build.
 
-Design rule: everything small and quiet. IBM Plex Mono 400 for text, Courier
-Prime 700 for the one phrase,
-11-13px text, one 16-19px phrase, lots of empty space.
+The whole site stays private: robots.txt disallows everything and every page
+has `noindex, nofollow`. It is shared by link only.
 
-- Motion (`motion/react`): slow fades (`src/Fade.tsx`, after React Bits'
-  FadeContent) and the admin panel.
-- anime.js: the world map only (dot strips fade in outward from Boise, then
-  the marker and its slow pulse).
-- Grain: `src/Grain.tsx`, adapted from React Bits' Noise, drawn once.
-- Map: Natural Earth 110m land (public domain) via world-atlas, in
-  `src/mapData.ts`, drawn as hairline coastlines with engraved hatching and grain over a 15°
-  graticule. Interactive:
-  hover spotlight and crosshair, click/tap/Enter drops a pin with the
-  great-circle route and distance from Boise, arrow keys move.
-- Elevation: filled contours at 500, 1,000, 2,000, 3,000 and 4,000 m plus a
-  1° grid for the pointer readout, generated into `src/elevation.ts` by
-  `node scripts/elevation.mjs` from `data/earth-topology.png` (the NASA-derived
-  topography map from github.com/vasturiano/three-globe, MIT).
-- Ventures: `src/Ticker.tsx`, a slow CSS ticker across the top that pauses
-  on hover and focus and stands still with reduced motion.
+## Adding a site to the directory
+1. Put the mockup in its own folder at the repo root.
+2. Screenshot it (1440x900, headless Chrome with `--force-prefers-reduced-motion`),
+   save a 1200px JPEG as `/assets/work/<slug>.jpg`.
+3. Add one entry to `src/sites.ts` (`status: 'concept'` until it is live on the
+   owner's domain). The front page and `/work/` both read that list.
+4. Rebuild and push.
 
-Rebuild after editing:
+## Payments
+`src/pay.ts` holds the three Stripe Payment Links ($950 build, $100/mo,
+$1,000/yr). Empty links show no button. Paste the URLs and rebuild.
+
+## Owner CRM
+`/crm/` fetches `/crm/data.json`, which is the CRM export sealed with John's
+passphrase (AES-256-GCM, PBKDF2-SHA256 600k; `src/sealed.ts`, tested by
+`node --test scripts/sealed.test.ts`). Only ciphertext is ever committed.
+Update it with `outputs/spilo-web-design/publish-crm.sh` (reads the passphrase
+from the Mac Keychain item `spilo-owner`).
+
+## Rebuild
+Node isn't on PATH: `export PATH=~/.local/housetour-tools/node-v24.22.2-darwin-arm64/bin:$PATH`
 
     cd _src/home
-    npm install
+    npm ci
     rm -rf ../../assets/home && npm run build

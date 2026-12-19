@@ -1,0 +1,66 @@
+import { useState, type FormEvent } from 'react';
+
+const ENDPOINT = 'https://formspree.io/f/mvzjjkjb';
+type State = 'idle' | 'sending' | 'sent' | 'error';
+
+/** Posts to Formspree, which emails John. Works as a plain form if fetch fails to load. */
+export default function ContactForm() {
+  const [state, setState] = useState<State>('idle');
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setState('sending');
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset();
+      setState('sent');
+    } catch {
+      setState('error');
+    }
+  }
+
+  if (state === 'sent') {
+    return (
+      <div role="status" className="rounded-2xl border border-line bg-panel p-8">
+        <p className="display text-[28px]">Thanks, got it.</p>
+        <p className="mt-3 text-mute">I'll get back to you by email soon.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form action={ENDPOINT} method="POST" onSubmit={submit} className="grid gap-4 rounded-2xl border border-line bg-panel p-5 sm:grid-cols-2 sm:p-7">
+      <input type="hidden" name="_subject" value="spilo.xyz web design inquiry" />
+      <label className="block">
+        <span className="mb-1.5 block text-[14px] text-mute">Your name</span>
+        <input className="field" name="name" autoComplete="name" required />
+      </label>
+      <label className="block">
+        <span className="mb-1.5 block text-[14px] text-mute">Email</span>
+        <input className="field" name="email" type="email" autoComplete="email" required />
+      </label>
+      <label className="block">
+        <span className="mb-1.5 block text-[14px] text-mute">Business name</span>
+        <input className="field" name="business" autoComplete="organization" required />
+      </label>
+      <label className="block">
+        <span className="mb-1.5 block text-[14px] text-mute">Current website <span className="text-[#7b7368]">(if you have one)</span></span>
+        <input className="field" name="website" inputMode="url" placeholder="yourbusiness.com" />
+      </label>
+      <label className="block sm:col-span-2">
+        <span className="mb-1.5 block text-[14px] text-mute">Anything I should know?</span>
+        <textarea className="field min-h-28 resize-y" name="message" rows={4} placeholder="What you do, what you'd like the site to do, anything you don't like about your current one." />
+      </label>
+      <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[14px] text-mute" role={state === 'error' ? 'alert' : undefined}>
+          {state === 'error' ? <span className="text-sun">That didn't go through. Please try again in a minute.</span> : 'No cost and no obligation. I reply by email.'}
+        </p>
+        <button type="submit" disabled={state === 'sending'} className="btn btn-sun disabled:opacity-60">
+          {state === 'sending' ? 'Sending…' : 'Send'}
+        </button>
+      </div>
+    </form>
+  );
+}
