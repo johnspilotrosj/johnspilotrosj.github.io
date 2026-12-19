@@ -53,11 +53,11 @@ function LeadCard({ l }: { l: Lead }) {
           <h3 className="text-[19px] font-[680] leading-tight [font-stretch:106%]">{l.business}</h3>
           <p className="mt-1 text-[14px] text-mute">{[l.owner, l.town].filter(Boolean).join(' · ')}</p>
         </div>
-        <span className={`tag ${CLOSED.has(l.stage) ? '' : '!border-sun/50 !text-sun'}`}>{l.stage || 'No stage'}</span>
+        <span className={`tag ${CLOSED.has(l.stage) ? '' : '!border-violet/50 !text-lilac'}`}>{l.stage || 'No stage'}</span>
       </div>
       {l.quote && (
-        <div className="mt-4 rounded-xl border border-sun/30 bg-sun/[0.06] px-4 py-3">
-          <p className="text-[12px] uppercase tracking-[0.1em] text-sun">Quoted</p>
+        <div className="mt-4 rounded-xl border border-violet/30 bg-violet/[0.06] px-4 py-3">
+          <p className="text-[12px] uppercase tracking-[0.1em] text-lilac">Quoted</p>
           <p className="mt-1 text-[15.5px]">{l.quote}</p>
         </div>
       )}
@@ -143,10 +143,10 @@ export default function Crm() {
                 <span className="mb-1.5 block text-[14px] text-mute">Passphrase</span>
                 <input ref={pass} className="field" name="password" type="password" autoComplete="current-password" />
               </label>
-              <button type="submit" disabled={status === 'opening'} className="btn btn-sun w-full disabled:opacity-60">
+              <button type="submit" disabled={status === 'opening'} className="btn btn-main w-full disabled:opacity-60">
                 {status === 'opening' ? 'Unlocking…' : 'Unlock'}
               </button>
-              <p role="alert" className="min-h-[1.4em] text-[14px] text-sun">{err}</p>
+              <p role="alert" className="min-h-[1.4em] text-[14px] text-lilac">{err}</p>
             </form>
           )}
           <p className="mt-6 text-[14px]"><a className="text-mute hover:text-chalk" href="/">← spilo.xyz</a></p>
@@ -167,7 +167,7 @@ export default function Crm() {
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-5 py-10 md:px-8">
-        <h1 className="display text-[clamp(2.2rem,5vw,3.4rem)]">CRM<span className="text-sun">.</span></h1>
+        <h1 className="display text-[clamp(2.2rem,5vw,3.4rem)]">CRM<span className="text-violet">.</span></h1>
         <p className="mt-2 text-[14px] text-mute">Everyone who wrote back, and what they were quoted. Updated {when(data.generated)}.</p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <Stat label="Contacted" value={t.contacted} />
@@ -195,7 +195,7 @@ export default function Crm() {
         <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-panel">
           {TOOLS.map((x) => (
             <li key={x.href}>
-              <a href={x.href} className="flex min-h-12 items-center justify-between gap-3 px-5 hover:text-sun">
+              <a href={x.href} className="flex min-h-12 items-center justify-between gap-3 px-5 hover:text-lilac">
                 <span>{x.label}{x.note && <span className="ml-2 text-[13px] text-mute">({x.note})</span>}</span><span aria-hidden="true">→</span>
               </a>
             </li>

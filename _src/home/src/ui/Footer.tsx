@@ -6,7 +6,7 @@ export default function Footer() {
         <ul className="flex items-center gap-1">
           <li><a href="/portal/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Client portal</a></li>
           <li><a href="/pay/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Pay</a></li>
-          <li><a href="/crm/" className="inline-flex min-h-11 items-center px-2 text-[#6f685e] transition-colors hover:text-chalk">Owner</a></li>
+          <li><a href="/crm/" className="inline-flex min-h-11 items-center px-2 text-[#a9a08a] transition-colors hover:text-chalk">Owner</a></li>
         </ul>
       </div>
     </footer>

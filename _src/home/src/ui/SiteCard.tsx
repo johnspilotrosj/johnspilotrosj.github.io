@@ -22,7 +22,7 @@ export default function SiteCard({ site, big = false }: { site: Site; big?: bool
         </div>
         <span className={`tag shrink-0 ${site.status === 'live' ? 'tag-live' : ''}`}>{site.status === 'live' ? 'Live' : 'Concept'}</span>
       </div>
-      {big && <p className="mt-3 text-[15px] font-[600] text-sun">Open the site <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span></p>}
+      {big && <p className="mt-3 text-[15px] font-[600] text-lilac">Open the site <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span></p>}
     </a>
   );
 }

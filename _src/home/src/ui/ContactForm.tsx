@@ -49,7 +49,7 @@ export default function ContactForm() {
         <input className="field" name="business" autoComplete="organization" defaultValue={presetBusiness} required />
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-[14px] text-mute">Current website <span className="text-[#7b7368]">(if you have one)</span></span>
+        <span className="mb-1.5 block text-[14px] text-mute">Current website <span className="text-[#a9a08a]">(if you have one)</span></span>
         <input className="field" name="website" inputMode="url" placeholder="yourbusiness.com" />
       </label>
       <label className="block sm:col-span-2">
@@ -58,9 +58,9 @@ export default function ContactForm() {
       </label>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[14px] text-mute" role={state === 'error' ? 'alert' : undefined}>
-          {state === 'error' ? <span className="text-sun">That didn't go through. Please try again in a minute.</span> : 'No cost and no obligation. I reply by email.'}
+          {state === 'error' ? <span className="text-lilac">That didn't go through. Please try again in a minute.</span> : 'No cost and no obligation. I reply by email.'}
         </p>
-        <button type="submit" disabled={state === 'sending'} className="btn btn-sun disabled:opacity-60">
+        <button type="submit" disabled={state === 'sending'} className="btn btn-main disabled:opacity-60">
           {state === 'sending' ? 'Sending…' : 'Send'}
         </button>
       </div>

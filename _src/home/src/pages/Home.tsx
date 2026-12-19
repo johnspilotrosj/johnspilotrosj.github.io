@@ -34,7 +34,7 @@ function Hero() {
     <section className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
       <div>
         <p className="eyebrow rise">Web design · Idaho</p>
-        <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for Idaho businesses<span className="text-sun">.</span></h1>
+        <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for Idaho businesses<span className="text-violet">.</span></h1>
         <div className="rise" style={{ animationDelay: '130ms' }}>
           <p className="mt-7 max-w-[34rem] text-[19px] leading-relaxed text-mute">
             I'm John Spilotros. I design and build websites for local businesses in Valley County and around Idaho.
@@ -44,7 +44,7 @@ function Hero() {
         </div>
         <div className="rise" style={{ animationDelay: '200ms' }}>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="btn btn-sun">Get a free mockup</a>
+            <a href="#contact" className="btn btn-main">Get a free mockup</a>
             <a href="/portal/" className="btn btn-ghost">See my work <span aria-hidden="true">→</span></a>
           </div>
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-mute">
@@ -113,7 +113,7 @@ export default function Home() {
             {STEPS.map((s, i) => (
               <li key={s.n} className="bg-ink p-6 md:p-7">
                 <Reveal delay={i * 0.06}>
-                  <span className="font-mono text-[13px] text-sun">{s.n}</span>
+                  <span className="font-mono text-[13px] text-lilac">{s.n}</span>
                   <h3 className="mt-4 text-[20px] font-[680] leading-snug [font-stretch:108%]">{s.title}</h3>
                   <p className="mt-3 text-[15.5px] leading-relaxed text-mute">{s.body}</p>
                 </Reveal>
@@ -131,10 +131,10 @@ export default function Home() {
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {PLANS.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.06} className="h-full">
-                <div className={`flex h-full flex-col rounded-2xl border p-7 ${p.star ? 'border-sun/50 bg-[linear-gradient(180deg,rgb(255_143_79/0.08),transparent_60%)]' : 'border-line bg-panel'}`}>
+                <div className={`flex h-full flex-col rounded-2xl border p-7 ${p.star ? 'border-violet/50 bg-[linear-gradient(180deg,rgb(139_92_246/0.13),transparent_60%)]' : 'border-line bg-panel'}`}>
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-[18px] font-[650]">{p.name}</h3>
-                    {p.star && <span className="tag !border-sun/50 !text-sun">Hands-off</span>}
+                    {p.star && <span className="tag !border-violet/50 !text-lilac">Hands-off</span>}
                   </div>
                   <p className="mt-5 flex items-baseline gap-2">
                     <span className="display text-[3.2rem]">{p.price}</span>
@@ -143,7 +143,7 @@ export default function Home() {
                   <p className="mt-2 text-[15px] text-mute">{p.note}</p>
                   <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[15.5px]">
                     {p.items.map((it) => (
-                      <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-sun">✓</span><span>{it}</span></li>
+                      <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-violet">✓</span><span>{it}</span></li>
                     ))}
                   </ul>
                 </div>
@@ -155,7 +155,7 @@ export default function Home() {
 
         <section id="about" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <Reveal className="grid gap-8 rounded-2xl border border-line bg-panel p-7 md:grid-cols-[auto_1fr] md:gap-12 md:p-10">
-            <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John<span className="text-sun">.</span></p>
+            <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John<span className="text-violet">.</span></p>
             <div className="space-y-4 text-[17px] leading-relaxed text-mute">
               <p>I build every site myself, start to finish, and I'm the one who answers when you write. I work with local businesses in Valley County and around Idaho.</p>
               <p>Recent concepts include a music store in Sandpoint, a tavern in Grangeville, a saloon in Garden Valley, an accounting office in McCall and a real estate agent on the Camas Prairie.</p>
