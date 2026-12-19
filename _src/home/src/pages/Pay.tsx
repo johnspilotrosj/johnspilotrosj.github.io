@@ -29,7 +29,7 @@ export default function Pay() {
             const href = PAY_LINKS[o.key];
             return (
               <Reveal key={o.key} delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col rounded-2xl border border-line bg-panel p-7">
+                <div className="on-sand flex h-full flex-col rounded-2xl border border-line p-7">
                   <h2 className="text-[18px] font-[650]">{o.name}</h2>
                   <p className="mt-4 flex items-baseline gap-2"><span className="display text-[2.8rem]">{o.price}</span><span className="text-mute">{o.per}</span></p>
                   <p className="mt-3 flex-1 text-[15px] text-mute">{o.note}</p>

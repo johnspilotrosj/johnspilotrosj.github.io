@@ -38,8 +38,8 @@ function Hero() {
         <div className="rise" style={{ animationDelay: '130ms' }}>
           <p className="mt-7 max-w-[34rem] text-[19px] leading-relaxed text-mute">
             I'm John Spilotros. I design and build websites for local businesses in Valley County and around Idaho.
-            I'll make you a <span className="text-chalk">free mockup</span> first, and you don't pay anything until
-            you've <span className="text-chalk">approved the finished site</span>.
+            I'll make you a <span className="text-lilac">free mockup</span> first, and you don't pay anything until
+            you've <span className="text-lilac">approved the finished site</span>.
           </p>
         </div>
         <div className="rise" style={{ animationDelay: '200ms' }}>
@@ -88,19 +88,21 @@ export default function Home() {
       <main id="main">
         <Hero />
 
-        <section id="work" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Recent work</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Sites I've built for Idaho businesses</h2>
-              <p className="mt-4 max-w-2xl text-mute">Free concept sites, each made for a real local business to try out. Tap one to click around it.</p>
+        <section id="work" className="on-sand">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+            <Reveal className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Recent work</p>
+                <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Sites I've built for Idaho businesses</h2>
+                <p className="mt-4 max-w-2xl text-mute">Free concept sites, each made for a real local business to try out. Tap one to click around it.</p>
+              </div>
+              <a href="/portal/" className="btn btn-ghost">All work <span aria-hidden="true">→</span></a>
+            </Reveal>
+            <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {SITES.map((s, i) => (
+                <Reveal key={s.slug} delay={(i % 3) * 0.06}><SiteCard site={s} /></Reveal>
+              ))}
             </div>
-            <a href="/portal/" className="btn btn-ghost">All work <span aria-hidden="true">→</span></a>
-          </Reveal>
-          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {SITES.map((s, i) => (
-              <Reveal key={s.slug} delay={(i % 3) * 0.06}><SiteCard site={s} /></Reveal>
-            ))}
           </div>
         </section>
 
@@ -113,7 +115,7 @@ export default function Home() {
             {STEPS.map((s, i) => (
               <li key={s.n} className="bg-ink p-6 md:p-7">
                 <Reveal delay={i * 0.06}>
-                  <span className="font-mono text-[13px] text-lilac">{s.n}</span>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet-fill font-mono text-[13px] font-[600] text-white">{s.n}</span>
                   <h3 className="mt-4 text-[20px] font-[680] leading-snug [font-stretch:108%]">{s.title}</h3>
                   <p className="mt-3 text-[15.5px] leading-relaxed text-mute">{s.body}</p>
                 </Reveal>
@@ -122,35 +124,37 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="prices" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <Reveal>
-            <p className="eyebrow">Prices</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Simple prices, no surprises</h2>
-            <p className="mt-4 max-w-2xl text-mute">One price for the site, then your choice: a monthly plan where I handle everything, or no monthly fee at all.</p>
-          </Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {PLANS.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.06} className="h-full">
-                <div className={`flex h-full flex-col rounded-2xl border p-7 ${p.star ? 'border-violet/50 bg-[linear-gradient(180deg,rgb(139_92_246/0.13),transparent_60%)]' : 'border-line bg-panel'}`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-[18px] font-[650]">{p.name}</h3>
-                    {p.star && <span className="tag !border-violet/50 !text-lilac">Hands-off</span>}
+        <section id="prices" className="on-sand">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+            <Reveal>
+              <p className="eyebrow">Prices</p>
+              <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Simple prices, no surprises</h2>
+              <p className="mt-4 max-w-2xl text-mute">One price for the site, then your choice: a monthly plan where I handle everything, or no monthly fee at all.</p>
+            </Reveal>
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {PLANS.map((p, i) => (
+                <Reveal key={p.name} delay={i * 0.06} className="h-full">
+                  <div className={`flex h-full flex-col rounded-2xl border p-7 ${p.star ? 'on-violet border-transparent shadow-[0_30px_60px_-30px_rgb(91_33_182/0.8)]' : 'border-line bg-panel'}`}>
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-[18px] font-[650]">{p.name}</h3>
+                      {p.star && <span className="tag !border-violet/50 !text-lilac">Hands-off</span>}
+                    </div>
+                    <p className="mt-5 flex items-baseline gap-2">
+                      <span className="display text-[3.2rem]">{p.price}</span>
+                      <span className="text-mute">{p.per}</span>
+                    </p>
+                    <p className="mt-2 text-[15px] text-mute">{p.note}</p>
+                    <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[15.5px]">
+                      {p.items.map((it) => (
+                        <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-violet">✓</span><span>{it}</span></li>
+                      ))}
+                    </ul>
                   </div>
-                  <p className="mt-5 flex items-baseline gap-2">
-                    <span className="display text-[3.2rem]">{p.price}</span>
-                    <span className="text-mute">{p.per}</span>
-                  </p>
-                  <p className="mt-2 text-[15px] text-mute">{p.note}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[15.5px]">
-                    {p.items.map((it) => (
-                      <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-violet">✓</span><span>{it}</span></li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              ))}
+            </div>
+            <Reveal><p className="mt-6 text-[15px] text-mute">Online ordering, booking, an online store or more than 5 pages? I'll give you a price up front.</p></Reveal>
           </div>
-          <Reveal><p className="mt-6 text-[15px] text-mute">Online ordering, booking, an online store or more than 5 pages? I'll give you a price up front.</p></Reveal>
         </section>
 
         <section id="about" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
@@ -164,13 +168,15 @@ export default function Home() {
           </Reveal>
         </section>
 
-        <section id="contact" className="mx-auto max-w-3xl px-5 py-16 md:px-8">
+        <section id="contact" className="bg-[radial-gradient(44rem_26rem_at_50%_8%,rgb(139_92_246/0.2),transparent_70%)]">
+          <div className="mx-auto max-w-3xl px-5 py-20 md:px-8">
           <Reveal className="text-center">
             <p className="eyebrow">Free mockup</p>
             <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">Want to see yours?</h2>
             <p className="mx-auto mt-4 max-w-xl text-mute">Tell me about your business. If it's a fit, I'll build a mockup you can click through, free.</p>
           </Reveal>
           <Reveal delay={0.08} className="mt-10"><ContactForm /></Reveal>
+          </div>
         </section>
       </main>
       <Footer />

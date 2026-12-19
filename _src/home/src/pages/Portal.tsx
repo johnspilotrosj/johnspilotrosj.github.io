@@ -87,7 +87,7 @@ function Stage({ s }: { s: Site }) {
 function Card({ s, picked }: { s: Site; picked: boolean }) {
   const pages = sitePages(s);
   return (
-    <li id={`m-${s.slug}`} className={`p-panel rounded-2xl border p-rule p-3 ${picked ? 'ring-2 ring-[#8b5cf6]/50' : ''}`}>
+    <li id={`m-${s.slug}`} className={`p-dark rounded-2xl p-3 ${picked ? 'ring-[3px] ring-[#8b5cf6]' : ''}`}>
       <a href={openHref(s, HOME(s))} className="block" aria-label={`Open the ${s.name} website`}>
         <img src={s.shot} alt="" width={1200} height={750} loading="lazy" className="block aspect-[16/10] w-full rounded-xl border p-rule object-cover object-top" />
       </a>
@@ -136,7 +136,7 @@ export default function Portal() {
 
   return (
     <div className="min-h-svh lg:grid lg:h-svh lg:grid-cols-[minmax(320px,380px)_1fr]">
-      <aside className="flex flex-col border-b p-rule lg:h-svh lg:overflow-y-auto lg:border-b-0 lg:border-r">
+      <aside className="p-light flex flex-col border-b p-rule lg:h-svh lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="px-5 pt-6 lg:px-7">
           <div className="flex items-center justify-between gap-3">
             <a href="/" className="inline-flex min-h-11 items-baseline gap-2">
@@ -184,7 +184,7 @@ export default function Portal() {
         </div>
       </aside>
 
-      <main className="p-stage hidden overflow-y-auto px-8 py-10 lg:block xl:px-14 xl:py-14">
+      <main className="p-dark p-stage hidden overflow-y-auto px-8 py-10 lg:block xl:px-14 xl:py-14">
         {site && <Stage key={site.slug} s={site} />}
       </main>
     </div>
