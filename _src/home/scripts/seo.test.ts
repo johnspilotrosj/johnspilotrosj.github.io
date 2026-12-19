@@ -29,6 +29,10 @@ test('robots.txt lets crawlers in (so they can read the noindex tags) and names 
   assert.ok(lines.includes('Disallow: /crm/data.json'));
 });
 
+test('the Search Console ownership file is still there', () => {
+  assert.equal(read('google01ecbc101ceaae88.html').trim(), 'google-site-verification: google01ecbc101ceaae88.html');
+});
+
 test('the sitemap lists the front page and nothing else', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(locs, ['https://spilo.xyz/']);
@@ -44,7 +48,8 @@ test('the front page is open to search engines and points at itself', () => {
 });
 
 test('every other page stays out of search engines', () => {
-  const others = htmlFiles().filter((f) => f !== 'index.html');
+  // google<token>.html is Google Search Console's ownership file (one line of text, not a page); it must stay.
+  const others = htmlFiles().filter((f) => f !== 'index.html' && !/^google[0-9a-f]+\.html$/.test(f));
   assert.ok(others.length >= 25, `expected the mockups to be found, got ${others.length} pages`);
   for (const f of others) assert.match(robotsMeta(read(f)), /noindex/i, `${f} must say noindex`);
 });

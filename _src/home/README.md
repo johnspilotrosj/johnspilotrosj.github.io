@@ -17,6 +17,9 @@ has to read a page to see its noindex tag. `node --test scripts/seo.test.ts`
 (run after a build) fails if the front page loses any of this or if any other
 page, including a new mockup, is missing its noindex tag.
 
+`/google01ecbc101ceaae88.html` proves ownership of spilo.xyz to Google Search
+Console (property `https://spilo.xyz/`); removing it drops the verification.
+
 `npm run build` also writes the front page's content into `index.html`
 (`scripts/prerender.mjs`), so it is readable without running script; the
 browser then takes over that markup (`src/mount.tsx`). Anything the front page
