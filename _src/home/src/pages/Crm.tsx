@@ -14,7 +14,7 @@ type Data = { generated: string; totals: { contacted: number; replied: number; p
 const CLOSED = new Set(['Closed lost', 'Do not contact']);
 const TOOLS = [
   { label: 'Payment page', href: '/pay/', note: '' },
-  { label: 'Work directory', href: '/work/', note: '' },
+  { label: 'Client portal', href: '/portal/', note: '' },
 ];
 
 function when(ts: string): string {

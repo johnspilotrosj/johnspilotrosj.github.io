@@ -1,5 +1,5 @@
 const LINKS = [
-  { label: 'Work', href: '/work/' },
+  { label: 'Client portal', href: '/portal/' },
   { label: 'How it works', href: '/#how' },
   { label: 'Prices', href: '/#prices' },
 ];
@@ -26,7 +26,7 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <a href="/work/" className="inline-flex min-h-11 items-center px-3 text-[15px] text-mute transition-colors hover:text-chalk md:hidden">Work</a>
+          <a href="/portal/" className="inline-flex min-h-11 items-center px-3 text-[15px] text-mute transition-colors hover:text-chalk md:hidden">Portal</a>
           <a href="/#contact" className="btn btn-sun !min-h-10 !px-4 !text-[15px]">Free mockup</a>
         </div>
       </nav>

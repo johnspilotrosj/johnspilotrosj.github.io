@@ -45,7 +45,7 @@ function Hero() {
         <div className="rise" style={{ animationDelay: '200ms' }}>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#contact" className="btn btn-sun">Get a free mockup</a>
-            <a href="/work/" className="btn btn-ghost">See my work <span aria-hidden="true">→</span></a>
+            <a href="/portal/" className="btn btn-ghost">See my work <span aria-hidden="true">→</span></a>
           </div>
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-mute">
             <li>✓ No contract</li>
@@ -74,7 +74,7 @@ function Hero() {
             </motion.a>
           ))}
         </div>
-        <p className="mt-4 text-center text-[13px] text-mute lg:text-right">Concept sites for Idaho businesses · <a href="/work/" className="underline decoration-line underline-offset-4 hover:text-chalk">see all</a></p>
+        <p className="mt-4 text-center text-[13px] text-mute lg:text-right">Concept sites for Idaho businesses · <a href="/portal/" className="underline decoration-line underline-offset-4 hover:text-chalk">see all</a></p>
       </div>
     </section>
   );
@@ -95,7 +95,7 @@ export default function Home() {
               <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Sites I've built for Idaho businesses</h2>
               <p className="mt-4 max-w-2xl text-mute">Free concept sites, each made for a real local business to try out. Tap one to click around it.</p>
             </div>
-            <a href="/work/" className="btn btn-ghost">All work <span aria-hidden="true">→</span></a>
+            <a href="/portal/" className="btn btn-ghost">All work <span aria-hidden="true">→</span></a>
           </Reveal>
           <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {SITES.map((s, i) => (

@@ -1,7 +1,8 @@
 # spilo.xyz: John Spilotros, web design
 
 React + TypeScript + Tailwind CSS (v4) + Motion, built with Vite into the site
-root as four pages: `/` (front page), `/work/` (directory of sites), `/pay/`
+root as four pages: `/` (front page), `/portal/` (client portal: every site, its
+own light theme; `/work/` forwards here), `/pay/`
 (Stripe payment links) and `/crm/` (owner only). The client mockups in their
 own folders (`/mccall-accounting/` etc.) are plain HTML and are not touched by
 this build.
@@ -14,7 +15,8 @@ has `noindex, nofollow`. It is shared by link only.
 2. Screenshot it (1440x900, headless Chrome with `--force-prefers-reduced-motion`),
    save a 1200px JPEG as `/assets/work/<slug>.jpg`.
 3. Add one entry to `src/sites.ts` (`status: 'concept'` until it is live on the
-   owner's domain). The front page and `/work/` both read that list.
+   owner's domain, then `'live'` with `domain`). The front page and the portal
+   both read that list; link a client straight to theirs with `/portal/#<slug>`.
 4. Rebuild and push.
 
 ## Payments

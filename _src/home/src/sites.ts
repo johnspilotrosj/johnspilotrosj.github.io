@@ -1,6 +1,6 @@
 /**
- * Every site on spilo.xyz built for a business. The front page and /work/
- * both read this list, so a new mockup goes live everywhere by adding one
+ * Every site on spilo.xyz built for a business. The front page and the
+ * client portal (/portal/) both read this list, so a new mockup goes live everywhere by adding one
  * entry here (plus its screenshot in /assets/work/) and rebuilding.
  *
  * status: 'concept' = free mockup made for the business to try out;
@@ -12,6 +12,8 @@ export type Site = {
   kind: string;
   town: string;
   status: 'concept' | 'live';
+  /** For live sites: the owner's own domain, e.g. "thetriangletavern.com". */
+  domain?: string;
   href: string;
   shot: string;
 };

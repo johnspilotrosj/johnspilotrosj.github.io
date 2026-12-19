@@ -1,5 +1,8 @@
 import { useState, type FormEvent } from 'react';
 
+/* /?business=Name#contact (from the client portal's "Request a change") fills in the business. */
+const presetBusiness = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('business') ?? '' : '';
+
 const ENDPOINT = 'https://formspree.io/f/mvzjjkjb';
 type State = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -43,7 +46,7 @@ export default function ContactForm() {
       </label>
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Business name</span>
-        <input className="field" name="business" autoComplete="organization" required />
+        <input className="field" name="business" autoComplete="organization" defaultValue={presetBusiness} required />
       </label>
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Current website <span className="text-[#7b7368]">(if you have one)</span></span>
