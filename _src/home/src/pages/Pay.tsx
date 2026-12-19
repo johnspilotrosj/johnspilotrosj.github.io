@@ -39,6 +39,20 @@ export default function Pay() {
             );
           })}
         </div>
+        {(PAY_LINKS.mlsMonthly || PAY_LINKS.mlsYearly) && (
+          <Reveal>
+            <div className="on-sand mt-5 flex flex-col gap-5 rounded-2xl border border-line p-7 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 className="text-[18px] font-[650]">Plan with MLS search</h2>
+                <p className="mt-2 max-w-xl text-[15px] text-mute">For real estate agents who added live listing search. The same plan, plus the MLS feed: $150 a month or $1,500 a year.</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {PAY_LINKS.mlsMonthly && <a href={PAY_LINKS.mlsMonthly} className="btn btn-main" rel="noopener">Start at $150 a month</a>}
+                {PAY_LINKS.mlsYearly && <a href={PAY_LINKS.mlsYearly} className="btn btn-main" rel="noopener">Pay $1,500 for a year</a>}
+              </div>
+            </div>
+          </Reveal>
+        )}
         <Reveal><p className="mt-8 text-[15px] text-mute">Chose no monthly fee? There's nothing to pay here after the build. Changes are billed one at a time. Questions? <a className="text-chalk underline decoration-line underline-offset-4 hover:decoration-violet" href="/#contact">Send me a note</a>.</p></Reveal>
       </main>
       <Footer />
