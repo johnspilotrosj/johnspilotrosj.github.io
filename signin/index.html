@@ -158,6 +158,7 @@
 
 </main>
 
+<script src="/signin/queue.js"></script>
 <script>
 (function () {
   /* Sign-ins go to John by email through Formspree (the form spilotrosrealty.com
@@ -217,16 +218,15 @@
      sent the next time this page loads with a working connection. The guest
      is thanked either way, because their details ARE captured. */
   var QUEUE_KEY = 'spilo_pending_leads';
-
-  function readQueue() {
-    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
-  }
-  function writeQueue(q) {
-    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
-  }
+  var queue = window.SpiloSignin.makeQueue({
+    storage: window.localStorage,
+    key: QUEUE_KEY,
+    send: postLead,
+    onChange: showPending
+  });
 
   function showPending() {
-    var n = readQueue().length;
+    var n = queue ? queue.read().length : 0;
     var box = $('pending');
     box.hidden = n === 0;
     box.textContent = n === 0 ? '' :
@@ -234,13 +234,10 @@
   }
 
   function postLead(row) {
-    var mail = {};
-    for (var k in row) mail[k] = row[k];
-    mail._subject = 'Open house sign-in: ' + row.name + (row.property ? ' (' + row.property + ')' : '');
     return fetch(FORM_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(mail)
+      body: JSON.stringify(window.SpiloSignin.toMail(row))
     }).then(function (r) {
       if (r.ok) return { ok: true };
       return r.text().then(function (t) { return { ok: false, status: r.status, body: t }; });
@@ -249,28 +246,8 @@
     });
   }
 
-  function queueLead(row) {
-    var q = readQueue();
-    q.push(row);
-    if (q.length > 300) q = q.slice(-300);   /* a runaway queue helps nobody */
-    writeQueue(q);
-    showPending();
-  }
-
-  function flushQueue() {
-    var q = readQueue();
-    if (!q.length) { showPending(); return; }
-    (function next(i) {
-      if (i >= q.length) { writeQueue([]); showPending(); return; }
-      postLead(q[i]).then(function (res) {
-        /* 400 means that particular row is malformed. Drop it rather than
-           let it block everything behind it forever. */
-        if (res.ok || res.status === 400) return next(i + 1);
-        writeQueue(q.slice(i));
-        showPending();
-      });
-    })(0);
-  }
+  function queueLead(row) { queue.add(row); }
+  function flushQueue() { queue.flush(); }
 
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -303,9 +280,9 @@
     postLead(row).then(function (res) {
       if (res.ok) { done(name); return; }
 
-      /* A 400 means this row itself is bad, so retrying will never help.
-         That is the only case worth bothering the guest about. */
-      if (res.status === 400) {
+      /* A 4xx (other than 408/429) means this row itself is bad, so retrying
+         will never help. That is the only case worth bothering the guest about. */
+      if (window.SpiloSignin.isRejected(res.status)) {
         btn.disabled = false;
         btn.textContent = 'Sign In';
         showError(

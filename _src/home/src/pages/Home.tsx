@@ -74,6 +74,7 @@ function Hero() {
             </motion.a>
           ))}
         </div>
+        <p className="mt-4 text-center text-[13px] text-mute lg:text-right">Concept sites for Idaho businesses · <a href="/work/" className="underline decoration-line underline-offset-4 hover:text-chalk">see all</a></p>
       </div>
     </section>
   );
