@@ -2,55 +2,82 @@
 @source "./";
 
 @theme {
-  /* John's palette (12-19): forest green, sand beige, a hint of electric purple. */
-  --color-ink: #1f3d2b;      /* forest green page */
-  --color-panel: #24452f;    /* cards */
-  --color-line: #3a5c46;     /* hairlines */
-  --color-chalk: #e8dcc4;    /* sand: text, 8.6:1 on forest */
-  --color-mute: #bdb39b;     /* secondary text, 5.7:1 on forest */
-  --color-violet: #8b5cf6;   /* electric purple: dots, glows, rings (2.8:1, so never body text) */
-  --color-lilac: #c4b0ff;    /* purple for text on forest, 6.2:1 */
+  /* John's palette: forest green, sand beige and electric purple, on a white page.
+     "ink" is the surface a section sits on and "chalk" is the text on it. The page
+     itself is white; a section picks another pair with .on-forest, .on-sand or .on-violet. */
+  --color-ink: #ffffff;      /* white page */
+  --color-panel: #f4eee1;    /* quiet cards on white */
+  --color-line: #e2d9c5;     /* hairlines */
+  --color-chalk: #1f3d2b;    /* text: forest, 11.9:1 on white */
+  --color-mute: #4e6053;     /* secondary text, 6.7:1 on white */
+  --color-violet: #8b5cf6;   /* electric purple: big type, dots, glows, rings */
+  --color-lilac: #6d28d9;    /* purple for small text on white or sand, 7.1:1 */
   --color-violet-fill: #8558ec; /* buttons/cards with white text: #8B5CF6 4% deeper so it reads (4.6:1) */
+  --color-forest: #1f3d2b;
+  --color-sand: #e8dcc4;
 
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 60-30-10: forest page (60), sand sections and text (30), purple buttons and accents (10).
-   Parts that aren't tokens follow the section they sit in. */
-:root { --field: #1a3425; --placeholder: #a9a08a; --frame-bar: #1a3425; --frame-dot: #3f6049; }
+/* Parts that aren't Tailwind tokens follow the section they sit in too. */
+:root {
+  --field: #ffffff; --placeholder: #5e6d61; --frame-bar: #e8dcc4; --frame-dot: #c9b995; --frame-shadow: rgb(31 61 43 / 0.38);
+  --btn-bg: #8558ec; --btn-bg-hover: #7c3aed; --btn-fg: #ffffff; --btn-glow: rgb(139 92 246 / 0.9);
+  --wash: clamp(10rem, 20vw, 18rem); /* how far the green droops below the header */
+}
+.on-forest {
+  --color-ink: #1f3d2b; --color-panel: #24452f; --color-line: #3a5c46; --color-chalk: #e8dcc4; --color-mute: #bdb39b;
+  --color-violet: #8b5cf6; --color-lilac: #c4b0ff;
+  --field: #1a3425; --placeholder: #a9a08a; --frame-bar: #1a3425; --frame-dot: #3f6049; --frame-shadow: rgb(8 20 13 / 0.75);
+  --btn-bg: #8558ec; --btn-bg-hover: #7c3aed; --btn-fg: #ffffff; --btn-glow: rgb(139 92 246 / 0.9);
+  background-color: var(--color-ink); color: var(--color-chalk);
+}
 .on-sand {
-  --color-ink: #e8dcc4; --color-panel: #f3ecde; --color-line: #cdbd9c;
-  --color-chalk: #1f3d2b; --color-mute: #4e6053; --color-lilac: #5b21b6;
-  --field: #fbf7ee; --placeholder: #5e6d61; --frame-bar: #f6f0e4; --frame-dot: #d9ccb0;
-  background: var(--color-ink); color: var(--color-chalk);
+  --color-ink: #e8dcc4; --color-panel: #f3ecde; --color-line: #cdbd9c; --color-chalk: #1f3d2b; --color-mute: #4e6053;
+  --color-violet: #8b5cf6; --color-lilac: #6d28d9;
+  --field: #fbf7ee; --placeholder: #5e6d61; --frame-bar: #f6f0e4; --frame-dot: #d9ccb0; --frame-shadow: rgb(31 61 43 / 0.38);
+  --btn-bg: #8558ec; --btn-bg-hover: #7c3aed; --btn-fg: #ffffff; --btn-glow: rgb(139 92 246 / 0.9);
+  background-color: var(--color-ink); color: var(--color-chalk);
 }
 .on-violet {
-  --color-chalk: #fff; --color-mute: #fff; --color-lilac: #fff; --color-violet: #fff; --color-line: rgb(255 255 255 / 0.4);
-  background: var(--color-violet-fill); color: #fff;
+  --color-ink: #8558ec; --color-panel: #7c4be6; --color-line: rgb(255 255 255 / 0.4); --color-chalk: #ffffff; --color-mute: #ffffff;
+  --color-violet: #ffffff; --color-lilac: #ffffff;
+  --btn-bg: #e8dcc4; --btn-bg-hover: #f3ebda; --btn-fg: #1f3d2b; --btn-glow: rgb(31 20 70 / 0.5);
+  background-color: var(--color-ink); color: var(--color-chalk);
 }
 
-html { background: var(--color-ink); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* Forest behind the page so pulling down at the top shows green, like the header. */
+html { background: var(--color-forest); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   min-height: 100svh;
+  background: #ffffff;
   color: var(--color-chalk);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background:
-    radial-gradient(60rem 40rem at 88% -12%, rgb(139 92 246 / 0.3), transparent 70%),
-    radial-gradient(50rem 36rem at -10% 30%, rgb(232 220 196 / 0.05), transparent 70%),
-    var(--color-ink);
-  background-repeat: no-repeat;
 }
 
 ::selection { background: var(--color-violet); color: #fff; }
 :focus-visible { outline: 2px solid var(--color-lilac); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- The green header droops into the white page (see ui/Droop.tsx) ---------- */
+.wash { position: relative; }
+.droop { position: absolute; z-index: -1; left: 0; right: 0; top: calc(100% - var(--wash) * 0.14); height: calc(var(--wash) * 1.14); overflow: hidden; pointer-events: none; container-type: inline-size; }
+.droop svg { position: absolute; top: 0; left: -50%; width: 200%; height: 100%; display: block; }
+@container (min-width: 720px) { .droop svg { left: 0; width: 100%; } }
+.droop-green { fill: #1f3d2b; }
+.droop-violet { fill: #8b5cf6; opacity: 0.9; }
+/* What follows a .wash starts below the droop. */
+.after-wash { padding-top: calc(var(--wash) * 0.92); }
+/* Purple light behind the screenshots in the hero; it fades out before the bottom edge. */
+.hero-glow { background-image: radial-gradient(ellipse 64% 24% at 62% 70%, rgb(139 92 246 / 0.3), transparent 100%); }
+@media (min-width: 1024px) { .hero-glow { background-image: radial-gradient(ellipse 36% 46% at 80% 46%, rgb(139 92 246 / 0.32), transparent 100%); } }
 
 /* Display type: Archivo pushed wide and heavy. */
 .display { font-stretch: 118%; font-weight: 760; letter-spacing: -0.025em; line-height: 0.98; text-wrap: balance; }
@@ -60,18 +87,17 @@ body {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   min-height: 3rem; padding: 0 1.35rem; border-radius: 999px;
   font-weight: 650; font-stretch: 105%; font-size: 16px; letter-spacing: 0.005em;
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-soft);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms var(--ease-soft);
 }
 .btn:active { transform: translateY(1px); }
-/* The main button is the purple 10%. */
-.btn-main { background: var(--color-violet-fill); color: #fff; box-shadow: 0 8px 24px -12px rgb(139 92 246 / 0.9); transition: background-color 200ms ease, box-shadow 200ms ease, transform 200ms var(--ease-soft); }
-.btn-main:hover { background: #7c3aed; box-shadow: 0 0 0 3px rgb(139 92 246 / 0.35), 0 12px 32px -10px rgb(139 92 246 / 0.95); }
-.on-violet .btn-main { background: #e8dcc4; color: #1f3d2b; box-shadow: none; }
-.btn-ghost { border: 1px solid var(--color-line); color: var(--color-chalk); }
-.btn-ghost:hover { border-color: var(--color-mute); }
+/* The main button is purple everywhere (sand inside a purple panel). */
+.btn-main { background: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 8px 24px -12px var(--btn-glow); }
+.btn-main:hover { background: var(--btn-bg-hover); box-shadow: 0 0 0 3px rgb(139 92 246 / 0.3), 0 12px 32px -10px var(--btn-glow); }
+.btn-ghost { border: 1px solid color-mix(in srgb, var(--color-chalk) 32%, transparent); color: var(--color-chalk); }
+.btn-ghost:hover { border-color: var(--color-chalk); }
 
 /* A browser window around each screenshot. */
-.frame { border: 1px solid var(--color-line); border-radius: 12px; overflow: hidden; background: var(--color-panel); box-shadow: 0 30px 60px -30px rgb(8 20 13 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.03) inset; }
+.frame { border: 1px solid var(--color-line); border-radius: 12px; overflow: hidden; background: var(--color-panel); box-shadow: 0 30px 60px -30px var(--frame-shadow); }
 .frame-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-bottom: 1px solid var(--color-line); background: var(--frame-bar); }
 .frame-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--frame-dot); }
 .frame-bar span { margin-left: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--color-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -82,7 +108,9 @@ body {
 .field::placeholder { color: var(--placeholder); }
 
 .tag { display: inline-flex; align-items: center; gap: 0.4em; border-radius: 999px; padding: 0.15rem 0.6rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--color-line); color: var(--color-mute); }
-.tag-live { border-color: rgb(232 220 196 / 0.55); color: var(--color-chalk); }
+.tag-violet { border-color: transparent; background: rgb(139 92 246 / 0.13); color: var(--color-lilac); }
+.on-forest .tag-violet { background: rgb(139 92 246 / 0.3); }
+.tag-live { border-color: transparent; background: var(--color-forest); color: var(--color-sand); }
 
 /* Top-of-page text fades up with plain CSS, so it never waits on JavaScript. */
 .rise { animation: rise 0.8s var(--ease-soft) both; }

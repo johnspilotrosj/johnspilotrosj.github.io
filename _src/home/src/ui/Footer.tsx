@@ -1,12 +1,12 @@
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-12 border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[14px] text-mute md:flex-row md:items-center md:justify-between md:px-8">
         <p>© {new Date().getFullYear()} John Spilotros · Websites for local businesses in Valley County and around Idaho</p>
         <ul className="flex items-center gap-1">
           <li><a href="/portal/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Client portal</a></li>
           <li><a href="/pay/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Pay</a></li>
-          <li><a href="/crm/" className="inline-flex min-h-11 items-center px-2 text-[#a9a08a] transition-colors hover:text-chalk">Owner</a></li>
+          <li><a href="/crm/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Owner</a></li>
         </ul>
       </div>
     </footer>

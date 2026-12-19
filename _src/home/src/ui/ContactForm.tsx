@@ -26,7 +26,7 @@ export default function ContactForm() {
 
   if (state === 'sent') {
     return (
-      <div role="status" className="rounded-2xl border border-line bg-panel p-8">
+      <div role="status" className="on-sand rounded-2xl p-8">
         <p className="display text-[28px]">Thanks, got it.</p>
         <p className="mt-3 text-mute">I'll get back to you by email soon.</p>
       </div>
@@ -34,7 +34,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form action={ENDPOINT} method="POST" onSubmit={submit} className="grid gap-4 rounded-2xl border border-line bg-panel p-5 sm:grid-cols-2 sm:p-7">
+    <form action={ENDPOINT} method="POST" onSubmit={submit} className="on-sand grid gap-4 rounded-2xl p-5 text-left sm:grid-cols-2 sm:p-7">
       <input type="hidden" name="_subject" value="spilo.xyz web design inquiry" />
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Your name</span>
@@ -49,7 +49,7 @@ export default function ContactForm() {
         <input className="field" name="business" autoComplete="organization" defaultValue={presetBusiness} required />
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-[14px] text-mute">Current website <span className="text-[#a9a08a]">(if you have one)</span></span>
+        <span className="mb-1.5 block text-[14px] text-mute">Current website (if you have one)</span>
         <input className="field" name="website" inputMode="url" placeholder="yourbusiness.com" />
       </label>
       <label className="block sm:col-span-2">

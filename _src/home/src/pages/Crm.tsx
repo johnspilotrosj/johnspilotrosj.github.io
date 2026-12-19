@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Wordmark } from '../ui/Nav';
+import Droop from '../ui/Droop';
 import { open, type Sealed } from '../sealed';
 
 /* Shape written by outputs/crm/export_site_crm.py (every value a string, "" when blank). */
@@ -14,6 +15,7 @@ type Data = { generated: string; totals: { contacted: number; replied: number; p
 const CLOSED = new Set(['Closed lost', 'Do not contact']);
 const TOOLS = [
   { label: 'Payment page', href: '/pay/', note: '' },
+  { label: 'Stripe payments', href: 'https://dashboard.stripe.com/payments', note: 'opens Stripe' },
   { label: 'Client portal', href: '/portal/', note: '' },
 ];
 
@@ -53,10 +55,10 @@ function LeadCard({ l }: { l: Lead }) {
           <h3 className="text-[19px] font-[680] leading-tight [font-stretch:106%]">{l.business}</h3>
           <p className="mt-1 text-[14px] text-mute">{[l.owner, l.town].filter(Boolean).join(' · ')}</p>
         </div>
-        <span className={`tag ${CLOSED.has(l.stage) ? '' : '!border-violet/50 !text-lilac'}`}>{l.stage || 'No stage'}</span>
+        <span className={`tag ${CLOSED.has(l.stage) ? '' : 'tag-violet'}`}>{l.stage || 'No stage'}</span>
       </div>
       {l.quote && (
-        <div className="mt-4 rounded-xl border border-violet/30 bg-violet/[0.06] px-4 py-3">
+        <div className="mt-4 rounded-xl border border-violet/30 bg-violet/[0.08] px-4 py-3">
           <p className="text-[12px] uppercase tracking-[0.1em] text-lilac">Quoted</p>
           <p className="mt-1 text-[15.5px]">{l.quote}</p>
         </div>
@@ -128,16 +130,21 @@ export default function Crm() {
 
   if (status !== 'open' || !data) {
     return (
-      <main className="grid min-h-svh place-items-center px-5">
-        <div className="w-full max-w-sm">
-          <Wordmark />
-          <h1 className="mt-6 text-[26px] font-[720] [font-stretch:112%]">Owner</h1>
-          {status === 'loading' && <p className="mt-3 text-mute">Loading…</p>}
+      <main className="isolate min-h-svh [--wash:9rem]">
+        <div className="on-forest wash">
+          <div className="mx-auto w-full max-w-sm px-5 pb-8 pt-10">
+            <Wordmark />
+            <h1 className="mt-6 text-[26px] font-[720] [font-stretch:112%]">Owner</h1>
+          </div>
+          <Droop />
+        </div>
+        <div className="after-wash mx-auto w-full max-w-sm px-5 pb-16">
+          {status === 'loading' && <p className="text-mute">Loading…</p>}
           {status === 'none' && (
-            <p className="mt-3 text-mute">No CRM data has been published yet. Run <code className="font-mono text-[13px] text-chalk">publish-crm.sh</code> after setting your passphrase.</p>
+            <p className="text-mute">No CRM data has been published yet. Run <code className="font-mono text-[13px] text-chalk">publish-crm.sh</code> after setting your passphrase.</p>
           )}
           {(status === 'locked' || status === 'opening') && (
-            <form onSubmit={unlock} className="mt-5 space-y-3">
+            <form onSubmit={unlock} className="space-y-3">
               <input type="text" name="username" value="owner" autoComplete="username" readOnly hidden />
               <label className="block">
                 <span className="mb-1.5 block text-[14px] text-mute">Passphrase</span>
@@ -160,16 +167,22 @@ export default function Crm() {
   const t = data.totals;
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/85 backdrop-blur-md">
+      <header className="on-forest sticky top-0 z-40 border-b border-line/70 shadow-[0_12px_30px_-20px_rgb(31_61_43/0.6)]">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 md:px-8">
           <Wordmark />
           <button type="button" onClick={lock} className="btn btn-ghost !min-h-9 !px-4 !text-[14px]">Lock</button>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-5 py-10 md:px-8">
-        <h1 className="display text-[clamp(2.2rem,5vw,3.4rem)]">CRM<span className="text-violet">.</span></h1>
-        <p className="mt-2 text-[14px] text-mute">Everyone who wrote back, and what they were quoted. Updated {when(data.generated)}.</p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <main className="isolate [--wash:9rem]">
+        <section className="on-forest wash">
+          <div className="mx-auto max-w-5xl px-5 pb-8 pt-10 md:px-8">
+            <h1 className="display text-[clamp(2.2rem,5vw,3.4rem)]">CRM<span className="text-violet">.</span></h1>
+            <p className="mt-2 text-[14px] text-mute">Everyone who wrote back, and what they were quoted. Updated {when(data.generated)}.</p>
+          </div>
+          <Droop flip />
+        </section>
+        <div className="after-wash mx-auto max-w-5xl px-5 pb-10 md:px-8">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           <Stat label="Contacted" value={t.contacted} />
           <Stat label="Wrote back" value={t.replied} />
           <Stat label="Pricing sent" value={t.pricing} />
@@ -201,6 +214,7 @@ export default function Crm() {
             </li>
           ))}
         </ul>
+        </div>
       </main>
     </>
   );

@@ -20,8 +20,30 @@ has `noindex, nofollow`. It is shared by link only.
 4. Rebuild and push.
 
 ## Payments
-`src/pay.ts` holds the three Stripe Payment Links ($950 build, $100/mo,
-$1,000/yr). Empty links show no button. Paste the URLs and rebuild.
+The site is static, so payments are Stripe Payment Links pasted into
+`PAY_LINKS` in `src/pay.ts`: $950 build, $100/mo, $1,000/yr, and the plan with
+MLS search at $150/mo or $1,500/yr (its own row under the three cards). All
+five are live since 2026-12-19. Nothing else has to change:
+
+- `/pay/` shows a button only for a link that is set. Blank links show the
+  "I'll email you a payment link" wording instead.
+- A link that starts `https://buy.stripe.com/test_` is a Stripe test link. The
+  page then shows a "Test mode" notice, so test links can go live safely.
+- `/pay/?business=<slug>` (the portal links here this way) shows "Paying for
+  <business>" and adds `client_reference_id=<slug>` to each button. Stripe
+  attaches it to the payment's Checkout Session (it arrives in the
+  `checkout.session.completed` event); Stripe's docs don't say it is shown on
+  the dashboard, so each link also gets a "Business name" custom field, which
+  is shown on the payment page.
+- In Stripe, each link's "After payment" tab sends customers to
+  `https://spilo.xyz/pay/thanks/` instead of a confirmation page. That page
+  can be opened by anyone, so it never says a payment was verified.
+- Receipts are off by default in Stripe (Settings > Business > Customer
+  emails > Successful payments), so the pages don't promise one.
+- `node --test scripts/pay.test.ts` fails if a pasted link is not a Stripe
+  payment link (a dashboard address, a typo, a look-alike host).
+
+After pasting: run the tests, rebuild, commit, push.
 
 ## Owner CRM
 `/crm/` fetches `/crm/data.json`, which is the CRM export sealed with John's

@@ -77,7 +77,7 @@ function Stage({ s }: { s: Site }) {
       </div>
 
       <p className="mt-2 text-[14.5px] p-mute">
-        Happy with it? <a href="/pay/" className="p-link">Approved your site? Pay here</a> and I'll put it live on your own domain.
+        Happy with it? <a href={`/pay/?business=${s.slug}`} className="p-link">Approved your site? Pay here</a> and I'll put it live on your own domain.
       </p>
     </div>
   );

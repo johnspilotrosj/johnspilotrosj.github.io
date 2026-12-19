@@ -15,7 +15,7 @@ export function Wordmark() {
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/80 backdrop-blur-md">
+    <header className="on-forest sticky top-0 z-40 border-b border-line/70 shadow-[0_12px_30px_-20px_rgb(31_61_43/0.6)]">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <Wordmark />
         <div className="flex items-center gap-1 sm:gap-2">

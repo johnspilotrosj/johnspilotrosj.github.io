@@ -20,7 +20,7 @@ export default function SiteCard({ site, big = false }: { site: Site; big?: bool
           <h3 className={`font-[680] leading-tight [font-stretch:108%] ${big ? 'text-[21px]' : 'text-[18px]'}`}>{site.name}</h3>
           <p className="mt-1 text-[15px] text-mute">{site.kind} · {site.town}</p>
         </div>
-        <span className={`tag shrink-0 ${site.status === 'live' ? 'tag-live' : ''}`}>{site.status === 'live' ? 'Live' : 'Concept'}</span>
+        <span className={`tag shrink-0 ${site.status === 'live' ? 'tag-live' : 'tag-violet'}`}>{site.status === 'live' ? 'Live' : 'Concept'}</span>
       </div>
       {big && <p className="mt-3 text-[15px] font-[600] text-lilac">Open the site <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span></p>}
     </a>
