@@ -36,7 +36,7 @@ function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
         <div>
           <p className="eyebrow rise">Web design · Idaho</p>
-          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">Idaho</span> businesses<span className="text-violet">.</span></h1>
+          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">Idaho</span> businesses</h1>
           <div className="rise" style={{ animationDelay: '130ms' }}>
             <p className="mt-7 max-w-[34rem] text-[19px] leading-relaxed text-mute">
               I'm John Spilotros. I design and build websites for local businesses in Valley County and around Idaho.
@@ -160,7 +160,7 @@ export default function Home() {
 
         <section id="about" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <Reveal className="on-sand grid gap-8 rounded-2xl p-7 md:grid-cols-[auto_1fr] md:gap-12 md:p-10">
-            <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John<span className="text-violet">.</span></p>
+            <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John</p>
             <div className="space-y-4 text-[17px] leading-relaxed text-mute">
               <p>I build every site myself, start to finish, and I'm the one who answers when you write. I work with local businesses in Valley County and around Idaho.</p>
               <p>Recent concepts include a music store in Sandpoint, a tavern in Grangeville, a saloon in Garden Valley, an accounting office in McCall and a real estate agent on the Camas Prairie.</p>

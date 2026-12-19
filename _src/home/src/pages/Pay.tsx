@@ -24,7 +24,7 @@ export default function Pay() {
         <section className="on-forest wash">
           <div className="rise mx-auto max-w-5xl px-5 pb-12 pt-14 md:px-8 lg:pt-20">
             <p className="eyebrow">Payments</p>
-            <h1 className="display mt-4 text-[clamp(2.4rem,6vw,4.2rem)]">Pay for your website<span className="text-violet">.</span></h1>
+            <h1 className="display mt-4 text-[clamp(2.4rem,6vw,4.2rem)]">Pay for your website</h1>
             <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-mute">
               {mode === 'off'
                 ? "Once you've approved your finished site, I'll email you a secure payment link. Nothing is due before then."

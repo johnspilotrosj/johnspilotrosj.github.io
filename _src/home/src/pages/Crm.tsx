@@ -176,7 +176,7 @@ export default function Crm() {
       <main className="isolate [--wash:9rem]">
         <section className="on-forest wash">
           <div className="mx-auto max-w-5xl px-5 pb-8 pt-10 md:px-8">
-            <h1 className="display text-[clamp(2.2rem,5vw,3.4rem)]">CRM<span className="text-violet">.</span></h1>
+            <h1 className="display text-[clamp(2.2rem,5vw,3.4rem)]">CRM</h1>
             <p className="mt-2 text-[14px] text-mute">Everyone who wrote back, and what they were quoted. Updated {when(data.generated)}.</p>
           </div>
           <Droop flip />

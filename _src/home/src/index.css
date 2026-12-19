@@ -117,17 +117,21 @@ body {
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
 
-/* ---------- Client portal, 60-30-10 too: green preview stage, sand directory, purple accents ---------- */
-html.portal-html { background: #e8dcc4; color-scheme: light; scroll-padding-top: 1rem; }
-html.portal-html body { background: #e8dcc4; color: #1f3d2b; }
+/* ---------- Client portal: one green header (find your business + the picked one) that droops into a white page; sand display for the previews, purple accents ---------- */
+html.portal-html { background: #1f3d2b; color-scheme: light; scroll-padding-top: 1rem; }
+html.portal-html body { background: #ffffff; color: #1f3d2b; }
 html.portal-html ::selection { background: #8b5cf6; color: #fff; }
 html.portal-html :focus-visible { outline-color: #8b5cf6; }
-.p-light { --p-bg: #e8dcc4; --p-text: #1f3d2b; --p-mute: #4e6053; --p-line: #cdbd9c; --p-panel: #f3ecde; --p-hover: #ddcfb1; --p-violet-text: #5b21b6; background: var(--p-bg); color: var(--p-text); }
-.p-dark { --p-bg: #1f3d2b; --p-text: #e8dcc4; --p-mute: #bdb39b; --p-line: #3a5c46; --p-panel: #24452f; --p-hover: #2a4e37; --p-violet-text: #c4b0ff; background: var(--p-bg); color: var(--p-text); }
+.p-light { --p-bg: #ffffff; --p-text: #1f3d2b; --p-mute: #4e6053; --p-line: #e2d9c5; --p-panel: #f4eee1; --p-hover: #f4eee1; --p-sel: #e8dcc4; --p-violet-text: #5b21b6; background-color: var(--p-bg); color: var(--p-text); }
+.p-sand { --p-bg: #e8dcc4; --p-text: #1f3d2b; --p-mute: #4e6053; --p-line: #cdbd9c; --p-panel: #f3ecde; --p-hover: #ddcfb1; --p-sel: #f3ecde; --p-violet-text: #5b21b6; background-color: var(--p-bg); color: var(--p-text); }
+.p-dark { --p-bg: #1f3d2b; --p-text: #e8dcc4; --p-mute: #bdb39b; --p-line: #3a5c46; --p-panel: #24452f; --p-hover: #2a4e37; --p-sel: #2a4e37; --p-violet-text: #c4b0ff; background-color: var(--p-bg); color: var(--p-text); }
 .p-mute { color: var(--p-mute); }
 .p-rule { border-color: var(--p-line); }
 .p-panel { background: var(--p-panel); }
-.p-stage { background-image: radial-gradient(50rem 30rem at 95% -5%, rgb(139 92 246 / .28), transparent 70%), radial-gradient(rgb(232 220 196 / .08) 1px, transparent 1px); background-size: auto, 22px 22px; }
+/* Purple light in the header's top right corner; it is gone well before the bottom edge. */
+.p-head { background-image: radial-gradient(46rem 18rem at 92% -10%, rgb(139 92 246 / .26), transparent 70%); }
+/* The sand display the previews stand on: fine dots and a purple glow. */
+.p-display { background-image: radial-gradient(34rem 22rem at 100% 0%, rgb(139 92 246 / .22), transparent 70%), radial-gradient(rgb(31 61 43 / .1) 1px, transparent 1px); background-size: auto, 22px 22px; }
 .p-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45em; min-height: 2.9rem; padding: 0 1.2rem; border-radius: 10px; font-weight: 650; font-size: 15.5px; transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 .p-btn-main { background: #8558ec; color: #fff; box-shadow: 0 8px 24px -12px rgb(139 92 246 / .9); }
 .p-btn-main:hover { background: #7c3aed; box-shadow: 0 0 0 3px rgb(139 92 246 / .35); }
@@ -140,19 +144,20 @@ html.portal-html :focus-visible { outline-color: #8b5cf6; }
 .p-chip-concept { background: rgb(139 92 246 / .16); color: var(--p-violet-text); }
 .p-chip-concept::before { background: #8b5cf6; }
 .p-chip-live { background: var(--p-text); color: var(--p-bg); }
-.p-search { width: 100%; border: 1px solid var(--p-line); border-radius: 12px; background: var(--p-panel); padding: .8rem 1rem .8rem 2.6rem; font: inherit; font-size: 16px; color: var(--p-text); }
-.p-search:focus { outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgb(139 92 246 / .22); }
-.p-search::placeholder { color: var(--p-mute); }
+/* The search box is light on the green header, so it reads as the thing to type in. */
+.p-search { width: 100%; border: 1px solid transparent; border-radius: 12px; background: #fbf7ee; padding: .8rem 1rem .8rem 2.6rem; font: inherit; font-size: 16px; color: #1f3d2b; }
+.p-search:focus { outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgb(139 92 246 / .45); }
+.p-search::placeholder { color: #5e6d61; }
 .p-row { display: flex; width: 100%; align-items: center; gap: .9rem; padding: .7rem .75rem; border-radius: 12px; text-align: left; transition: background-color 160ms ease; }
 .p-row:hover { background: var(--p-hover); }
-.p-row[aria-current="true"] { background: var(--p-panel); box-shadow: inset 4px 0 0 #8b5cf6, 0 6px 18px -12px rgb(31 61 43 / .4); }
+.p-row[aria-current="true"] { background: var(--p-sel); box-shadow: inset 4px 0 0 #8b5cf6, 0 6px 18px -12px rgb(31 61 43 / .4); }
 .p-thumb { width: 72px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--p-line); flex: none; }
 /* Page buttons: pick a page, the previews follow. */
 .p-pill { display: inline-flex; align-items: center; gap: .45em; min-height: 2.5rem; padding: 0 .95rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--p-text) 35%, transparent); font-size: 14.5px; font-weight: 600; color: var(--p-text); transition: border-color 160ms ease, background-color 160ms ease; }
 .p-pill:hover { border-color: var(--p-text); }
 .p-pill[aria-pressed="true"] { background: #8558ec; border-color: #8558ec; color: #fff; }
 .p-pill[aria-pressed="true"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-.p-frame { border-radius: 12px; overflow: hidden; background: #fbf7ee; border: 1px solid var(--p-line); box-shadow: 0 30px 60px -30px rgb(8 20 13 / .75); }
+.p-frame { border-radius: 12px; overflow: hidden; background: #fbf7ee; border: 1px solid #3a5c46; box-shadow: 0 30px 60px -30px rgb(31 61 43 / .7); }
 .p-frame-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: 1px solid #3a5c46; background: #1a3425; }
 .p-frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3f6049; }
 .p-frame-bar span { margin-left: 8px; font-family: var(--font-mono); font-size: 11px; color: #bdb39b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

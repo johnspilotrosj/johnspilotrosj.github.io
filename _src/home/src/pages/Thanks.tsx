@@ -11,7 +11,7 @@ export default function Thanks() {
         <section className="on-forest wash">
           <div className="rise mx-auto max-w-3xl px-5 pb-12 pt-14 md:px-8 lg:pt-20">
             <p className="eyebrow">Payment</p>
-            <h1 className="display mt-4 text-[clamp(2.4rem,6vw,4.2rem)]">Thank you<span className="text-violet">.</span></h1>
+            <h1 className="display mt-4 text-[clamp(2.4rem,6vw,4.2rem)]">Thank you</h1>
             <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-mute">Thanks for your payment. I'll email you to confirm it and line up the next step.</p>
           </div>
           <Droop />
