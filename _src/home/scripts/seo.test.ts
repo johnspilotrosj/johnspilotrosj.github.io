@@ -1,0 +1,76 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+
+/* Search rule for spilo.xyz (John, 2026-12-19): ONLY the front page is listed on search
+   engines. Client mockups, the portal, pay, owner and sign-in pages must never be. These
+   tests read the built site (repo root), so run them after `npm run build`. */
+
+const ROOT = resolve(import.meta.dirname, '../../..');
+const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
+
+function htmlFiles(dir = ROOT, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    if (name === '_src' || name === 'node_modules' || name.startsWith('.')) continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) htmlFiles(p, out);
+    else if (name.endsWith('.html')) out.push(relative(ROOT, p));
+  }
+  return out;
+}
+
+const robotsMeta = (html: string) => /<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i.exec(html)?.[1] ?? '';
+
+test('robots.txt lets crawlers in (so they can read the noindex tags) and names the sitemap', () => {
+  const lines = read('robots.txt').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  assert.ok(!lines.some((l) => /^disallow:\s*\/$/i.test(l)), 'the whole site must not be blocked');
+  assert.ok(lines.includes('Sitemap: https://spilo.xyz/sitemap.xml'));
+  assert.ok(lines.includes('Disallow: /crm/data.json'));
+});
+
+test('the sitemap lists the front page and nothing else', () => {
+  const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, ['https://spilo.xyz/']);
+});
+
+test('the front page is open to search engines and points at itself', () => {
+  const html = read('index.html');
+  assert.ok(!/<meta\s+name=["'](robots|googlebot)["'][^>]*(noindex|none)/i.test(html), 'front page must not carry a noindex tag');
+  assert.equal(/<link rel="canonical" href="([^"]*)">/.exec(html)?.[1], 'https://spilo.xyz/');
+  assert.equal((html.match(/<link rel="canonical"/g) ?? []).length, 1);
+  assert.match(html, /<title>[^<]*Idaho[^<]*<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]{70,}">/);
+});
+
+test('every other page stays out of search engines', () => {
+  const others = htmlFiles().filter((f) => f !== 'index.html');
+  assert.ok(others.length >= 25, `expected the mockups to be found, got ${others.length} pages`);
+  for (const f of others) assert.match(robotsMeta(read(f)), /noindex/i, `${f} must say noindex`);
+});
+
+test('the front page content is in the HTML itself, not only drawn by script', () => {
+  const html = read('index.html');
+  const root = html.slice(html.indexOf('<div id="root">'));
+  assert.match(root, /<h1[^>]*>Websites for <span[^>]*>Idaho<\/span> businesses<\/h1>/);
+  for (const text of ['free mockup', 'You see it', 'Simple prices', '$950', 'Hi, I&#x27;m John', 'Want to see yours?', 'Triangle Tavern']) {
+    assert.ok(root.includes(text), `missing in HTML: ${text}`);
+  }
+  assert.match(root, /<a[^>]+href="\/portal\/"/);
+  assert.match(root, /<form[^>]+action="https:\/\/formspree\.io\/f\/mvzjjkjb"/);
+});
+
+test('business markup parses and matches what the page says', () => {
+  const html = read('index.html');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  const graph = JSON.parse(blocks[0][1])['@graph'] as Array<Record<string, unknown>>;
+  const business = graph.find((n) => n['@type'] === 'ProfessionalService')!;
+  assert.equal(business.url, 'https://spilo.xyz/');
+  assert.equal((business.founder as { name: string }).name, 'John Spilotros');
+  const text = JSON.stringify(graph);
+  assert.ok(!/Boise|Treasure Valley|telephone/i.test(text), 'no Boise, Treasure Valley or phone number');
+  const prices = (business.makesOffer as Array<{ price: string }>).map((o) => o.price);
+  assert.deepEqual(prices, ['950', '100']);
+  assert.ok(html.includes('$950') && html.includes('$100'));
+});

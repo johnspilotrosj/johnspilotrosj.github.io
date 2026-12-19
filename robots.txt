@@ -1,3 +1,9 @@
-# spilo.xyz is private. No search engine or crawler should read any of it.
+# spilo.xyz: only the front page is meant for search engines (see sitemap.xml).
+# Every other page (client mockups, portal, pay, owner, sign-in) carries a noindex tag.
+# Crawlers have to be able to read a page to see that tag, so those pages are NOT blocked
+# here; blocking them could get their bare addresses listed anyway.
 User-agent: *
-Disallow: /
+Disallow: /crm/data.json
+Allow: /
+
+Sitemap: https://spilo.xyz/sitemap.xml

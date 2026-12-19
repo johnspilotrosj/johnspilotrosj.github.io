@@ -6,3 +6,4 @@
 _src/home/node_modules/
 _src/home/*.tsbuildinfo
 _src/home/*.png
+_src/home/.ssr/

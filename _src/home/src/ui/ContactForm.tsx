@@ -1,7 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-/* /?business=Name#contact (from the client portal's "Request a change") fills in the business. */
-const presetBusiness = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('business') ?? '' : '';
 
 const ENDPOINT = 'https://formspree.io/f/mvzjjkjb';
 type State = 'idle' | 'sending' | 'sent' | 'error';
@@ -9,6 +7,14 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
 /** Posts to Formspree, which emails John. Works as a plain form if fetch fails to load. */
 export default function ContactForm() {
   const [state, setState] = useState<State>('idle');
+  const business = useRef<HTMLInputElement>(null);
+
+  /* /?business=Name#contact (from the client portal's "Request a change") fills in the business.
+     Done after the page is up, because the built HTML is the same for every visitor. */
+  useEffect(() => {
+    const preset = new URLSearchParams(location.search).get('business');
+    if (preset && business.current && !business.current.value) business.current.value = preset;
+  }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,7 +52,7 @@ export default function ContactForm() {
       </label>
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Business name</span>
-        <input className="field" name="business" autoComplete="organization" defaultValue={presetBusiness} required />
+        <input ref={business} className="field" name="business" autoComplete="organization" required />
       </label>
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Current website (if you have one)</span>

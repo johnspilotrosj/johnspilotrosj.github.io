@@ -7,8 +7,21 @@ own light theme; `/work/` forwards here), `/pay/`
 own folders (`/mccall-accounting/` etc.) are plain HTML and are not touched by
 this build.
 
-The whole site stays private: robots.txt disallows everything and every page
-has `noindex, nofollow`. It is shared by link only.
+## Search engines
+Since 2026-12-19 the front page (`/`) is the one page search engines may list:
+it has a canonical link, business markup (JSON-LD) and is the only address in
+`/sitemap.xml`. Every other page (client mockups, portal, pay, owner, sign-in)
+keeps `noindex, nofollow`, so a mockup never shows up in a search under a real
+business's name. robots.txt does not block those pages on purpose: a crawler
+has to read a page to see its noindex tag. `node --test scripts/seo.test.ts`
+(run after a build) fails if the front page loses any of this or if any other
+page, including a new mockup, is missing its noindex tag.
+
+`npm run build` also writes the front page's content into `index.html`
+(`scripts/prerender.mjs`), so it is readable without running script; the
+browser then takes over that markup (`src/mount.tsx`). Anything the front page
+draws must therefore render the same at build time and in the browser: read
+`location`, the date and the like in an effect, not during render.
 
 ## Adding a site to the directory
 1. Put the mockup in its own folder at the repo root.

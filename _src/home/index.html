@@ -3,17 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Websites for Idaho businesses · John Spilotros</title>
-<meta name="description" content="John Spilotros builds websites for local businesses in Valley County and around Idaho. Free mockup first; you pay only after you approve the finished site.">
-<!-- Private on purpose: spilo.xyz is shared by link, never listed on search engines. -->
-<meta name="robots" content="noindex, nofollow">
+<title>Web design for Idaho businesses · John Spilotros</title>
+<meta name="description" content="John Spilotros designs and builds websites for local businesses in Valley County and around Idaho. Free mockup first; you pay $950 only after you approve the finished site.">
+<!-- The front page is the one page of spilo.xyz that search engines may list. Every other page
+     (client mockups, portal, pay, owner, sign-in) keeps noindex; scripts/seo.test.ts checks both. -->
+<link rel="canonical" href="https://spilo.xyz/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://spilo.xyz/#website", "url": "https://spilo.xyz/", "name": "John Spilotros Web Design", "alternateName": "spilo.xyz", "inLanguage": "en-US", "publisher": {"@id": "https://spilo.xyz/#business"}}, {"@type": "ProfessionalService", "@id": "https://spilo.xyz/#business", "name": "John Spilotros Web Design", "url": "https://spilo.xyz/", "image": "https://spilo.xyz/assets/work/og.jpg", "description": "Websites for local businesses in Valley County and around Idaho. Free mockup first; you pay only after you approve the finished site.", "founder": {"@type": "Person", "name": "John Spilotros", "jobTitle": "Web designer"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Valley County, Idaho"}, {"@type": "State", "name": "Idaho"}], "knowsAbout": ["Web design", "Small business websites", "Google Business Profile"], "priceRange": "$950", "makesOffer": [{"@type": "Offer", "name": "Website", "description": "Up to 5 pages, built for phones first. One time, paid only after you approve the finished site.", "price": "950", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Monthly plan", "description": "Hosting, domain renewal, unlimited updates and your Google Business Profile kept current. Per month, optional, no contract.", "price": "100", "priceCurrency": "USD"}]}]}</script>
+<!-- Without JavaScript the scroll-in sections would stay faded out; show them. -->
+<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1f3d2b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Websites for Idaho businesses">
-<meta property="og:description" content="John Spilotros builds websites for local businesses in Valley County and around Idaho. Free mockup first; you pay only after you approve the finished site.">
+<meta property="og:description" content="John Spilotros designs and builds websites for local businesses in Valley County and around Idaho. Free mockup first; you pay $950 only after you approve the finished site.">
 <meta property="og:image" content="https://spilo.xyz/assets/work/og.jpg">
 <meta property="og:url" content="https://spilo.xyz/">
+<meta property="og:site_name" content="John Spilotros Web Design">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -21,15 +26,6 @@
 </head>
 <body>
 <div id="root"></div>
-<noscript><div style="font-family:system-ui,sans-serif;background:#1f3d2b;color:#e8dcc4;max-width:40rem;margin:0 auto;padding:2rem 1.25rem;line-height:1.6"><h1>Websites for Idaho businesses</h1><p>I'm John Spilotros. I build websites for local businesses in Valley County and around Idaho. Free mockup first; you pay only after you approve the finished site.</p><p><a style="color:#c4b0ff" href="/portal/">See my work &rarr;</a></p><h2>Want a free mockup?</h2><form action="https://formspree.io/f/mvzjjkjb" method="POST" style="display:grid;gap:.6rem;margin-top:1rem">
-<input type="hidden" name="_subject" value="spilo.xyz web design inquiry">
-<label>Your name <input name="name" required style="width:100%"></label>
-<label>Email <input name="email" type="email" required style="width:100%"></label>
-<label>Business name <input name="business" required style="width:100%"></label>
-<label>Current website <input name="website" style="width:100%"></label>
-<label>Anything I should know? <textarea name="message" rows="4" style="width:100%"></textarea></label>
-<button type="submit">Send</button>
-</form></div></noscript>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

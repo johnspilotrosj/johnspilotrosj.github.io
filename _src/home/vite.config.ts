@@ -4,10 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'node:path';
 
 // Builds straight into the site root: /, /portal/, /crm/, /pay/, /pay/thanks/ plus assets/home/*.
+// `npm run build` then renders the front page into index.html (scripts/prerender.mjs).
 // emptyOutDir stays off so nothing else in the repo (client mockups, crm/data.json) is touched.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: '/',
+  // Footer year: the same value in the build-time render and in the browser's first draw.
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
   build: {
     outDir: '../../',
     emptyOutDir: false,

@@ -1,8 +1,19 @@
+import { useEffect, useState } from 'react';
+
+declare const __BUILD_YEAR__: number;
+
+/** Starts as the build year (so the built HTML and the browser agree), then the real one. */
+function Year() {
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+  return <>{year}</>;
+}
+
 export default function Footer() {
   return (
     <footer className="mt-12 border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[14px] text-mute md:flex-row md:items-center md:justify-between md:px-8">
-        <p>© {new Date().getFullYear()} John Spilotros · Websites for local businesses in Valley County and around Idaho</p>
+        <p>© <Year /> John Spilotros · Websites for local businesses in Valley County and around Idaho</p>
         <ul className="flex items-center gap-1">
           <li><a href="/portal/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Client portal</a></li>
           <li><a href="/pay/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Pay</a></li>
