@@ -15,8 +15,6 @@ const CLOSED = new Set(['Closed lost', 'Do not contact']);
 const TOOLS = [
   { label: 'Payment page', href: '/pay/', note: '' },
   { label: 'Work directory', href: '/work/', note: '' },
-  { label: 'Open house sign-in', href: '/signin/', note: '' },
-  { label: 'RE Dashboard', href: '/dashboard/', note: 'needs its database rebuilt' },
 ];
 
 function when(ts: string): string {
