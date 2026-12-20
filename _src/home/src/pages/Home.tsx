@@ -4,7 +4,7 @@ import Reveal from '../ui/Reveal';
 import ContactForm from '../ui/ContactForm';
 import Droop from '../ui/Droop';
 import ProcessTimeline from '../ui/ProcessTimeline';
-import { EMAIL, PHONE, PHONE_TEL, PLACE } from '../contact';
+import { BOOKING, EMAIL, PHONE, PHONE_TEL, PLACE } from '../contact';
 
 /* John approved this wording on 2026-12-19 ("Yes, add it"). Every answer repeats something the page or
    his price sheet already says. "How long does it take?" is left out until he gives the real numbers. */
@@ -58,6 +58,7 @@ function ReachJohn() {
       <ul className="mt-4 grid gap-1 text-[16px]">
         <li><a href={`tel:${PHONE_TEL}`} className="inline-flex min-h-11 items-center gap-2 font-[600] underline decoration-violet/40 underline-offset-4">Call or text {PHONE}</a></li>
         <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center gap-2 font-[600] underline decoration-violet/40 underline-offset-4">{EMAIL}</a></li>
+        <li><a href={BOOKING} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 font-[600] underline decoration-violet/40 underline-offset-4">Book a 30-minute call</a></li>
       </ul>
       <p className="mt-2 border-t border-line pt-3 text-[14.5px] text-mute">
         Got an email from me?{' '}
@@ -212,7 +213,7 @@ export default function Home() {
               <p className="eyebrow">Free mockup</p>
               <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">Want to see yours?</h2>
               <p className="mx-auto mt-4 max-w-xl">Tell me about your business. If it's a fit, I'll build a mockup you can click through, free.</p>
-              <p className="mx-auto mt-3 max-w-xl text-[15.5px]">Rather talk? Email <a href={`mailto:${EMAIL}`} className="font-[650] underline underline-offset-4">{EMAIL}</a> or call or text <a href={`tel:${PHONE_TEL}`} className="font-[650] underline underline-offset-4 whitespace-nowrap">{PHONE}</a>.</p>
+              <p className="mx-auto mt-3 max-w-xl text-[15.5px]">Rather talk? Email <a href={`mailto:${EMAIL}`} className="font-[650] underline underline-offset-4">{EMAIL}</a> or call or text <a href={`tel:${PHONE_TEL}`} className="font-[650] underline underline-offset-4 whitespace-nowrap">{PHONE}</a>, or <a href={BOOKING} target="_blank" rel="noopener" className="font-[650] underline underline-offset-4 whitespace-nowrap">book a 30-minute call</a>.</p>
             </Reveal>
             <Reveal delay={0.08} className="mx-auto mt-10 max-w-3xl"><ContactForm /></Reveal>
           </div>
