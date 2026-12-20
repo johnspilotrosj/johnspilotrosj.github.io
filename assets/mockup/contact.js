@@ -6,6 +6,12 @@
    Added 2026-12-20 on John's say-so (phone: his Google Voice number). */
 (function () {
   if (window.top !== window.self) return;
+  /* Visit counter: lets John see when the business a concept was made for opens it (Privacy page says so). */
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = '//gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://johnspilo.goatcounter.com/count');
+  document.head.appendChild(gc);
   var NAMES = {
     'wilburn-custom-shop': 'Wilburn Custom Shop',
     'triangle-tavern': 'Triangle Tavern',

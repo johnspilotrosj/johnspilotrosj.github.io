@@ -6,7 +6,7 @@ import { EMAIL, PHONE, PHONE_TEL } from '../contact';
 
 /* Plain-language Privacy and Terms (John, 2026-12-20: "do everything you can" on the council's list).
    Every statement here repeats something the front page, FAQ or price sheet already says, or is a fact
-   about how the site is built. If the site ever gets analytics, cookies or a new form provider, change
+   about how the site is built. If the site ever gets cookies, a different counter or a new form provider, change
    the Privacy page in the same commit. Kept out of search engines like every page but the front page. */
 
 const UPDATED = 'December 20, 2026';
@@ -60,7 +60,8 @@ export function Privacy() {
         <p>A link in an email from me can carry a short label, such as <code>?from=your-business</code>, so I know which message you opened. Your browser keeps it for the visit, and it is sent along with the form if you fill one in. It is not a cookie and is not shared with anyone.</p>
       </Part>
       <Part title="Cookies and tracking">
-        <p>This site sets no cookies and runs no analytics or advertising scripts. Its host, GitHub Pages, may keep ordinary server logs, such as your IP address, as any web host does.</p>
+        <p>This site sets no cookies and runs no advertising scripts. It does count visits with GoatCounter, a small privacy-friendly counter. It records which page was opened, roughly what country the visit came from, the kind of device and browser, and which site sent you. It does not use cookies, does not follow you around the web, and does not keep your IP address. Only I can see the numbers, and I use them to see what people read. GoatCounter runs the counting service under its own privacy policy.</p>
+        <p>The free concept pages I make for businesses are counted the same way, so I can tell whether the business I made one for has looked at it. Its host, GitHub Pages, may keep ordinary server logs, such as your IP address, as any web host does.</p>
       </Part>
       <Part title="Payments">
         <p>Cards are taken on Stripe's secure checkout page. I never see or store your card number.</p>

@@ -21,8 +21,23 @@ const preloadHeadingFont = {
   },
 };
 
+/* Visit counter (John, 2026-12-20): GoatCounter, no cookies, dashboard private to John. On every public
+   page; never on the sealed owner CRM. Concept pages get it from assets/mockup/contact.js. If this ever
+   changes, change the Privacy page in the same commit. */
+const COUNTER = '<script data-goatcounter="https://johnspilo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
+const visitCounter = {
+  name: 'visit-counter',
+  transformIndexHtml: {
+    order: 'post' as const,
+    handler(html: string, ctx: { path?: string }) {
+      if ((ctx.path ?? '').includes('/crm/')) return html;
+      return html.replace('</head>', `  ${COUNTER}\n</head>`);
+    },
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadHeadingFont],
+  plugins: [react(), tailwindcss(), preloadHeadingFont, visitCounter],
   base: '/',
   // Footer year: the same value in the build-time render and in the browser's first draw.
   define: { __BUILD_YEAR__: new Date().getFullYear() },

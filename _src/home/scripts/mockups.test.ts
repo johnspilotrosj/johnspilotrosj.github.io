@@ -40,3 +40,11 @@ test('privacy and terms exist, are kept out of search, and are linked from the f
   const home = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.ok(home.includes('href="/privacy/"') && home.includes('href="/terms/"'));
 });
+
+test('the visit counter is on every public page and never on the owner CRM', () => {
+  const pages = ['index.html', 'about/index.html', 'pay/index.html', 'pay/thanks/index.html', 'portal/index.html', 'privacy/index.html', 'terms/index.html'];
+  for (const f of pages) assert.ok(readFileSync(join(ROOT, f), 'utf8').includes('johnspilo.goatcounter.com/count'), `${f} has no counter`);
+  assert.ok(!readFileSync(join(ROOT, 'crm/index.html'), 'utf8').includes('goatcounter'), 'the CRM must not load the counter');
+  assert.ok(readFileSync(join(ROOT, 'assets/mockup/contact.js'), 'utf8').includes('johnspilo.goatcounter.com/count'));
+  assert.match(readFileSync(join(ROOT, 'privacy/index.html'), 'utf8'), /noindex/);
+});
