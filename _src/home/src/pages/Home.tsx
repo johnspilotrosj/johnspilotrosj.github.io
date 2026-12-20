@@ -5,6 +5,20 @@ import ContactForm from '../ui/ContactForm';
 import Droop from '../ui/Droop';
 import ProcessTimeline from '../ui/ProcessTimeline';
 
+/* John approved this wording on 2026-12-19 ("Yes, add it"). Every answer repeats something the page or
+   his price sheet already says. "How long does it take?" is left out until he gives the real numbers. */
+const FAQ = [
+  { q: 'Do I pay anything up front?', a: "No. The mockup is free, and nothing is due until you've approved the finished site. Then it's $950, one time." },
+  { q: "What if I don't like the mockup?", a: "Tell me what to change and I'll change it. If it still isn't for you, you walk away and owe nothing." },
+  { q: 'What do you need from me to start?', a: "Your business name and your current website, if you have one. I build the mockup from what's already public: your hours, services and photos. After that, you send whatever you want changed." },
+  { q: 'Who owns the website and the domain?', a: "You do. The domain is registered in your name, not mine, and there's no contract." },
+  { q: 'I already have a website. Can you replace it?', a: "Yes. You keep your domain, so your web address stays the same. The new site takes the old one's place once you've approved it." },
+  { q: 'Do I have to pay every month?', a: 'No. With no monthly fee you pay only for your domain, about $20 a year, and $20 to $50 when you want a change. Or for $100 a month I handle hosting, updates and your Google Business Profile.' },
+  { q: "How do I get something changed after it's live?", a: 'Email me what you need. Updates are usually done the same or next business day.' },
+  { q: 'Will my site show up on Google?', a: "Every site comes with the basics Google looks for: clear page titles, your business details, and pages that work well on phones. I don't promise a ranking, because no one honestly can." },
+  { q: 'How do I pay?', a: "By card, through Stripe's secure checkout. I never see or store your card number." },
+];
+
 const STEPS = [
   { paid: '$0', title: 'I build you a free mockup', body: 'A working version of your new site, made from your real details: hours, menu, services, photos. It costs nothing to look.' },
   { paid: '$0', title: 'You tell me what to change', body: 'Colors, wording, photos, pages. We go back and forth until it feels like yours.' },
@@ -146,6 +160,22 @@ export default function Home() {
                 <div className="mt-auto pt-8"><a href="#contact" className="btn btn-main w-full justify-center">Inquire</a></div>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        <section id="questions" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+          <Reveal>
+            <p className="eyebrow">Questions</p>
+            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Questions people <span className="text-violet">ask</span></h2>
+          </Reveal>
+          {/* Shown in full, not behind click-to-open rows: three across, two on a tablet, one on a phone. */}
+          <div className="faq mt-10">
+            {FAQ.map((f, i) => (
+              <Reveal key={f.q} delay={(i % 3) * 0.06} className="faq-item">
+                <h3 className="text-[18px] font-[620] leading-snug [font-stretch:108%]">{f.q}</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-mute">{f.a}</p>
+              </Reveal>
+            ))}
           </div>
         </section>
 

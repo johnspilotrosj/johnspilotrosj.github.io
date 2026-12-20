@@ -70,6 +70,18 @@ test('the front page content is in the HTML itself, not only drawn by script', (
   assert.match(root, /<form[^>]+action="https:\/\/formspree\.io\/f\/mvzjjkjb"/);
 });
 
+test('the questions and their answers are in the HTML, each question as a heading', () => {
+  const html = read('index.html');
+  const root = html.slice(html.indexOf('<div id="root">'));
+  const questions = [...root.matchAll(/<h3[^>]*>([^<]+\?)<\/h3>/g)].map((m) => m[1]);
+  assert.equal(questions.length, 9, `expected 9 questions, got ${questions.length}`);
+  for (const text of ['Do I pay anything up front?', 'Who owns the website and the domain?', 'registered in your name, not mine', 'Will my site show up on Google?']) {
+    assert.ok(root.includes(text), `missing in HTML: ${text}`);
+  }
+  // No ranking promises on the page.
+  assert.ok(root.includes('I don&#x27;t promise a ranking'));
+});
+
 test('the process is in the HTML in the order it happens, and readable without script', () => {
   const html = read('index.html');
   const root = html.slice(html.indexOf('<div id="root">'));
