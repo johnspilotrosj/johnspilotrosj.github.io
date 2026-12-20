@@ -17,7 +17,7 @@ import { EMAIL, PHONE, PHONE_TEL, PLACE } from '../contact';
  */
 
 const POINTS = [
-  { title: 'Small business focus', body: 'Small businesses are the only clients I take on, so I know what a site like yours needs and what it can skip.' },
+  { title: 'Small business focus', body: 'Small businesses, realtors and CPAs included, are the only clients I take on, so I know what a site like yours needs and what it can skip.' },
   { title: 'Fast communication', body: "I'm the one who answers when you write, and updates are usually done the same or next business day. You always know where things stand." },
   { title: 'Straight guidance', body: "Whether you need a full site or one page, my advice is based on what's best for your business, not on what makes the bigger invoice." },
 ];
@@ -62,7 +62,7 @@ export default function About() {
             <Reveal delay={0.08}>
               <div className="space-y-5 text-[17.5px] leading-[1.7]">
                 <p>I design and build websites for small businesses. I've spent years building websites and running digital marketing, so when I build yours, the design, the wording, and how it shows up on Google get done right. That matters when most customers look a business up online before they ever call.</p>
-                <p>I work with one kind of client: small businesses. I answer when you write, I give you a straight answer even when it's not the one you want, and I stay on top of every detail from the first mockup to launch day.</p>
+                <p>I work with small businesses, including realtors and CPAs. I answer when you write, I give you a straight answer even when it's not the one you want, and I stay on top of every detail from the first mockup to launch day.</p>
                 <p>Outside of web design, I'm a Muay Thai fighter, an EMT, and a student pilot. The ring taught me discipline, EMT work taught me to stay calm when things go sideways, and flight training taught me to run the checklist every single time. All three show up in how I handle your site.</p>
               </div>
               <div className="mt-9">
