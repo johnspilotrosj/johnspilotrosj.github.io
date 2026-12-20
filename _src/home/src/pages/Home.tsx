@@ -62,6 +62,14 @@ function Hero() {
   );
 }
 
+const CUSTOM = [
+  'Online store or online ordering',
+  'Booking and scheduling',
+  'More than 5 pages',
+  'More than one location',
+  'Custom features built for how you work',
+];
+
 export default function Home() {
   return (
     <>
@@ -107,7 +115,27 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <Reveal><p className="mt-6 text-[15px] text-mute">Online ordering, booking, an online store or more than 5 pages? I'll give you a price up front.</p></Reveal>
+          {/* The top option, with no number on it (John, 2026-12-19: add an option that says "inquire for
+              pricing" so the prices above read as the affordable ones). It is a real offer, the bigger
+              jobs that used to be a footnote here, so only list work John actually takes on. */}
+          <Reveal className="mt-5">
+            <div className="on-forest grid gap-8 rounded-2xl p-7 md:p-9 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-[18px] font-[650]">Custom build</h3>
+                  <span className="tag tag-violet">Bigger projects</span>
+                </div>
+                <p className="display mt-5 text-[clamp(2.1rem,4.6vw,3.2rem)] leading-[1.05]">Inquire for pricing</p>
+                <p className="mt-3 max-w-md text-[15px] text-mute">For sites that need more than the standard build. Tell me what you need and I'll give you a price up front, before any work starts.</p>
+                <a href="#contact" className="btn btn-main mt-6">Inquire</a>
+              </div>
+              <ul className="space-y-2.5 border-t border-line pt-6 text-[15.5px] lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+                {CUSTOM.map((it) => (
+                  <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-lilac">✓</span><span>{it}</span></li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </section>
 
         <section id="about" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
