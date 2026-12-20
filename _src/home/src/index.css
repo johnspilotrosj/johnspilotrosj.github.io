@@ -71,16 +71,6 @@ body {
 .droop { position: absolute; z-index: -1; left: 0; right: 0; top: calc(100% - var(--wash) * 0.14); height: calc(var(--wash) * 1.14); overflow: hidden; pointer-events: none; container-type: inline-size; }
 .droop svg { position: absolute; top: 0; left: -50%; width: 200%; height: 100%; display: block; }
 @container (min-width: 720px) { .droop svg { left: 0; width: 100%; } }
-/* Specks drifting through the cloudy edge: few, small, slow, faint. Off for reduced motion. */
-.droop-mote { position: absolute; border-radius: 9999px; background: #1f3d2b; opacity: 0; --peak: 0.32; animation: mote 20s linear infinite; }
-.droop-mote-light { background: #e8dcc4; --peak: 0.55; }
-@keyframes mote {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  18%, 82% { opacity: var(--peak); }
-  100% { transform: translate3d(var(--dx, 30px), var(--dy, -20px), 0); opacity: 0; }
-}
-@container (max-width: 719px) { .droop-mote:nth-of-type(even) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .droop-mote { display: none; } }
 /* What follows a .wash starts below the droop. */
 .after-wash { padding-top: calc(var(--wash) * 0.92); }
 /* Purple light behind the screenshots in the hero; it fades out before the bottom edge. */
