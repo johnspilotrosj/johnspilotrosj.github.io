@@ -24,7 +24,7 @@ const POINTS = [
 const FACTS = [
   { label: 'Role', value: 'Web designer and developer' },
   { label: 'Business', value: 'John Spilotros Web Design' },
-  { label: 'Who I work with', value: 'Small businesses' },
+  { label: 'Who I work with', value: 'Small businesses, realtors and CPAs' },
   { label: 'How you pay', value: 'Free mockup first · $950 only after you approve the finished site' },
 ];
 
