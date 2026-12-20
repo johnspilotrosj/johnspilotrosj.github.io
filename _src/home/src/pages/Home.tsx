@@ -31,8 +31,8 @@ function Hero() {
      from the front page"); they live in the client portal only. */
   return (
     <section className="on-forest wash hero-glow">
-      {/* pb-6, not pb-16: John wanted the green-to-white edge higher (2026-12-19) */}
-      <div className="mx-auto max-w-6xl px-5 pb-6 pt-14 md:px-8 lg:pt-20">
+      {/* Tight padding on purpose: John asked three times on 2026-12-19 for the green-to-white edge to sit higher. */}
+      <div className="mx-auto max-w-6xl px-5 pb-3 pt-10 md:px-8 lg:pt-12">
         <div>
           <p className="eyebrow rise">Web design for small businesses</p>
           <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>See your site <span className="text-lilac">before you pay</span></h1>
