@@ -65,7 +65,7 @@ function Hero() {
 const CUSTOM = [
   'Online store or online ordering',
   'Booking and scheduling',
-  'More than 5 pages',
+  'As many pages as you need',
   'More than one location',
   'Custom features built for how you work',
 ];
@@ -93,16 +93,17 @@ export default function Home() {
             <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Simple prices, <span className="text-violet">no surprises</span></h2>
             <p className="mt-4 max-w-2xl text-mute">One price for the site, then your choice: a monthly plan where I handle everything, or no monthly fee at all.</p>
           </Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {/* Four across on a wide screen, two by two below that, one column on a phone. */}
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.12fr] xl:gap-4">
             {PLANS.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.06} className="h-full">
-                <div className={`flex h-full flex-col rounded-2xl p-7 ${p.star ? 'on-violet shadow-[0_30px_60px_-30px_rgb(91_33_182/0.8)]' : 'on-sand'}`}>
+                <div className={`flex h-full flex-col rounded-2xl p-7 xl:p-5 ${p.star ? 'on-violet shadow-[0_30px_60px_-30px_rgb(91_33_182/0.8)]' : 'on-sand'}`}>
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-[18px] font-[650]">{p.name}</h3>
-                    {p.star && <span className="tag">Hands-off</span>}
+                    {p.star && <span className="tag shrink-0 whitespace-nowrap">Hands-off</span>}
                   </div>
-                  <p className="mt-5 flex items-baseline gap-2">
-                    <span className="display text-[3.2rem]">{p.price}</span>
+                  <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
+                    <span className="display text-[3.2rem] xl:text-[2.7rem]">{p.price}</span>
                     <span className="text-mute">{p.per}</span>
                   </p>
                   <p className="mt-2 text-[15px] text-mute">{p.note}</p>
@@ -114,28 +115,29 @@ export default function Home() {
                 </div>
               </Reveal>
             ))}
-          </div>
-          {/* The top option, with no number on it (John, 2026-12-19: add an option that says "inquire for
-              pricing" so the prices above read as the affordable ones). It is a real offer, the bigger
-              jobs that used to be a footnote here, so only list work John actually takes on. */}
-          <Reveal className="mt-5">
-            <div className="on-forest grid gap-8 rounded-2xl p-7 md:p-9 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
-              <div>
+            {/* The top option, with no number on it (John, 2026-12-19: add an option that says "inquire for
+                pricing" so the prices beside it read as the affordable ones; then "put it next to the others,
+                and it has to stand out as being worth a lot more"). So: same row, last, wider and taller than
+                the rest, dark with a light edge. It is a real offer, the bigger jobs that used to be a footnote
+                here, so only list work John actually takes on. */}
+            <Reveal delay={PLANS.length * 0.06} className="h-full xl:-my-5 xl:h-auto">
+              <div className="plan-top on-forest flex h-full flex-col rounded-2xl p-7 xl:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-[18px] font-[650]">Custom build</h3>
-                  <span className="tag tag-violet">Bigger projects</span>
+                  <span className="tag tag-top shrink-0 whitespace-nowrap">Premium</span>
                 </div>
-                <p className="display mt-5 text-[clamp(2.1rem,4.6vw,3.2rem)] leading-[1.05]">Inquire for pricing</p>
-                <p className="mt-3 max-w-md text-[15px] text-mute">For sites that need more than the standard build. Tell me what you need and I'll give you a price up front, before any work starts.</p>
-                <a href="#contact" className="btn btn-main mt-6">Inquire</a>
+                <p className="display mt-5 text-[clamp(2rem,2.5vw,2.25rem)] leading-[1.08]">Inquire for pricing</p>
+                <p className="mt-3 text-[15px] text-mute">Designed and built around your business, and priced per project. You get the price up front, before any work starts.</p>
+                <p className="mt-6 border-t border-line pt-6 text-[13.5px] font-[650] text-lilac">Everything in Website, plus what you need:</p>
+                <ul className="mt-3 space-y-2.5 text-[15.5px]">
+                  {CUSTOM.map((it) => (
+                    <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-lilac">✓</span><span>{it}</span></li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-8"><a href="#contact" className="btn btn-main w-full justify-center">Inquire</a></div>
               </div>
-              <ul className="space-y-2.5 border-t border-line pt-6 text-[15.5px] lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
-                {CUSTOM.map((it) => (
-                  <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-lilac">✓</span><span>{it}</span></li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </section>
 
         <section id="about" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
