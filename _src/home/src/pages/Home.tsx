@@ -35,11 +35,11 @@ function Hero() {
     <section className="on-forest wash hero-glow">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
         <div>
-          <p className="eyebrow rise">Web design · Idaho</p>
-          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">Idaho</span> businesses</h1>
+          <p className="eyebrow rise">Web design · Free mockup first</p>
+          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">small</span> businesses</h1>
           <div className="rise" style={{ animationDelay: '130ms' }}>
             <p className="mt-7 max-w-[34rem] text-[19px] leading-relaxed text-mute">
-              I'm John Spilotros. I design and build websites for local businesses in Valley County and around Idaho.
+              I'm John Spilotros. I design and build websites for small businesses.
               I'll make you a <span className="text-lilac">free mockup</span> first, and you don't pay anything until
               you've <span className="text-lilac">approved the finished site</span>.
             </p>
@@ -76,7 +76,7 @@ function Hero() {
               </motion.a>
             ))}
           </div>
-          <p className="mt-4 text-center text-[13px] text-mute lg:text-right">Concept sites for Idaho businesses · <a href="/portal/" className="underline decoration-violet underline-offset-4 hover:text-chalk">see all</a></p>
+          <p className="mt-4 text-center text-[13px] text-mute lg:text-right">Concept sites for small businesses · <a href="/portal/" className="underline decoration-violet underline-offset-4 hover:text-chalk">see all</a></p>
         </div>
       </div>
       <Droop />
@@ -97,7 +97,7 @@ export default function Home() {
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Recent work</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Sites I've built for <span className="text-violet">Idaho businesses</span></h2>
+              <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Sites I've built for <span className="text-violet">small businesses</span></h2>
               <p className="mt-4 max-w-2xl text-mute">Free concept sites, each made for a real local business to try out. Tap one to click around it.</p>
             </div>
             <a href="/portal/" className="btn btn-ghost">All work <span aria-hidden="true">→</span></a>
@@ -162,7 +162,7 @@ export default function Home() {
           <Reveal className="on-sand grid gap-8 rounded-2xl p-7 md:grid-cols-[auto_1fr] md:gap-12 md:p-10">
             <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John</p>
             <div className="space-y-4 text-[17px] leading-relaxed text-mute">
-              <p>I build every site myself, start to finish, and I'm the one who answers when you write. I work with local businesses in Valley County and around Idaho.</p>
+              <p>I build websites for small businesses. I build every site myself, start to finish, and I'm the one who answers when you write.</p>
               <p>Recent concepts include a music store in Sandpoint, a tavern in Grangeville, a saloon in Garden Valley, an accounting office in McCall and a real estate agent on the Camas Prairie.</p>
               <p className="text-chalk">If your website is out of date, hard to use on a phone, or doesn't exist yet, I'd like to help.</p>
             </div>

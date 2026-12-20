@@ -43,8 +43,11 @@ test('the front page is open to search engines and points at itself', () => {
   assert.ok(!/<meta\s+name=["'](robots|googlebot)["'][^>]*(noindex|none)/i.test(html), 'front page must not carry a noindex tag');
   assert.equal(/<link rel="canonical" href="([^"]*)">/.exec(html)?.[1], 'https://spilo.xyz/');
   assert.equal((html.match(/<link rel="canonical"/g) ?? []).length, 1);
-  assert.match(html, /<title>[^<]*Idaho[^<]*<\/title>/);
+  assert.match(html, /<title>[^<]*small businesses[^<]*<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]{70,}">/);
+  // John, 2026-12-19: he no longer serves only Idaho, so the title, description, link preview and
+  // business markup say "small businesses" and name no state or county as the service area.
+  assert.ok(!/Idaho|Valley County|areaServed/.test(html.slice(0, html.indexOf('<body'))), 'no state or county as the service area');
 });
 
 test('every other page stays out of search engines', () => {
@@ -57,7 +60,7 @@ test('every other page stays out of search engines', () => {
 test('the front page content is in the HTML itself, not only drawn by script', () => {
   const html = read('index.html');
   const root = html.slice(html.indexOf('<div id="root">'));
-  assert.match(root, /<h1[^>]*>Websites for <span[^>]*>Idaho<\/span> businesses<\/h1>/);
+  assert.match(root, /<h1[^>]*>Websites for <span[^>]*>small<\/span> businesses<\/h1>/);
   for (const text of ['free mockup', 'You see it', 'Simple prices', '$950', 'Hi, I&#x27;m John', 'Want to see yours?', 'Triangle Tavern']) {
     assert.ok(root.includes(text), `missing in HTML: ${text}`);
   }
