@@ -12,18 +12,20 @@ const STEPS = [
   { paid: '$950', title: 'It goes live on your domain', body: 'In your name, not mine, with no contract. I can keep it updated for you, or you can pay per change.' },
 ];
 
+/* Left to right from cheapest to most expensive (John, 2026-12-19); the custom card, drawn after
+   these in the prices section, stays last on the expensive end. */
 const PLANS = [
   {
-    name: 'Website', price: '$950', per: 'one time', note: 'Paid only after you approve the finished site.',
-    items: ['Up to 5 pages', 'Built for phones first', 'Contact form, map and hours', 'Search basics: page titles and Google-ready business info'],
+    name: 'No monthly fee', price: '$0', per: 'a month', note: 'You only pay for your domain, about $20 a year, in your name.',
+    items: ['I keep the site online at no charge', 'Changes when you need them: $20 to $50 each, by size', 'Quick ones like hours or a price: $20 to $25', 'Bigger ones like a new section: about $50'],
   },
   {
     name: 'Monthly plan', price: '$100', per: 'a month', note: 'Or $1,000 a year, paid up front. Optional.', star: true,
     items: ['Hosting and security certificate', 'Domain renewal handled', 'Unlimited updates: hours, menus, events, photos, prices, usually same or next business day', 'Your Google Business Profile kept current', 'No contract, cancel anytime'],
   },
   {
-    name: 'No monthly fee', price: '$0', per: 'a month', note: 'You only pay for your domain, about $20 a year, in your name.',
-    items: ['I keep the site online at no charge', 'Changes when you need them: $20 to $50 each, by size', 'Quick ones like hours or a price: $20 to $25', 'Bigger ones like a new section: about $50'],
+    name: 'Website', price: '$950', per: 'one time', note: 'Paid only after you approve the finished site.',
+    items: ['Up to 5 pages', 'Built for phones first', 'Contact form, map and hours', 'Search basics: page titles and Google-ready business info'],
   },
 ];
 
