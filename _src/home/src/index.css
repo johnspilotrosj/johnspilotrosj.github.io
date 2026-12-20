@@ -80,7 +80,10 @@ body {
 
 /* Display type: Archivo pushed wide and heavy. */
 .display { font-stretch: 118%; font-weight: 760; letter-spacing: -0.025em; line-height: 0.98; text-wrap: balance; }
-.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-lilac); }
+/* Section labels are purple chips in plain sentence case (not small spaced capitals). */
+.eyebrow { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 13.5px; font-weight: 650; line-height: 1.3; background: rgb(139 92 246 / 0.13); color: var(--color-lilac); }
+.on-forest .eyebrow { background: rgb(139 92 246 / 0.3); }
+.on-violet .eyebrow { background: rgb(31 20 70 / 0.3); } /* darker, so the white label reads on the purple panel */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;

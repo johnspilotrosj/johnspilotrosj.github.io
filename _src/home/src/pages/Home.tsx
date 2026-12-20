@@ -5,10 +5,10 @@ import ContactForm from '../ui/ContactForm';
 import Droop from '../ui/Droop';
 
 const STEPS = [
-  { n: '01', title: 'I build you a free mockup', body: 'A working version of your new site, made from your real details: hours, menu, services, photos. It costs nothing to look.' },
-  { n: '02', title: 'You tell me what to change', body: 'Colors, wording, photos, pages. We go back and forth until it feels like yours.' },
-  { n: '03', title: 'You approve, then you pay', body: '$950, one time, and only after you have said the finished site is right.' },
-  { n: '04', title: 'It goes live on your domain', body: 'In your name, not mine, with no contract. I can keep it updated for you, or you can pay per change.' },
+  { paid: '$0', title: 'I build you a free mockup', body: 'A working version of your new site, made from your real details: hours, menu, services, photos. It costs nothing to look.' },
+  { paid: '$0', title: 'You tell me what to change', body: 'Colors, wording, photos, pages. We go back and forth until it feels like yours.' },
+  { paid: '$950', title: 'You approve, then you pay', body: '$950, one time, and only after you have said the finished site is right.' },
+  { paid: '$950', title: 'It goes live on your domain', body: 'In your name, not mine, with no contract. I can keep it updated for you, or you can pay per change.' },
 ];
 
 const PLANS = [
@@ -34,8 +34,8 @@ function Hero() {
       {/* pb-6, not pb-16: John wanted the green-to-white edge higher (2026-12-19) */}
       <div className="mx-auto max-w-6xl px-5 pb-6 pt-14 md:px-8 lg:pt-20">
         <div>
-          <p className="eyebrow rise">Web design · Free mockup first</p>
-          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">small</span> businesses</h1>
+          <p className="eyebrow rise">Web design for small businesses</p>
+          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>See your site <span className="text-lilac">before you pay</span></h1>
           <div className="rise" style={{ animationDelay: '130ms' }}>
             <p className="mt-7 max-w-[34rem] text-[19px] leading-relaxed text-mute">
               I'm John Spilotros. I design and build websites for small businesses.
@@ -73,14 +73,17 @@ export default function Home() {
         <section id="how" className="after-wash mx-auto max-w-6xl px-5 pb-16 md:px-8">
           <Reveal>
             <p className="eyebrow">How it works</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">You see it <span className="text-violet">before you pay a cent</span></h2>
+            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">How it goes, and <span className="text-violet">when you pay</span></h2>
           </Reveal>
-          <ol className="on-sand mt-12 grid gap-px overflow-hidden rounded-2xl !bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {/* No step numbers: each card shows what you have paid by then, which is the point of the offer
+              (and unlike ethgrd.com's 01 to 04 list; John, 2026-12-19: "make it look different than ethgrd"). */}
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.n} className="bg-ink p-6 md:p-7">
+              <li key={s.title} className="on-sand rounded-2xl p-6 md:p-7">
                 <Reveal delay={i * 0.06}>
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-violet-fill font-mono text-[13px] font-[600] text-white">{s.n}</span>
-                  <h3 className="mt-4 text-[20px] font-[680] leading-snug [font-stretch:108%]">{s.title}</h3>
+                  <p className="text-[13.5px] font-[600] text-mute">Paid so far</p>
+                  <p className="display mt-1.5 text-[2.7rem] text-lilac">{s.paid}</p>
+                  <h3 className="mt-5 border-t border-line pt-5 text-[20px] font-[680] leading-snug [font-stretch:108%]">{s.title}</h3>
                   <p className="mt-3 text-[15.5px] leading-relaxed text-mute">{s.body}</p>
                 </Reveal>
               </li>

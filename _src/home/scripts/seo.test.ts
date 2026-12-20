@@ -61,8 +61,8 @@ test('every other page stays out of search engines', () => {
 test('the front page content is in the HTML itself, not only drawn by script', () => {
   const html = read('index.html');
   const root = html.slice(html.indexOf('<div id="root">'));
-  assert.match(root, /<h1[^>]*>Websites for <span[^>]*>small<\/span> businesses<\/h1>/);
-  for (const text of ['free mockup', 'You see it', 'Simple prices', '$950', 'Hi, I&#x27;m John', 'Want to see yours?']) {
+  assert.match(root, /<h1[^>]*>See your site <span[^>]*>before you pay<\/span><\/h1>/);
+  for (const text of ['free mockup', 'small businesses', 'Paid so far', 'Simple prices', '$950', 'Hi, I&#x27;m John', 'Want to see yours?']) {
     assert.ok(root.includes(text), `missing in HTML: ${text}`);
   }
   assert.match(root, /<a[^>]+href="\/portal\/"/);
