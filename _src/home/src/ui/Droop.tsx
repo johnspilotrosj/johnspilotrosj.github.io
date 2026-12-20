@@ -2,7 +2,9 @@ import { useId } from 'react';
 
 /**
  * The green header sags into the white page below it: no hard line, a soft edge,
- * and deeper in some places than others, with purple glowing in the gaps.
+ * in two soft humps of different depth and nothing busier (John, 2026-12-19: "it shouldnt
+ * be so many curves ... 1-2 soft humps. thats it"). Green meets white directly: no purple in
+ * the change of color (John, 2026-12-19: "remove the purple from the color change").
  * Put it last inside a `.wash` section; the page content after it sits on top
  * (the section's parent needs `isolate`). `flip` mirrors it so pages differ.
  */
@@ -17,10 +19,8 @@ export default function Droop({ flip = false }: { flip?: boolean }) {
           </filter>
         </defs>
         <g filter={`url(#${id})`}>
-          {/* purple: sits under the green and droops less far, so it glows in the gaps while the green meets the white on its own */}
-          <path className="droop-violet" d="M-150,-120 L-150,120 C-96,120 -82,176 30,176 C129,176 142,120 190,120 C265,120 285,196 440,196 C620,196 643,120 730,120 C782,120 796,176 905,176 C970,176 978,130 1010,130 C1038,130 1046,172 1105,172 C1189,172 1200,120 1240,120 C1273,120 1282,150 1350,150 L1350,-120 Z" />
-          {/* green: wide, heavy bottoms and tight tops; some droops hang far lower than others (outline from tools: T = top, B = bottom) */}
-          <path className="droop-green" d="M-150,-120 L-150,170 C-38,170 -24,96 30,96 C78,96 91,226 190,226 C283,226 295,112 340,112 C373,112 382,152 450,152 C509,152 516,90 545,90 C600,90 615,232 730,232 C838,232 852,118 905,118 C936,118 945,186 1010,186 C1069,186 1076,98 1105,98 C1146,98 1156,214 1240,214 C1308,214 1317,130 1350,130 L1350,-120 Z" />
+          {/* green: two wide, soft sags, the left one deeper. On a phone only the middle half shows, so it reads as one hump. */}
+          <path className="droop-green" d="M-150,-120 L-150,105 C30,105 150,215 330,215 C510,215 560,110 700,110 C820,110 860,172 980,172 C1110,172 1200,105 1350,105 L1350,-120 Z" />
         </g>
       </svg>
     </div>

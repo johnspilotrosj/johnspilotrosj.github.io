@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { SITES } from '../src/sites.ts';
 
 /* Search rule for spilo.xyz (John, 2026-12-19): ONLY the front page is listed on search
    engines. Client mockups, the portal, pay, owner and sign-in pages must never be. These
@@ -61,7 +62,7 @@ test('the front page content is in the HTML itself, not only drawn by script', (
   const html = read('index.html');
   const root = html.slice(html.indexOf('<div id="root">'));
   assert.match(root, /<h1[^>]*>Websites for <span[^>]*>small<\/span> businesses<\/h1>/);
-  for (const text of ['free mockup', 'You see it', 'Simple prices', '$950', 'Hi, I&#x27;m John', 'Want to see yours?', 'Triangle Tavern']) {
+  for (const text of ['free mockup', 'You see it', 'Simple prices', '$950', 'Hi, I&#x27;m John', 'Want to see yours?']) {
     assert.ok(root.includes(text), `missing in HTML: ${text}`);
   }
   assert.match(root, /<a[^>]+href="\/portal\/"/);
@@ -81,4 +82,14 @@ test('business markup parses and matches what the page says', () => {
   const prices = (business.makesOffer as Array<{ price: string }>).map((o) => o.price);
   assert.deepEqual(prices, ['950', '100']);
   assert.ok(html.includes('$950') && html.includes('$100'));
+});
+
+test('the front page shows none of the client sites; they are in the portal only', () => {
+  // John, 2026-12-19: "remove the sites that we've made from the front page".
+  const html = read('index.html');
+  for (const s of SITES) {
+    assert.ok(!html.includes(s.href), `front page links to ${s.href}`);
+    assert.ok(!html.includes(s.shot), `front page shows ${s.shot}`);
+    assert.ok(!html.includes(s.name.replace('&', '&amp;')), `front page names ${s.name}`);
+  }
 });

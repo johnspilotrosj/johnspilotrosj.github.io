@@ -1,11 +1,8 @@
-import { motion } from 'motion/react';
 import Nav from '../ui/Nav';
 import Footer from '../ui/Footer';
 import Reveal from '../ui/Reveal';
 import ContactForm from '../ui/ContactForm';
-import SiteCard, { Frame } from '../ui/SiteCard';
 import Droop from '../ui/Droop';
-import { SITES } from '../sites';
 
 const STEPS = [
   { n: '01', title: 'I build you a free mockup', body: 'A working version of your new site, made from your real details: hours, menu, services, photos. It costs nothing to look.' },
@@ -30,10 +27,11 @@ const PLANS = [
 ];
 
 function Hero() {
-  const [a, b, c] = SITES;
+  /* No client sites on the front page (John, 2026-12-19: "remove the sites that we've made
+     from the front page"); they live in the client portal only. */
   return (
     <section className="on-forest wash hero-glow">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-14 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 lg:pt-20">
         <div>
           <p className="eyebrow rise">Web design · Free mockup first</p>
           <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">small</span> businesses</h1>
@@ -56,28 +54,6 @@ function Hero() {
             </ul>
           </div>
         </div>
-
-        {/* Three of the sites, fanned out like windows on a desk. */}
-        <div className="relative mx-auto w-full max-w-[36rem] lg:max-w-none" role="group" aria-label="Recent sites">
-          <div className="relative aspect-[16/12]">
-            {[c, b, a].map((s, i) => (
-              <motion.a
-                key={s.slug}
-                href={s.href}
-                className="absolute block w-[78%] focus-visible:outline-offset-4"
-                style={{ left: `${i * 11}%`, top: `${i * 14}%`, zIndex: i }}
-                initial={{ opacity: 0, y: 30, rotate: (i - 1) * 2.2 }}
-                animate={{ opacity: 1, y: 0, rotate: (i - 1) * 2.2 }}
-                whileHover={{ y: -8, rotate: 0, zIndex: 5 }}
-                transition={{ duration: 0.9, delay: 0.25 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Frame site={s} eager />
-                <span className="sr-only">{s.name}</span>
-              </motion.a>
-            ))}
-          </div>
-          <p className="mt-4 text-center text-[13px] text-mute lg:text-right">Concept sites for small businesses · <a href="/portal/" className="underline decoration-violet underline-offset-4 hover:text-chalk">see all</a></p>
-        </div>
       </div>
       <Droop />
     </section>
@@ -93,23 +69,7 @@ export default function Home() {
       <main id="main" className="isolate">
         <Hero />
 
-        <section id="work" className="after-wash mx-auto max-w-6xl px-5 pb-16 md:px-8">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Recent work</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Sites I've built for <span className="text-violet">small businesses</span></h2>
-              <p className="mt-4 max-w-2xl text-mute">Free concept sites, each made for a real local business to try out. Tap one to click around it.</p>
-            </div>
-            <a href="/portal/" className="btn btn-ghost">All work <span aria-hidden="true">→</span></a>
-          </Reveal>
-          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {SITES.map((s, i) => (
-              <Reveal key={s.slug} delay={(i % 3) * 0.06}><SiteCard site={s} /></Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section id="how" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+        <section id="how" className="after-wash mx-auto max-w-6xl px-5 pb-16 md:px-8">
           <Reveal>
             <p className="eyebrow">How it works</p>
             <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">You see it <span className="text-violet">before you pay a cent</span></h2>
@@ -163,7 +123,6 @@ export default function Home() {
             <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John</p>
             <div className="space-y-4 text-[17px] leading-relaxed text-mute">
               <p>I build websites for small businesses. I build every site myself, start to finish, and I'm the one who answers when you write.</p>
-              <p>Recent concepts include a music store in Sandpoint, a tavern in Grangeville, a saloon in Garden Valley, an accounting office in McCall and a real estate agent on the Camas Prairie.</p>
               <p className="text-chalk">If your website is out of date, hard to use on a phone, or doesn't exist yet, I'd like to help.</p>
             </div>
           </Reveal>

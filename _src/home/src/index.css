@@ -25,7 +25,7 @@
 :root {
   --field: #ffffff; --placeholder: #5e6d61; --frame-bar: #e8dcc4; --frame-dot: #c9b995; --frame-shadow: rgb(31 61 43 / 0.38);
   --btn-bg: #8558ec; --btn-bg-hover: #7c3aed; --btn-fg: #ffffff; --btn-glow: rgb(139 92 246 / 0.9);
-  --wash: clamp(10rem, 20vw, 18rem); /* how far the green droops below the header */
+  --wash: clamp(7.5rem, 15vw, 13rem); /* how far the green droops below the header (raised 2026-12-19: was 10rem/20vw/18rem) */
 }
 .on-forest {
   --color-ink: #1f3d2b; --color-panel: #24452f; --color-line: #3a5c46; --color-chalk: #e8dcc4; --color-mute: #bdb39b;
@@ -72,7 +72,6 @@ body {
 .droop svg { position: absolute; top: 0; left: -50%; width: 200%; height: 100%; display: block; }
 @container (min-width: 720px) { .droop svg { left: 0; width: 100%; } }
 .droop-green { fill: #1f3d2b; }
-.droop-violet { fill: #8b5cf6; opacity: 0.9; }
 /* What follows a .wash starts below the droop. */
 .after-wash { padding-top: calc(var(--wash) * 0.92); }
 /* Purple light behind the screenshots in the hero; it fades out before the bottom edge. */
