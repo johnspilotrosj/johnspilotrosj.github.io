@@ -1,8 +1,9 @@
 # spilo.xyz: John Spilotros, web design
 
 React + TypeScript + Tailwind CSS (v4) + Motion, built with Vite into the site
-root as four pages: `/` (front page), `/portal/` (client portal: every site, its
-own light theme; `/work/` forwards here), `/pay/`
+root as five pages: `/` (front page), `/about/` (about John, laid out like
+spilotrosrealty.com/about/; the photo is `assets/about/john.jpg`), `/portal/`
+(client portal: every site, its own light theme; `/work/` forwards here), `/pay/`
 (Stripe payment links) and `/crm/` (owner only). The client mockups in their
 own folders (`/mccall-accounting/` etc.) are plain HTML and are not touched by
 this build.

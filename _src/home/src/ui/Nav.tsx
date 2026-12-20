@@ -2,6 +2,7 @@ const LINKS = [
   { label: 'Client portal', href: '/portal/' },
   { label: 'How it works', href: '/#how' },
   { label: 'Prices', href: '/#prices' },
+  { label: 'About', href: '/about/' },
 ];
 
 export function Wordmark() {

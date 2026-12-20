@@ -38,20 +38,27 @@ function Hero() {
       <div className="mx-auto max-w-6xl px-5 pb-3 pt-10 md:px-8 lg:pt-12">
         <div>
           <p className="eyebrow rise">Web design for small businesses</p>
-          <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>See your site <span className="text-lilac">before you pay</span></h1>
+          {/* An introduction first, the offer second (John, 2026-12-19, about the old "See your site
+              before you pay" opening: "this should be introductive, not immediately with the pitch"). */}
+          <h1 className="display rise mt-5 text-[clamp(2.3rem,5.6vw,4.1rem)]" style={{ animationDelay: '60ms' }}>Hi, I'm John. <span className="block text-lilac">I build websites for small businesses.</span></h1>
           <div className="rise" style={{ animationDelay: '130ms' }}>
-            <p className="mt-7 max-w-[34rem] text-[19px] leading-relaxed text-mute">
-              I'm John Spilotros. I design and build websites for small businesses.
-              I'll make you a <span className="text-lilac">free mockup</span> first, and you don't pay anything until
-              you've <span className="text-lilac">approved the finished site</span>.
+            <p className="mt-6 max-w-[46rem] text-[18.5px] leading-relaxed text-mute">
+              I design and build every site myself, start to finish, and I'm the one who answers when you write.
+              If your website is out of date, hard to use on a phone, or doesn't exist yet, I'd like to help.{' '}
+              <a href="/about/" className="whitespace-nowrap text-lilac underline decoration-lilac/40 underline-offset-4 transition-colors hover:text-chalk">More about me</a>
             </p>
           </div>
           <div className="rise" style={{ animationDelay: '200ms' }}>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="mt-5 max-w-[46rem] border-l-2 border-lilac/50 pl-4 text-[16.5px] leading-relaxed text-mute">
+              <span className="font-[650] text-chalk">See your site before you pay.</span>{' '}
+              I'll make you a <span className="text-lilac">free mockup</span> first, and you don't pay anything until
+              you've <span className="text-lilac">approved the finished site</span>.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <a href="#contact" className="btn btn-main">Get a free mockup</a>
               <a href="/portal/" className="btn btn-ghost">See my work <span aria-hidden="true">→</span></a>
             </div>
-            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-mute">
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-mute">
               <li><span aria-hidden="true" className="text-lilac">✓</span> No contract</li>
               <li><span aria-hidden="true" className="text-lilac">✓</span> Site and domain in your name</li>
               <li><span aria-hidden="true" className="text-lilac">✓</span> Built for phones</li>
@@ -140,16 +147,6 @@ export default function Home() {
               </div>
             </Reveal>
           </div>
-        </section>
-
-        <section id="about" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <Reveal className="on-sand grid gap-8 rounded-2xl p-7 md:grid-cols-[auto_1fr] md:gap-12 md:p-10">
-            <p className="display text-[clamp(2rem,4vw,2.8rem)]">Hi, I'm John</p>
-            <div className="space-y-4 text-[17px] leading-relaxed text-mute">
-              <p>I build websites for small businesses. I build every site myself, start to finish, and I'm the one who answers when you write.</p>
-              <p className="text-chalk">If your website is out of date, hard to use on a phone, or doesn't exist yet, I'd like to help.</p>
-            </div>
-          </Reveal>
         </section>
 
         <section id="contact" className="mx-auto max-w-6xl px-5 pb-8 pt-16 md:px-8">

@@ -95,6 +95,19 @@ body {
   .tl-step:nth-child(even) .tl-when { grid-column: 1; text-align: right; }
 }
 
+/* ---------- About page (pages/About.tsx), laid out like spilotrosrealty.com/about/ ---------- */
+.about-portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1rem; background: linear-gradient(165deg, #2c4a37, #132a1c); box-shadow: 0 40px 70px -40px rgb(31 61 43 / 0.7); }
+.about-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+@media (max-width: 1023px) { .about-portrait { max-width: 420px; } }
+.about-point { padding: 1.1rem 0; border-top: 1px solid var(--color-line); }
+.about-point:last-child { border-bottom: 1px solid var(--color-line); }
+.about-point h2::before { content: ""; display: inline-block; width: 1.4rem; height: 2px; margin-right: 0.7rem; vertical-align: 0.3em; background: var(--color-violet); }
+.about-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: 0.875rem; background: var(--color-line); }
+.about-fact { background: #fffdf8; padding: 1.3rem 1.4rem; }
+.about-fact dt { margin-bottom: 0.35rem; font-size: 12.5px; font-weight: 650; color: var(--color-lilac); }
+.about-fact dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
+@media (max-width: 559px) { .about-facts { grid-template-columns: 1fr; } }
+
 /* What follows a .wash starts below the droop. */
 .after-wash { padding-top: calc(var(--wash) * 0.92); }
 /* Purple light behind the screenshots in the hero; it fades out before the bottom edge. */

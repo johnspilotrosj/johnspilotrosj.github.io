@@ -15,6 +15,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[14px] text-mute md:flex-row md:items-center md:justify-between md:px-8">
         <p>© <Year /> John Spilotros · Websites for small businesses</p>
         <ul className="flex items-center gap-1">
+          <li><a href="/about/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">About</a></li>
           <li><a href="/portal/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Client portal</a></li>
           <li><a href="/pay/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Pay</a></li>
           <li><a href="/crm/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Owner</a></li>
