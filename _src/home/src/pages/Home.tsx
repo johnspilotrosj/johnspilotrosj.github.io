@@ -3,6 +3,7 @@ import Footer from '../ui/Footer';
 import Reveal from '../ui/Reveal';
 import ContactForm from '../ui/ContactForm';
 import Droop from '../ui/Droop';
+import ProcessTimeline from '../ui/ProcessTimeline';
 
 const STEPS = [
   { paid: '$0', title: 'I build you a free mockup', body: 'A working version of your new site, made from your real details: hours, menu, services, photos. It costs nothing to look.' },
@@ -75,20 +76,7 @@ export default function Home() {
             <p className="eyebrow">How it works</p>
             <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">How it goes, and <span className="text-violet">when you pay</span></h2>
           </Reveal>
-          {/* No step numbers: each card shows what you have paid by then, which is the point of the offer
-              (and unlike ethgrd.com's 01 to 04 list; John, 2026-12-19: "make it look different than ethgrd"). */}
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="on-sand rounded-2xl p-6 md:p-7">
-                <Reveal delay={i * 0.06}>
-                  <p className="text-[13.5px] font-[600] text-mute">Paid so far</p>
-                  <p className="display mt-1.5 text-[2.7rem] text-lilac">{s.paid}</p>
-                  <h3 className="mt-5 border-t border-line pt-5 text-[20px] font-[680] leading-snug [font-stretch:108%]">{s.title}</h3>
-                  <p className="mt-3 text-[15.5px] leading-relaxed text-mute">{s.body}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <ProcessTimeline steps={STEPS} />
         </section>
 
         <section id="prices" className="mx-auto max-w-6xl px-5 py-16 md:px-8">

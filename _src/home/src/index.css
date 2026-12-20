@@ -71,6 +71,30 @@ body {
 .droop { position: absolute; z-index: -1; left: 0; right: 0; top: calc(100% - var(--wash) * 0.14); height: calc(var(--wash) * 1.14); overflow: hidden; pointer-events: none; container-type: inline-size; }
 .droop svg { position: absolute; top: 0; left: -50%; width: 200%; height: 100%; display: block; }
 @container (min-width: 720px) { .droop svg { left: 0; width: 100%; } }
+/* ---------- The process as a timeline that plays on scroll (ui/ProcessTimeline.tsx) ---------- */
+.tl { position: relative; }
+/* the line: grey track, purple fill that grows from the top; top and height are measured from the first and last dot */
+.tl-track { position: absolute; left: 15px; top: var(--tl-top, 2.25rem); height: var(--tl-h, calc(100% - 4.5rem)); width: 2px; border-radius: 2px; background: #e2d9c5; overflow: hidden; }
+.tl-fill { width: 100%; height: 100%; background: #8558ec; transform-origin: top; }
+/* phone: line down the left, cards to its right */
+.tl-step { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 0.75rem; align-items: start; }
+.tl-step + .tl-step { margin-top: 1.25rem; }
+.tl-dot { position: relative; z-index: 1; justify-self: center; margin-top: 2rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d9cfb8; background: #fff; }
+.tl-dot-on { position: absolute; inset: -2px; border-radius: 50%; background: #8558ec; box-shadow: 0 0 0 6px rgb(139 92 246 / 0.18); }
+.tl-when { display: none; }
+/* desktop: line down the middle, cards alternate left and right, the word for "when" sits across from each card */
+@media (min-width: 1024px) {
+  .tl-track { left: calc(50% - 1px); }
+  .tl-step { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); column-gap: 1.75rem; align-items: center; }
+  .tl-step + .tl-step { margin-top: 0.75rem; }
+  .tl-dot { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .tl-card { grid-column: 1; grid-row: 1; justify-self: end; width: 100%; max-width: 30rem; }
+  .tl-when { display: block; grid-column: 3; grid-row: 1; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .tl-card .eyebrow { display: none; } /* the big word across the line says it here */
+  .tl-step:nth-child(even) .tl-card { grid-column: 3; justify-self: start; }
+  .tl-step:nth-child(even) .tl-when { grid-column: 1; text-align: right; }
+}
+
 /* What follows a .wash starts below the droop. */
 .after-wash { padding-top: calc(var(--wash) * 0.92); }
 /* Purple light behind the screenshots in the hero; it fades out before the bottom edge. */

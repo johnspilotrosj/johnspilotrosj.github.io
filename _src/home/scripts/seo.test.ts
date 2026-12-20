@@ -69,6 +69,19 @@ test('the front page content is in the HTML itself, not only drawn by script', (
   assert.match(root, /<form[^>]+action="https:\/\/formspree\.io\/f\/mvzjjkjb"/);
 });
 
+test('the process is in the HTML in the order it happens, and readable without script', () => {
+  const html = read('index.html');
+  const root = html.slice(html.indexOf('<div id="root">'));
+  const steps = ['I build you a free mockup', 'You tell me what to change', 'You approve, then you pay', 'It goes live on your domain'];
+  const at = steps.map((s) => root.indexOf(s));
+  assert.ok(at.every((i) => i > 0), 'a step is missing from the HTML');
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  // the steps start hidden and play on scroll; with script off, this rule shows them and fills the line
+  const noscript = html.match(/<noscript>[\s\S]*?<\/noscript>/)?.[0] ?? '';
+  assert.match(noscript, /opacity:1!important/);
+  assert.match(noscript, /\.tl-fill\{transform:none!important\}/);
+});
+
 test('business markup parses and matches what the page says', () => {
   const html = read('index.html');
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
