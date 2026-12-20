@@ -2,17 +2,19 @@ import { useId, type CSSProperties } from 'react';
 
 /**
  * Where the green header ends and the white page begins. No line and no humps: the green
- * breaks up into the white like cloud, with a few small specks drifting slowly through it.
+ * and the white mix into one soft cloud, with a few small specks drifting slowly through it.
  *
  * John's rulings on this edge, all 2026-12-19, newest last (the newest wins):
  *  - "remove the purple from the color change": no purple here.
  *  - Soft droops, then waves of every count and sharpness (2, 5, 7, 4, 3), were all tried
  *    and all replaced. Don't bring humps, waves, points or zigzags back.
  *  - "remove the humls makee it look cloudy in between" + "with moving particle effects that
- *    arent overwhelming": what this file draws now.
+ *    arent overwhelming". A first try broke the green into separate wispy streaks: "not likle
+ *    that. the colors should mix into a cloud". So: no streaks or patches; the two colors blend
+ *    through their in-between shades, unevenly, like cloud. That is what this file draws now.
  *
- * How: a green band that fades out downwards is broken up by cloud-shaped noise (SVG
- * feTurbulence), then softened. The specks are plain CSS animations (index.css, .droop-mote);
+ * How: a green band that fades out downwards is pushed up and down by big slow noise (SVG
+ * feTurbulence), then blurred hard so only soft shades are left. The specks are plain CSS animations (index.css, .droop-mote);
  * they are hidden for visitors who ask for reduced motion, and every other one is dropped
  * on a narrow screen. Their positions are fixed numbers, not random, because the front page
  * is drawn once at build time and again in the browser and the two must match.
@@ -48,20 +50,22 @@ export default function Droop({ flip = false }: { flip?: boolean }) {
     <div className="droop" aria-hidden="true">
       <svg viewBox="0 0 1200 320" preserveAspectRatio="none" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
         <defs>
-          {/* solid down to y=70, gone by y=270: the cloud forms in between */}
-          <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="270">
+          {/* solid down to y=60, gone by y=275: the two colors mix in between */}
+          <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="275">
             <stop offset="0" stopColor="#000" stopOpacity="1" />
             <stop offset="1" stopColor="#000" stopOpacity="0" />
           </linearGradient>
           <filter id={id} x="-200" y="-160" width="1600" height="640" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.005 0.012" numOctaves="4" seed="11" result="noise" />
-            {/* fade + (noise - 0.5): the noise pushes the fade up in some places and down in others */}
-            <feComposite in="SourceAlpha" in2="noise" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.5" result="mix" />
-            {/* contrast: full green above the band, nothing below it, cloud shapes inside it */}
+            {/* big, slow billows: low frequency, few octaves, so there are no wisps or streaks */}
+            <feTurbulence type="fractalNoise" baseFrequency="0.0036 0.0043" numOctaves="3" seed="5" result="noise" />
+            {/* fade + (noise - 0.5): the fade reaches further down in some places than others */}
+            <feComposite in="SourceAlpha" in2="noise" operator="arithmetic" k1="0" k2="1" k3="0.9" k4="-0.45" result="mix" />
+            {/* gentle contrast: full green above the band, none below, and every shade in between inside it */}
             <feComponentTransfer in="mix" result="shaped">
-              <feFuncA type="linear" slope="4" intercept="-1.4" />
+              <feFuncA type="linear" slope="1.9" intercept="-0.45" />
             </feComponentTransfer>
-            <feGaussianBlur in="shaped" stdDeviation="5" result="soft" />
+            {/* heavy blur: the green and the white mix through their in-between shades, like one cloud */}
+            <feGaussianBlur in="shaped" stdDeviation="13 22" result="soft" />
             <feFlood floodColor="#1f3d2b" result="green" />
             <feComposite in="green" in2="soft" operator="in" />
           </filter>
