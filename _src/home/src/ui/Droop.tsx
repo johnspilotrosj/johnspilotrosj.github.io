@@ -10,8 +10,9 @@ import { useId } from 'react';
  *    than rounded tips, and the tops of the edge sit higher. Then "sharper" (I drew near-points: wrong) and
  *    "sharper with actual curvers": round tips, but tight ones, so the waves are narrow and tall;
  *    the blur stays almost gone (2) so the line is crisp. Never points or zigzags.
- *    Seven narrow waves got: "less of them and they should be bigger". So: four wide, tall, round
- *    waves, and a deeper `--wash` (index.css) to give them the height.
+ *    Seven narrow waves got: "less of them and they should be bigger". Four wide, tall, round
+ *    waves (with a deeper `--wash` in index.css for the height) then got "less": three now.
+ *    Two was too few when it was soft and shallow; seven and four were too many.
  * Put it last inside a `.wash` section; the page content after it sits on top
  * (the section's parent needs `isolate`). `flip` mirrors it so pages differ.
  */
@@ -26,8 +27,8 @@ export default function Droop({ flip = false }: { flip?: boolean }) {
           </filter>
         </defs>
         <g filter={`url(#${id})`}>
-          {/* green: four big sags of different depth across a desktop (two on a phone). Handles are half of each span, so every tip is a round curve, never a point. */}
-          <path className="droop-green" d="M-150,-120 L-150,70 C-65,70 -65,240 20,240 C105,240 105,65 190,65 C275,65 275,195 360,195 C445,195 445,75 530,75 C615,75 615,255 700,255 C785,255 785,62 870,62 C955,62 955,205 1040,205 C1125,205 1125,72 1210,72 C1280,72 1280,235 1350,235 L1350,-120 Z" />
+          {/* green: three big sags of different depth across a desktop (one and a bit on a phone). Handles are half of each span, so every tip is a round curve, never a point. */}
+          <path className="droop-green" d="M-150,-120 L-150,75 C-10,75 -10,240 130,240 C230,240 230,65 330,65 C435,65 435,195 540,195 C640,195 640,72 740,72 C845,72 845,255 950,255 C1050,255 1050,62 1150,62 C1250,62 1250,200 1350,200 L1350,-120 Z" />
         </g>
       </svg>
     </div>
