@@ -21,10 +21,11 @@ const POINTS = [
   { title: 'Straight guidance', body: "Whether you need a full site or one page, my advice is based on what's best for your business, not on what makes the bigger invoice." },
 ];
 
-const FACTS = [
+const FACTS: { label: string; value?: string; list?: string[] }[] = [
   { label: 'Role', value: 'Web designer and developer' },
   { label: 'Business', value: 'John Spilotros Web Design' },
-  { label: 'Who I work with', value: 'Small businesses, realtors and CPAs' },
+  // John: "should be bulleted". A fact with `list` shows as bullets, one per line.
+  { label: 'Who I work with', list: ['Small businesses', 'Realtors', 'CPAs'] },
   { label: 'How you pay', value: 'Free mockup first · $950 only after you approve the finished site' },
 ];
 
@@ -81,7 +82,15 @@ export default function About() {
                   {FACTS.map((f) => (
                     <div key={f.label} className="about-fact">
                       <dt>{f.label}</dt>
-                      <dd>{f.value}</dd>
+                      {f.list ? (
+                        <dd>
+                          <ul className="about-bullets">
+                            {f.list.map((item) => <li key={item}>{item}</li>)}
+                          </ul>
+                        </dd>
+                      ) : (
+                        <dd>{f.value}</dd>
+                      )}
                     </div>
                   ))}
                 </dl>
