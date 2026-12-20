@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-
+import { EMAIL } from '../contact';
 
 const ENDPOINT = 'https://formspree.io/f/mvzjjkjb';
 type State = 'idle' | 'sending' | 'sent' | 'error';
@@ -54,17 +54,22 @@ export default function ContactForm() {
         <span className="mb-1.5 block text-[14px] text-mute">Business name</span>
         <input ref={business} className="field" name="business" autoComplete="organization" required />
       </label>
-      <label className="block">
-        <span className="mb-1.5 block text-[14px] text-mute">Current website (if you have one)</span>
-        <input className="field" name="website" inputMode="url" placeholder="yourbusiness.com" />
-      </label>
-      <label className="block sm:col-span-2">
-        <span className="mb-1.5 block text-[14px] text-mute">Anything I should know?</span>
-        <textarea className="field min-h-28 resize-y" name="message" rows={4} placeholder="What you do, what you'd like the site to do, anything you don't like about your current one." />
-      </label>
+      <details className="group sm:col-span-2">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-[15px] font-[600] underline decoration-violet/40 underline-offset-4">Add details (optional)</summary>
+        <div className="mt-2 grid gap-4">
+          <label className="block">
+            <span className="mb-1.5 block text-[14px] text-mute">Current website (if you have one)</span>
+            <input className="field" name="website" inputMode="url" placeholder="yourbusiness.com" />
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-[14px] text-mute">Anything I should know?</span>
+            <textarea className="field min-h-28 resize-y" name="message" rows={4} placeholder="What you do, what you'd like the site to do, anything you don't like about your current one." />
+          </label>
+        </div>
+      </details>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[14px] text-mute" role={state === 'error' ? 'alert' : undefined}>
-          {state === 'error' ? <span className="text-lilac">That didn't go through. Please try again in a minute.</span> : 'No cost and no obligation. I reply by email.'}
+          {state === 'error' ? <span className="text-lilac">That didn't go through. Please try again, or email <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.</span> : 'No cost and no obligation. I reply by email.'}
         </p>
         <button type="submit" disabled={state === 'sending'} className="btn btn-main disabled:opacity-60">
           {state === 'sending' ? 'Sending…' : 'Send'}

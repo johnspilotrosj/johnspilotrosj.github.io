@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { EMAIL, PHONE, PHONE_TEL, PLACE } from '../contact';
 
 declare const __BUILD_YEAR__: number;
 
@@ -13,8 +14,10 @@ export default function Footer() {
   return (
     <footer className="mt-12 border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[14px] text-mute md:flex-row md:items-center md:justify-between md:px-8">
-        <p>© <Year /> John Spilotros · Websites for small businesses</p>
-        <ul className="flex items-center gap-1">
+        <p>© <Year /> John Spilotros · Websites for small businesses · {PLACE}</p>
+        <ul className="flex flex-wrap items-center gap-1">
+          <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">{EMAIL}</a></li>
+          <li><a href={`tel:${PHONE_TEL}`} className="inline-flex min-h-11 items-center whitespace-nowrap px-2 transition-colors hover:text-chalk">{PHONE}</a></li>
           <li><a href="/about/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">About</a></li>
           <li><a href="/portal/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Client portal</a></li>
           <li><a href="/pay/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Pay</a></li>

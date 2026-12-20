@@ -104,7 +104,10 @@ test('business markup parses and matches what the page says', () => {
   assert.equal(business.url, 'https://spilo.xyz/');
   assert.equal((business.founder as { name: string }).name, 'John Spilotros');
   const text = JSON.stringify(graph);
-  assert.ok(!/Boise|Treasure Valley|telephone/i.test(text), 'no Boise, Treasure Valley or phone number');
+  assert.ok(!/Boise|Treasure Valley/i.test(text), 'no Boise or Treasure Valley');
+  // John, 2026-12-20: "add the voice phone number" (Google Voice). Phone and email are in the markup now.
+  assert.equal(business.telephone, '+1-208-329-6798');
+  assert.equal(business.email, 'john@spilo.xyz');
   const prices = (business.makesOffer as Array<{ price: string }>).map((o) => o.price);
   assert.deepEqual(prices, ['950', '100']);
   assert.ok(html.includes('$950') && html.includes('$100'));

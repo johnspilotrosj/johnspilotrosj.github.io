@@ -4,6 +4,7 @@ import Reveal from '../ui/Reveal';
 import ContactForm from '../ui/ContactForm';
 import Droop from '../ui/Droop';
 import ProcessTimeline from '../ui/ProcessTimeline';
+import { EMAIL, PHONE, PHONE_TEL, PLACE } from '../contact';
 
 /* John approved this wording on 2026-12-19 ("Yes, add it"). Every answer repeats something the page or
    his price sheet already says. "How long does it take?" is left out until he gives the real numbers. */
@@ -43,6 +44,29 @@ const PLANS = [
   },
 ];
 
+/** The person behind the page: face, town, and a way to reach him that is not the form. */
+function ReachJohn() {
+  return (
+    <aside aria-label="Contact John" className="on-sand rounded-2xl p-5 shadow-[0_30px_60px_-35px_rgb(0_0_0/0.6)]">
+      <div className="flex items-center gap-4">
+        <img src="/assets/about/john-sm.jpg" width="96" height="96" alt="John Spilotros" className="h-16 w-16 flex-none rounded-full object-cover lg:h-20 lg:w-20" />
+        <div>
+          <p className="text-[17px] font-[650] leading-tight">John Spilotros</p>
+          <p className="mt-0.5 text-[14px] text-mute">Web designer · {PLACE}</p>
+        </div>
+      </div>
+      <ul className="mt-4 grid gap-1 text-[16px]">
+        <li><a href={`tel:${PHONE_TEL}`} className="inline-flex min-h-11 items-center gap-2 font-[600] underline decoration-violet/40 underline-offset-4">Call or text {PHONE}</a></li>
+        <li><a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center gap-2 font-[600] underline decoration-violet/40 underline-offset-4">{EMAIL}</a></li>
+      </ul>
+      <p className="mt-2 border-t border-line pt-3 text-[14.5px] text-mute">
+        Got an email from me?{' '}
+        <a href="/portal/" className="font-[600] text-chalk underline decoration-violet/40 underline-offset-4">Find your mockup <span aria-hidden="true">→</span></a>
+      </p>
+    </aside>
+  );
+}
+
 function Hero() {
   /* No client sites on the front page (John, 2026-12-19: "remove the sites that we've made
      from the front page"); they live in the client portal only. */
@@ -50,6 +74,7 @@ function Hero() {
     <section className="on-forest wash hero-glow">
       {/* Tight padding on purpose: John asked three times on 2026-12-19 for the green-to-white edge to sit higher. */}
       <div className="mx-auto max-w-6xl px-5 pb-3 pt-10 md:px-8 lg:pt-12">
+        <div className="grid items-end gap-8 lg:grid-cols-[1fr_21rem] lg:gap-12">
         <div>
           <p className="eyebrow rise">Web design for small businesses</p>
           {/* An introduction first, the offer second (John, 2026-12-19, about the old "See your site
@@ -63,13 +88,13 @@ function Hero() {
             </p>
           </div>
           <div className="rise" style={{ animationDelay: '200ms' }}>
-            <p className="mt-5 max-w-[46rem] border-l-2 border-lilac/50 pl-4 text-[16.5px] leading-relaxed text-mute">
+            <p className="mt-5 max-w-[46rem] border-l-2 border-lilac/50 pl-4 text-[18.5px] leading-relaxed text-mute">
               <span className="font-[650] text-chalk">See your site before you pay.</span>{' '}
               I'll make you a <span className="text-lilac">free mockup</span> first, and you don't pay anything until
               you've <span className="text-lilac">approved the finished site</span>.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#contact" className="btn btn-main">Get a free mockup</a>
+              <a href="#contact" className="btn btn-main">Get my free mockup</a>
               <a href="/portal/" className="btn btn-ghost">See my work <span aria-hidden="true">→</span></a>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-mute">
@@ -78,6 +103,8 @@ function Hero() {
               <li><span aria-hidden="true" className="text-lilac">✓</span> Built for phones</li>
             </ul>
           </div>
+        </div>
+        <div className="rise lg:pb-1" style={{ animationDelay: '260ms' }}><ReachJohn /></div>
         </div>
       </div>
       <Droop />
@@ -185,6 +212,7 @@ export default function Home() {
               <p className="eyebrow">Free mockup</p>
               <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">Want to see yours?</h2>
               <p className="mx-auto mt-4 max-w-xl">Tell me about your business. If it's a fit, I'll build a mockup you can click through, free.</p>
+              <p className="mx-auto mt-3 max-w-xl text-[15.5px]">Rather talk? Email <a href={`mailto:${EMAIL}`} className="font-[650] underline underline-offset-4">{EMAIL}</a> or call or text <a href={`tel:${PHONE_TEL}`} className="font-[650] underline underline-offset-4 whitespace-nowrap">{PHONE}</a>.</p>
             </Reveal>
             <Reveal delay={0.08} className="mx-auto mt-10 max-w-3xl"><ContactForm /></Reveal>
           </div>

@@ -2,6 +2,7 @@ import Nav from '../ui/Nav';
 import Footer from '../ui/Footer';
 import Droop from '../ui/Droop';
 import Reveal from '../ui/Reveal';
+import { EMAIL, PHONE, PHONE_TEL, PLACE } from '../contact';
 
 /**
  * The About page, on its own (John, 2026-12-19: "the about page should be separate and should
@@ -11,8 +12,8 @@ import Reveal from '../ui/Reveal';
  * with a two-line note beside it, and one button.
  *
  * The layout and the photo are the same; the words are about web design. Nothing here names
- * real estate, Keller Williams, a phone number, Boise or the Treasure Valley (standing rules for
- * spilo.xyz copy), and the facts are ones his own pages already state.
+ * real estate, Keller Williams, Boise or the Treasure Valley (standing rules for
+ * spilo.xyz copy). Phone, email and the town (McCall, Idaho) were added 2026-12-20 on John's say-so, and the facts are ones his own pages already state.
  */
 
 const POINTS = [
@@ -21,9 +22,11 @@ const POINTS = [
   { title: 'Straight guidance', body: "Whether you need a full site or one page, my advice is based on what's best for your business, not on what makes the bigger invoice." },
 ];
 
-const FACTS: { label: string; value?: string; list?: string[] }[] = [
+const FACTS: { label: string; value?: string; list?: string[]; contact?: boolean }[] = [
   { label: 'Role', value: 'Web designer and developer' },
   { label: 'Business', value: 'John Spilotros Web Design' },
+  { label: 'Based in', value: PLACE },
+  { label: 'Reach me', contact: true },
   // John: "should be bulleted". A fact with `list` shows as bullets, one per line.
   { label: 'Who I work with', list: ['Small businesses', 'Realtors', 'CPAs'] },
   { label: 'How you pay', value: 'Free mockup first · $950 only after you approve the finished site' },
@@ -82,7 +85,12 @@ export default function About() {
                   {FACTS.map((f) => (
                     <div key={f.label} className="about-fact">
                       <dt>{f.label}</dt>
-                      {f.list ? (
+                      {f.contact ? (
+                        <dd>
+                          <a href={`mailto:${EMAIL}`} className="underline decoration-violet/40 underline-offset-4">{EMAIL}</a><br />
+                          <a href={`tel:${PHONE_TEL}`} className="underline decoration-violet/40 underline-offset-4">{PHONE}</a>
+                        </dd>
+                      ) : f.list ? (
                         <dd>
                           <ul className="about-bullets">
                             {f.list.map((item) => <li key={item}>{item}</li>)}
