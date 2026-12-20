@@ -10,6 +10,8 @@ import { useId } from 'react';
  *    than rounded tips, and the tops of the edge sit higher. Then "sharper" (I drew near-points: wrong) and
  *    "sharper with actual curvers": round tips, but tight ones, so the waves are narrow and tall;
  *    the blur stays almost gone (2) so the line is crisp. Never points or zigzags.
+ *    Seven narrow waves got: "less of them and they should be bigger". So: four wide, tall, round
+ *    waves, and a deeper `--wash` (index.css) to give them the height.
  * Put it last inside a `.wash` section; the page content after it sits on top
  * (the section's parent needs `isolate`). `flip` mirrors it so pages differ.
  */
@@ -24,8 +26,8 @@ export default function Droop({ flip = false }: { flip?: boolean }) {
           </filter>
         </defs>
         <g filter={`url(#${id})`}>
-          {/* green: seven narrow, deep sags of different depth. Handles are half of each span, so every tip is a round curve (never a point); the tightness comes from the waves being narrow and tall. */}
-          <path className="droop-green" d="M-150,-120 L-150,75 C-98,75 -97,200 -45,200 C7,200 8,68 60,68 C112,68 113,170 165,170 C217,170 218,62 270,62 C322,62 323,225 375,225 C427,225 428,78 480,78 C532,78 533,180 585,180 C637,180 638,65 690,65 C742,65 743,215 795,215 C847,215 848,72 900,72 C952,72 953,165 1005,165 C1057,165 1058,62 1110,62 C1162,62 1163,220 1215,220 C1283,220 1282,75 1350,75 L1350,-120 Z" />
+          {/* green: four big sags of different depth across a desktop (two on a phone). Handles are half of each span, so every tip is a round curve, never a point. */}
+          <path className="droop-green" d="M-150,-120 L-150,70 C-65,70 -65,240 20,240 C105,240 105,65 190,65 C275,65 275,195 360,195 C445,195 445,75 530,75 C615,75 615,255 700,255 C785,255 785,62 870,62 C955,62 955,205 1040,205 C1125,205 1125,72 1210,72 C1280,72 1280,235 1350,235 L1350,-120 Z" />
         </g>
       </svg>
     </div>

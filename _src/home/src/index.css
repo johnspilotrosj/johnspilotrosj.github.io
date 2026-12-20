@@ -25,7 +25,7 @@
 :root {
   --field: #ffffff; --placeholder: #5e6d61; --frame-bar: #e8dcc4; --frame-dot: #c9b995; --frame-shadow: rgb(31 61 43 / 0.38);
   --btn-bg: #8558ec; --btn-bg-hover: #7c3aed; --btn-fg: #ffffff; --btn-glow: rgb(139 92 246 / 0.9);
-  --wash: clamp(6rem, 11vw, 10rem); /* how far the green droops below the header (raised twice 2026-12-19: was 10rem/20vw/18rem, then 7.5rem/15vw/13rem, which John could not see) */
+  --wash: clamp(7.5rem, 14vw, 13rem); /* height of the band the green waves hang in below the header. John's edge rulings are in ui/Droop.tsx; the top of the waves stays close under the header content. */
 }
 .on-forest {
   --color-ink: #1f3d2b; --color-panel: #24452f; --color-line: #3a5c46; --color-chalk: #e8dcc4; --color-mute: #bdb39b;
