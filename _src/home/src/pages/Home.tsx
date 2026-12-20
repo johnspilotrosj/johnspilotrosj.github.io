@@ -39,7 +39,7 @@ const PLANS = [
     items: ['Hosting and security certificate', 'Domain renewal handled', 'Unlimited updates: hours, menus, events, photos, prices, usually same or next business day', 'Your Google Business Profile kept current', 'No contract, cancel anytime'],
   },
   {
-    name: 'Website', price: '$950', per: 'one time', note: 'Paid only after you approve the finished site.',
+    name: 'Website', price: '$950', per: 'one time', note: "Paid only after you approve the finished site. If you don't, you owe nothing.",
     items: ['Up to 5 pages', 'Built for phones first', 'Contact form, map and hours', 'Search basics: page titles and Google-ready business info'],
   },
 ];

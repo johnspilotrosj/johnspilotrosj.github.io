@@ -20,6 +20,8 @@ export default function Footer() {
           <li><a href={`tel:${PHONE_TEL}`} className="inline-flex min-h-11 items-center whitespace-nowrap px-2 transition-colors hover:text-chalk">{PHONE}</a></li>
           <li><a href="/about/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">About</a></li>
           <li><a href="/portal/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Client portal</a></li>
+ <li><a href="/privacy/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Privacy</a></li>
+          <li><a href="/terms/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Terms</a></li>
           <li><a href="/pay/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Pay</a></li>
           <li><a href="/crm/" className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-chalk">Owner</a></li>
         </ul>

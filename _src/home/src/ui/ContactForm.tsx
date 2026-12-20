@@ -8,12 +8,26 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
 export default function ContactForm() {
   const [state, setState] = useState<State>('idle');
   const business = useRef<HTMLInputElement>(null);
+  const [from, setFrom] = useState('');
 
   /* /?business=Name#contact (from the client portal's "Request a change") fills in the business.
      Done after the page is up, because the built HTML is the same for every visitor. */
   useEffect(() => {
     const preset = new URLSearchParams(location.search).get('business');
     if (preset && business.current && !business.current.value) business.current.value = preset;
+  }, []);
+
+  /* /?from=<label> is how a link in one of John's emails says which message it came from. Kept for
+     the visit (so it survives clicking around the site) and sent with the form, so each inquiry shows
+     where it started. Letters, digits, dash and underscore only. No cookie, no third party. */
+  useEffect(() => {
+    const clean = (v: string | null) => (v ?? '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    let value = clean(new URLSearchParams(location.search).get('from'));
+    try {
+      if (value) sessionStorage.setItem('spilo-from', value);
+      else value = clean(sessionStorage.getItem('spilo-from'));
+    } catch { /* storage blocked: the label from the address still counts for this page */ }
+    setFrom(value);
   }, []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -41,7 +55,8 @@ export default function ContactForm() {
 
   return (
     <form action={ENDPOINT} method="POST" onSubmit={submit} className="on-sand grid gap-4 rounded-2xl p-5 text-left sm:grid-cols-2 sm:p-7">
-      <input type="hidden" name="_subject" value="spilo.xyz web design inquiry" />
+      <input type="hidden" name="_subject" value={from ? `spilo.xyz web design inquiry (from ${from})` : 'spilo.xyz web design inquiry'} />
+      <input type="hidden" name="from" value={from} />
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Your name</span>
         <input className="field" name="name" autoComplete="name" required />
