@@ -31,7 +31,8 @@ function Hero() {
      from the front page"); they live in the client portal only. */
   return (
     <section className="on-forest wash hero-glow">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 lg:pt-20">
+      {/* pb-6, not pb-16: John wanted the green-to-white edge higher (2026-12-19) */}
+      <div className="mx-auto max-w-6xl px-5 pb-6 pt-14 md:px-8 lg:pt-20">
         <div>
           <p className="eyebrow rise">Web design · Free mockup first</p>
           <h1 className="display rise mt-5 text-[clamp(2.9rem,7.4vw,5.6rem)]" style={{ animationDelay: '60ms' }}>Websites for <span className="text-lilac">small</span> businesses</h1>
