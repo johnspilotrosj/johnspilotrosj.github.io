@@ -33,5 +33,6 @@ export const SITES: Site[] = [
   { slug: 'faithroyrealty', name: 'Faith Roy · Real estate agent', kind: 'Real estate agent', town: 'Cottonwood', status: 'concept', href: '/faithroyrealty/', shot: '/assets/work/faithroyrealty.jpg',
     pages: [{ label: 'Buy & sell', path: '#help' }, { label: 'Home value', path: '#home-value' }, { label: 'The prairie', path: '#prairie' }, { label: 'Free guides', path: '#guides' }, { label: 'Contact', path: '#contact' }] },
   { slug: 'mccall-accounting', name: 'McCall Accounting & Tax', kind: 'Bookkeeping & tax prep', town: 'McCall', status: 'concept', href: '/mccall-accounting/', shot: '/assets/work/mccall-accounting.jpg',
-    pages: [{ label: 'Bookkeeping', path: 'bookkeeping/' }, { label: 'Tax prep', path: 'tax/' }, { label: 'About', path: 'about/' }, { label: 'Contact', path: 'contact/' }] },
+    pages: [{ label: 'Bookkeeping', path: 'bookkeeping/' }, { label: 'Tax prep', path: 'tax/' }, { label: 'About', path: 'about/' }, { label: 'Contact', path: 'contact/' }] },  { slug: 'spread-the-buzz', name: 'Spread the Buzz', kind: 'Gourmet honey butter', town: 'Rexburg', status: 'concept', href: '/spread-the-buzz/', shot: '/assets/work/spread-the-buzz.jpg',
+    pages: [{ label: 'Flavors', path: 'flavors/' }, { label: 'Find us', path: 'find-us/' }, { label: 'Order', path: 'order/' }] },
 ];

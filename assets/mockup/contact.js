@@ -1,5 +1,5 @@
 /* Shared by the concept sites on spilo.xyz (wilburn-custom-shop, triangle-tavern, dirty-shame,
-   faithroyrealty, mccall-accounting). A business that gets a mockup by email should be able to see who
+   faithroyrealty, mccall-accounting, spread-the-buzz). A business that gets a mockup by email should be able to see who
    made it and reach him from the page. Adds (1) a "Call John" link to the existing floating concept
    pill and (2) a short strip after the page footer. Does nothing inside the client portal's preview
    frame. Not part of the live sites: those are built from outputs/<client>-mockup, never from here.
@@ -17,7 +17,8 @@
     'triangle-tavern': 'Triangle Tavern',
     'dirty-shame': 'The Dirty Shame Saloon',
     'faithroyrealty': 'Faith Roy',
-    'mccall-accounting': 'McCall Accounting & Tax'
+    'mccall-accounting': 'McCall Accounting & Tax',
+    'spread-the-buzz': 'Spread the Buzz'
   };
   var slug = location.pathname.split('/').filter(Boolean)[0] || '';
   var name = NAMES[slug];
