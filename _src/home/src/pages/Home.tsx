@@ -122,39 +122,44 @@ const CUSTOM = [
   'Custom features built for how you work',
 ];
 
-/* The two services beside websites (John, 2026-12-23: "lets do editing for reels and social media
-   presence. make sure there isnt a price and its inquiry only"). No number anywhere on these, not
-   even a "from": the only way forward is the Inquire button. Editing only, so nothing here says
-   John films. */
-const SERVICES = [
-  {
-    name: 'Reel editing', ask: 'Reel editing', about: 'reel editing',
-    body: "You film on your phone and send me the clips. I turn them into short videos that are ready to post.",
-    items: ['Tight cuts, so people keep watching', 'Captions and on-screen text', 'Clean sound', 'Sized for Instagram, Facebook and TikTok'],
-  },
-  {
-    name: 'Social media presence', ask: 'Social media', about: 'social media',
-    body: "I keep your business showing up on social media, so you don't have to think about what to post.",
-    items: ['Posts made from your own photos and news', 'Posted on a steady schedule', 'A profile that says what you do and how to reach you', 'Everything matches your website'],
-  },
-];
-
-/* The rest of what John sells beside websites (John, 2026-12-23: "lets keep that per inquiry for
-   pricing", then "change the website tho", and picked "Add the other services" when asked what to
-   change). Same rule as the two cards above: no price, no "from" figure, only a way to ask.
+/* The packages and add-ons, laid out the way John first saw them in chat on 2026-12-23 and called
+   "pretty good". His rulings that day, in order: reels and social media get no price, inquiry only;
+   then, after every other service also went up without a price, "NOT EVERYTHING IS TO INQUIRE ...
+   only the top tier sht sould be inquiry" and "keep it the way you initially presented it to me".
+   So: four tiers and the add-on list keep the prices from that first list, and ONLY the top tier
+   (Full Presence, the one with reels and social media) shows no number and says to inquire.
    `ask` labels the inquiry John receives; `about` is how the contact heading names it. */
-const MORE = [
-  { name: 'Google profile and reviews', ask: 'Google profile and reviews', about: 'your Google profile and reviews', body: 'Your Google Business Profile set up or cleaned up, plus a simple way to ask happy customers for a review.' },
-  { name: 'Professional email', ask: 'Professional email', about: 'professional email', body: 'An address at your own business name, like you@yourbusiness.com, working on your phone and your computer.' },
-  { name: 'Care for the site you have', ask: 'Site care', about: 'care for your site', body: "Already have a website you want to keep? I can host it, fix what's broken and keep it up to date." },
-  { name: 'Photo day', ask: 'Photo day', about: 'a photo day', body: 'A photo shoot of your business, for your website, your Google profile and your social media.' },
-  { name: 'Missed-call text-back', ask: 'Missed-call text-back', about: 'missed-call text-back', body: "When you can't pick up, the caller gets a text from your business right away, so they don't just call the next number." },
-  { name: 'Google Ads', ask: 'Google Ads', about: 'Google Ads', body: 'Ads that show your business when someone nearby searches for what you do. I set them up and look after them.' },
-  { name: 'Branding', ask: 'Branding', about: 'branding', body: 'A logo refresh, business cards and signs, made to match your website.' },
-  { name: 'Something else', ask: 'Something else', about: 'something else', body: "Need something that isn't on this list? Ask. If it's not something I do, I'll tell you." },
+const TIERS = [
+  {
+    name: 'Get Found', who: 'No website needed', price: '$250', per: 'setup, then $50 a month', ask: 'Get Found', about: 'Get Found',
+    lead: '', items: ['Google Business Profile set up or cleaned up', 'Review QR card and link', 'Professional email at your business name'],
+  },
+  {
+    name: 'Website', who: 'Where most businesses start', price: '$950', per: 'one time, plus $100 a month or $1,000 a year', ask: '', about: '',
+    lead: '', items: ['Your site, built and live', 'Hosting', 'Your Google Business Profile kept current'],
+  },
+  {
+    name: 'Website Plus', who: 'For more calls from your site', price: '$950', per: 'one time, plus $200 a month', ask: 'Website Plus', about: 'Website Plus',
+    lead: 'Everything in Website, plus:', items: ['Review QR card and link', 'Professional email', 'Booking or quote form', 'Monthly local search report'],
+  },
 ];
 
-const ABOUT: Record<string, string> = Object.fromEntries([...SERVICES, ...MORE].map((x) => [x.ask, x.about]));
+const TOP = {
+  name: 'Full Presence', ask: 'Full Presence', about: 'Full Presence',
+  items: ['A photo and video day up front', '4 reels a month', 'Social media posting'],
+};
+
+const ADDONS = [
+  { name: 'Site audit', price: '$99', note: 'Credited toward a build if you buy one.' },
+  { name: 'Care for a site you already have', price: '$75 a month', note: 'Hosting, fixes and updates.' },
+  { name: 'Photo and video day', price: '$300', note: 'One time.' },
+  { name: 'Missed-call text-back', price: '$75 a month', note: "A text goes to the caller when you can't pick up." },
+  { name: 'Google Ads management', price: '$250 a month', note: 'Plus your ad spend.' },
+  { name: 'Branding refresh', price: '$300', note: 'Logo, cards and signage design.' },
+  { name: 'Extra reels', price: '$100 each', note: '' },
+];
+
+const ABOUT: Record<string, string> = { 'Get Found': 'Get Found', 'Website Plus': 'Website Plus', 'Full Presence': 'Full Presence', 'Add-ons': 'an add-on' };
 
 export default function Home() {
   /* Which service the visitor asked about, set by a card's Inquire button. Every other link to the
@@ -239,45 +244,76 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="services" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+        <section id="packages" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <Reveal>
-            <p className="eyebrow">More than websites</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Other things I can <span className="text-violet">handle for you</span></h2>
-            <p className="mt-4 max-w-2xl text-mute">Each of these is set up around your business, so there's no price list. Ask, and you get a price up front, before any work starts.</p>
+            <p className="eyebrow">Packages</p>
+            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Pick how much <span className="text-violet">you want handled</span></h2>
+            <p className="mt-4 max-w-2xl text-mute">Four packages that build on each other, from a Google profile on its own to everything done for you, and add-ons you can put on any of them.</p>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {SERVICES.map((s, i) => (
-              <Reveal key={s.name} delay={i * 0.06} className="h-full">
-                <div className="on-sand flex h-full flex-col rounded-2xl p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-[22px] font-[650] leading-tight">{s.name}</h3>
-                    <span className="tag tag-violet shrink-0 whitespace-nowrap">By inquiry</span>
-                  </div>
-                  <p className="mt-3 text-[16px] leading-relaxed text-mute">{s.body}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[15.5px]">
-                    {s.items.map((it) => (
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.12fr] xl:gap-4">
+            {TIERS.map((t, i) => (
+              <Reveal key={t.name} delay={i * 0.06} className="h-full">
+                <div className="on-sand flex h-full flex-col rounded-2xl p-7 xl:p-5">
+                  <p className="text-[13.5px] font-[650] text-violet">{t.who}</p>
+                  <h3 className="mt-1 text-[20px] font-[650]">{t.name}</h3>
+                  <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
+                    <span className="display text-[3.2rem] xl:text-[2.7rem]">{t.price}</span>
+                    <span className="text-[15px] text-mute">{t.per}</span>
+                  </p>
+                  {t.lead && <p className="mt-6 border-t border-line pt-6 text-[13.5px] font-[650] text-violet">{t.lead}</p>}
+                  <ul className={`space-y-2.5 text-[15.5px] ${t.lead ? 'mt-3' : 'mt-6 border-t border-line pt-6'}`}>
+                    {t.items.map((it) => (
                       <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-violet">✓</span><span>{it}</span></li>
                     ))}
                   </ul>
-                  <div className="mt-auto pt-8"><a href="#contact" data-ask={s.ask} className="btn btn-main w-full justify-center sm:w-auto">Inquire</a></div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          {/* Smaller cards for the rest: four across on a wide screen, two on a tablet, one on a phone. */}
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {MORE.map((m, i) => (
-              <Reveal key={m.name} delay={(i % 4) * 0.05} className="h-full">
-                <div className="on-sand flex h-full flex-col rounded-2xl p-6">
-                  <h3 className="text-[18px] font-[650] leading-snug">{m.name}</h3>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-mute">{m.body}</p>
-                  <div className="mt-auto pt-4">
-                    <a href="#contact" data-ask={m.ask} aria-label={`Inquire about ${m.about}`} className="inline-flex min-h-11 items-center gap-1.5 text-[15.5px] font-[650] text-violet underline decoration-violet/40 underline-offset-4">Inquire <span aria-hidden="true">→</span></a>
+                  <div className="mt-auto pt-6">
+                    <a href="#contact" data-ask={t.ask || undefined} aria-label={t.ask ? `Get started with ${t.name}` : undefined} className="inline-flex min-h-11 items-center gap-1.5 text-[15.5px] font-[650] text-violet underline decoration-violet/40 underline-offset-4">{t.ask ? 'Get started' : 'Get my free mockup'} <span aria-hidden="true">→</span></a>
                   </div>
                 </div>
               </Reveal>
             ))}
+            {/* The top tier: the only one with no number on it. */}
+            <Reveal delay={TIERS.length * 0.06} className="h-full xl:-my-5 xl:h-auto">
+              <div className="plan-top on-forest flex h-full flex-col rounded-2xl p-7 xl:p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-[20px] font-[650]">{TOP.name}</h3>
+                  <span className="tag tag-top shrink-0 whitespace-nowrap">Top tier</span>
+                </div>
+                <p className="mt-1 text-[13.5px] font-[650] text-lilac">All of it handled for you</p>
+                <p className="display mt-5 text-[clamp(2rem,2.5vw,2.25rem)] leading-[1.08]">Inquire for pricing</p>
+                <p className="mt-6 border-t border-line pt-6 text-[13.5px] font-[650] text-lilac">Everything in Website Plus, plus:</p>
+                <ul className="mt-3 space-y-2.5 text-[15.5px]">
+                  {TOP.items.map((it) => (
+                    <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-lilac">✓</span><span>{it}</span></li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-8"><a href="#contact" data-ask={TOP.ask} aria-label="Inquire about Full Presence" className="btn btn-main w-full justify-center">Inquire</a></div>
+              </div>
+            </Reveal>
           </div>
+
+          <Reveal className="mt-10 xl:mt-14">
+            <div className="on-sand rounded-2xl p-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="text-[20px] font-[650]">Add-ons</h3>
+                <p className="text-[15px] text-mute">Sold to anyone, with or without a package.</p>
+              </div>
+              <ul className="mt-5 grid gap-x-10 border-t border-line md:grid-cols-2">
+                {ADDONS.map((a) => (
+                  <li key={a.name} className="flex items-baseline justify-between gap-4 border-b border-line py-3.5">
+                    <span>
+                      <span className="block text-[16px] font-[620]">{a.name}</span>
+                      {a.note && <span className="block text-[14.5px] text-mute">{a.note}</span>}
+                    </span>
+                    <span className="shrink-0 whitespace-nowrap text-[16px] font-[700]">{a.price}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-4">
+                <a href="#contact" data-ask="Add-ons" className="inline-flex min-h-11 items-center gap-1.5 text-[15.5px] font-[650] text-violet underline decoration-violet/40 underline-offset-4">Ask about an add-on <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </Reveal>
         </section>
 
         <section id="questions" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
