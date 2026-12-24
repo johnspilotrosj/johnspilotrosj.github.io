@@ -128,7 +128,15 @@ const TIERS = [
 
 const TOP = {
   name: 'Full Presence', ask: 'Full Presence', about: 'Full Presence',
-  items: ['A photo and video day up front', '4 reels a month', 'Social media posting'],
+  items: [
+    'A full photo and video day at your business to start',
+    '8+ reels a month, shot, edited and posted',
+    'Carousels and photo posts between reels',
+    'Posting on Instagram, Facebook and your Google profile',
+    'Captions, hashtags and covers written for you',
+    'Comments and messages answered',
+    "A monthly report on what's working",
+  ],
 };
 
 const ADDONS = [
@@ -179,8 +187,10 @@ export default function Home() {
             <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Simple prices, <span className="text-violet">no surprises</span></h2>
             <p className="mt-4 max-w-2xl text-mute">Four packages that build on each other, from a Google profile on its own to everything done for you, and add-ons you can put on any of them.</p>
           </Reveal>
-          {/* Four across on a wide screen, two by two below that, one column on a phone. */}
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.12fr] xl:gap-4">
+          {/* Four across on a wide screen, two by two below that, one column on a phone. The top tier
+              is much the widest: its list is the longest, and at the old 1.12fr it stretched the row
+              and left the three sand cards half empty. */}
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.7fr] xl:gap-4">
             {TIERS.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.06} className="h-full">
                 <div className="on-sand flex h-full flex-col rounded-2xl p-7 xl:p-5">
@@ -210,7 +220,7 @@ export default function Home() {
                   <h3 className="text-[20px] font-[650]">{TOP.name}</h3>
                   <span className="tag tag-top shrink-0 whitespace-nowrap">Top tier</span>
                 </div>
-                <p className="mt-1 text-[13.5px] font-[650] text-lilac">All of it handled for you</p>
+                <p className="mt-1 text-[13.5px] font-[650] text-lilac">Your whole online presence, run for you</p>
                 <p className="display mt-5 text-[clamp(2rem,2.5vw,2.25rem)] leading-[1.08]">Inquire for pricing</p>
                 <p className="mt-6 border-t border-line pt-6 text-[13.5px] font-[650] text-lilac">Everything in Website Plus, plus:</p>
                 <ul className="mt-3 space-y-2.5 text-[15.5px]">
