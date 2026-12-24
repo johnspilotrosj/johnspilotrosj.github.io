@@ -2,6 +2,8 @@ const LINKS = [
   { label: 'Client portal', href: '/portal/' },
   { label: 'How it works', href: '/#how' },
   { label: 'Prices', href: '/#prices' },
+  /* wide screens only: with five links the row wraps between 768 and about 880 pixels */
+  { label: 'Reels and social', href: '/#social', wide: true },
   { label: 'About', href: '/about/' },
 ];
 
@@ -22,7 +24,7 @@ export default function Nav() {
         <div className="flex items-center gap-1 sm:gap-2">
           <ul className="hidden items-center md:flex">
             {LINKS.map((l) => (
-              <li key={l.href}>
+              <li key={l.href} className={'wide' in l && l.wide ? 'hidden lg:block' : undefined}>
                 <a href={l.href} className="inline-flex min-h-11 items-center px-3 text-[15px] text-mute transition-colors hover:text-chalk">{l.label}</a>
               </li>
             ))}

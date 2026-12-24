@@ -47,7 +47,7 @@ export function Privacy() {
   return (
     <Shell title="Privacy" lead="What this site collects when you get in touch, and what I do with it. Short version: only what you type into the form, used to answer you.">
       <Part title="What you send me">
-        <p>The contact form asks for your name, email and business name. If you add a current website or a message, I get those too. They go by email to me through a form service called Formspree, which handles the submission under its own privacy policy.</p>
+        <p>The contact form asks for your name, email and business name. If you add a current website or a message, I get those too. If you got to the form from a service's Inquire button, it also notes which service you asked about. They go by email to me through a form service called Formspree, which handles the submission under its own privacy policy.</p>
         <p>If you book a call, the booking page is run by Google Calendar. It asks for your name, email and phone number, and Google handles that under its own privacy policy. I see the booking and use it only to call you at the time you chose.</p>
       </Part>
       <Part title="How I use it">

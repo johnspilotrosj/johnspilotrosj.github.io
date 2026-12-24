@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Nav from '../ui/Nav';
 import Footer from '../ui/Footer';
 import Reveal from '../ui/Reveal';
@@ -121,7 +122,37 @@ const CUSTOM = [
   'Custom features built for how you work',
 ];
 
+/* The two services beside websites (John, 2026-12-23: "lets do editing for reels and social media
+   presence. make sure there isnt a price and its inquiry only"). No number anywhere on these, not
+   even a "from": the only way forward is the Inquire button. Editing only, so nothing here says
+   John films. */
+const SERVICES = [
+  {
+    name: 'Reel editing', ask: 'Reel editing',
+    body: "You film on your phone and send me the clips. I turn them into short videos that are ready to post.",
+    items: ['Tight cuts, so people keep watching', 'Captions and on-screen text', 'Clean sound', 'Sized for Instagram, Facebook and TikTok'],
+  },
+  {
+    name: 'Social media presence', ask: 'Social media',
+    body: "I keep your business showing up on social media, so you don't have to think about what to post.",
+    items: ['Posts made from your own photos and news', 'Posted on a steady schedule', 'A profile that says what you do and how to reach you', 'Everything matches your website'],
+  },
+];
+
 export default function Home() {
+  /* Which service the visitor asked about, set by a card's Inquire button. Every other link to the
+     form (hero, nav, custom build) clears it, so the form goes back to the free mockup. Starts
+     empty, so the built HTML and the browser agree. */
+  const [ask, setAsk] = useState('');
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href$="#contact"]') as HTMLAnchorElement | null;
+      if (a) setAsk(a.dataset.ask ?? '');
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-chalk focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
@@ -191,6 +222,33 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="social" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+          <Reveal>
+            <p className="eyebrow">More than websites</p>
+            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Reels and social media, <span className="text-violet">done for you</span></h2>
+            <p className="mt-4 max-w-2xl text-mute">Two more things I do for small businesses. Each one is set up around your business, so ask and I'll tell you what yours would take.</p>
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {SERVICES.map((s, i) => (
+              <Reveal key={s.name} delay={i * 0.06} className="h-full">
+                <div className="on-sand flex h-full flex-col rounded-2xl p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-[22px] font-[650] leading-tight">{s.name}</h3>
+                    <span className="tag tag-violet shrink-0 whitespace-nowrap">By inquiry</span>
+                  </div>
+                  <p className="mt-3 text-[16px] leading-relaxed text-mute">{s.body}</p>
+                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[15.5px]">
+                    {s.items.map((it) => (
+                      <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-violet">✓</span><span>{it}</span></li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-8"><a href="#contact" data-ask={s.ask} className="btn btn-main w-full justify-center sm:w-auto">Inquire</a></div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         <section id="questions" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <Reveal>
             <p className="eyebrow">Questions</p>
@@ -210,12 +268,12 @@ export default function Home() {
         <section id="contact" className="mx-auto max-w-6xl px-5 pb-8 pt-16 md:px-8">
           <div className="on-violet rounded-[28px] px-5 py-12 shadow-[0_40px_80px_-40px_rgb(91_33_182/0.75)] md:px-12 md:py-16">
             <Reveal className="text-center">
-              <p className="eyebrow">Free mockup</p>
-              <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">Want to see yours?</h2>
-              <p className="mx-auto mt-4 max-w-xl">Tell me about your business. If it's a fit, I'll build a mockup you can click through, free.</p>
+              <p className="eyebrow">{ask ? 'Inquiry' : 'Free mockup'}</p>
+              <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">{ask ? `Ask about ${ask.toLowerCase()}` : 'Want to see yours?'}</h2>
+              <p className="mx-auto mt-4 max-w-xl">{ask ? "Tell me about your business and what you have in mind. I'll write back with what it would take." : "Tell me about your business. If it's a fit, I'll build a mockup you can click through, free."}</p>
               <p className="mx-auto mt-3 max-w-xl text-[15.5px]">Rather talk? Email <a href={`mailto:${EMAIL}`} className="font-[650] underline underline-offset-4">{EMAIL}</a> or call or text <a href={`tel:${PHONE_TEL}`} className="font-[650] underline underline-offset-4 whitespace-nowrap">{PHONE}</a>, or <a href={BOOKING} target="_blank" rel="noopener" className="font-[650] underline underline-offset-4 whitespace-nowrap">book a 30-minute call</a>.</p>
             </Reveal>
-            <Reveal delay={0.08} className="mx-auto mt-10 max-w-3xl"><ContactForm /></Reveal>
+            <Reveal delay={0.08} className="mx-auto mt-10 max-w-3xl"><ContactForm interest={ask} /></Reveal>
           </div>
         </section>
       </main>

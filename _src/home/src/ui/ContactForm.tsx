@@ -5,7 +5,7 @@ const ENDPOINT = 'https://formspree.io/f/mvzjjkjb';
 type State = 'idle' | 'sending' | 'sent' | 'error';
 
 /** Posts to Formspree, which emails John. Works as a plain form if fetch fails to load. */
-export default function ContactForm() {
+export default function ContactForm({ interest = '' }: { interest?: string }) {
   const [state, setState] = useState<State>('idle');
   const business = useRef<HTMLInputElement>(null);
   const [from, setFrom] = useState('');
@@ -55,7 +55,9 @@ export default function ContactForm() {
 
   return (
     <form action={ENDPOINT} method="POST" onSubmit={submit} className="on-sand grid gap-4 rounded-2xl p-5 text-left sm:grid-cols-2 sm:p-7">
-      <input type="hidden" name="_subject" value={from ? `spilo.xyz web design inquiry (from ${from})` : 'spilo.xyz web design inquiry'} />
+      {/* interest: set when the visitor came from a service card's Inquire button ("Reel editing", "Social media"). */}
+      <input type="hidden" name="_subject" value={`spilo.xyz ${interest ? interest.toLowerCase() : 'web design'} inquiry${from ? ` (from ${from})` : ''}`} />
+      <input type="hidden" name="interest" value={interest || 'Website'} />
       <input type="hidden" name="from" value={from} />
       <label className="block">
         <span className="mb-1.5 block text-[14px] text-mute">Your name</span>
@@ -78,7 +80,7 @@ export default function ContactForm() {
           </label>
           <label className="block">
             <span className="mb-1.5 block text-[14px] text-mute">Anything I should know?</span>
-            <textarea className="field min-h-28 resize-y" name="message" rows={4} placeholder="What you do, what you'd like the site to do, anything you don't like about your current one." />
+            <textarea className="field min-h-28 resize-y" name="message" rows={4} placeholder={interest ? 'What you do, and what you have in mind.' : "What you do, what you'd like the site to do, anything you don't like about your current one."} />
           </label>
         </div>
       </details>
