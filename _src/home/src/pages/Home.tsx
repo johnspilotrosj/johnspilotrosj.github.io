@@ -28,23 +28,6 @@ const STEPS = [
   { paid: '$950', title: 'It goes live on your domain', body: 'In your name, not mine, with no contract. I can keep it updated for you, or you can pay per change.' },
 ];
 
-/* Left to right from cheapest to most expensive (John, 2026-12-19); the custom card, drawn after
-   these in the prices section, stays last on the expensive end. */
-const PLANS = [
-  {
-    name: 'No monthly fee', price: '$0', per: 'a month', note: 'You only pay for your domain, about $20 a year, in your name.',
-    items: ['I keep the site online at no charge', 'Changes when you need them: $20 to $50 each, by size', 'Quick ones like hours or a price: $20 to $25', 'Bigger ones like a new section: about $50'],
-  },
-  {
-    name: 'Monthly plan', price: '$100', per: 'a month', note: 'Or $1,000 a year, paid up front. Optional.', star: true,
-    items: ['Hosting and security certificate', 'Domain renewal handled', 'Unlimited updates: hours, menus, events, photos, prices, usually same or next business day', 'Your Google Business Profile kept current', 'No contract, cancel anytime'],
-  },
-  {
-    name: 'Website', price: '$950', per: 'one time', note: "Paid only after you approve the finished site. If you don't, you owe nothing.",
-    items: ['Up to 5 pages', 'Built for phones first', 'Contact form, map and hours', 'Search basics: page titles and Google-ready business info'],
-  },
-];
-
 /** The person behind the page: face, town, and a way to reach him that is not the form. */
 function ReachJohn() {
   return (
@@ -114,32 +97,31 @@ function Hero() {
   );
 }
 
-const CUSTOM = [
-  'Online store or online ordering',
-  'Booking and scheduling',
-  'As many pages as you need',
-  'More than one location',
-  'Custom features built for how you work',
-];
-
 /* The packages and add-ons, laid out the way John first saw them in chat on 2026-12-23 and called
    "pretty good". His rulings that day, in order: reels and social media get no price, inquiry only;
    then, after every other service also went up without a price, "NOT EVERYTHING IS TO INQUIRE ...
    only the top tier sht sould be inquiry" and "keep it the way you initially presented it to me".
    So: four tiers and the add-on list keep the prices from that first list, and ONLY the top tier
    (Full Presence, the one with reels and social media) shows no number and says to inquire.
+   Then "KEEP THE PRICING IN. THE SAME 4 CATEGORIES": these four ARE the Prices row, the only
+   pricing row on the page (he picked "The 4 packages" and, for the add-ons list, "Keep it"). The
+   older cards (No monthly fee, Monthly plan, Custom build) are gone; don't bring them back or add
+   a second row beside this one.
    `ask` labels the inquiry John receives; `about` is how the contact heading names it. */
 const TIERS = [
   {
     name: 'Get Found', who: 'No website needed', price: '$250', per: 'setup, then $50 a month', ask: 'Get Found', about: 'Get Found',
+    note: '',
     lead: '', items: ['Google Business Profile set up or cleaned up', 'Review QR card and link', 'Professional email at your business name'],
   },
   {
     name: 'Website', who: 'Where most businesses start', price: '$950', per: 'one time, plus $100 a month or $1,000 a year', ask: '', about: '',
+    note: 'Paid only after you approve the finished site. The monthly plan is optional.',
     lead: '', items: ['Your site, built and live', 'Hosting', 'Your Google Business Profile kept current'],
   },
   {
     name: 'Website Plus', who: 'For more calls from your site', price: '$950', per: 'one time, plus $200 a month', ask: 'Website Plus', about: 'Website Plus',
+    note: 'Paid only after you approve the finished site.',
     lead: 'Everything in Website, plus:', items: ['Review QR card and link', 'Professional email', 'Booking or quote form', 'Monthly local search report'],
   },
 ];
@@ -195,61 +177,9 @@ export default function Home() {
           <Reveal>
             <p className="eyebrow">Prices</p>
             <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Simple prices, <span className="text-violet">no surprises</span></h2>
-            <p className="mt-4 max-w-2xl text-mute">One price for the site, then your choice: a monthly plan where I handle everything, or no monthly fee at all.</p>
-          </Reveal>
-          {/* Four across on a wide screen, two by two below that, one column on a phone. */}
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.12fr] xl:gap-4">
-            {PLANS.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.06} className="h-full">
-                <div className={`flex h-full flex-col rounded-2xl p-7 xl:p-5 ${p.star ? 'on-violet shadow-[0_30px_60px_-30px_rgb(91_33_182/0.8)]' : 'on-sand'}`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-[18px] font-[650]">{p.name}</h3>
-                    {p.star && <span className="tag shrink-0 whitespace-nowrap">Hands-off</span>}
-                  </div>
-                  <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
-                    <span className="display text-[3.2rem] xl:text-[2.7rem]">{p.price}</span>
-                    <span className="text-mute">{p.per}</span>
-                  </p>
-                  <p className="mt-2 text-[15px] text-mute">{p.note}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[15.5px]">
-                    {p.items.map((it) => (
-                      <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-violet">✓</span><span>{it}</span></li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-            {/* The top option, with no number on it (John, 2026-12-19: add an option that says "inquire for
-                pricing" so the prices beside it read as the affordable ones; then "put it next to the others,
-                and it has to stand out as being worth a lot more"). So: same row, last, wider and taller than
-                the rest, dark with a light edge. It is a real offer, the bigger jobs that used to be a footnote
-                here, so only list work John actually takes on. */}
-            <Reveal delay={PLANS.length * 0.06} className="h-full xl:-my-5 xl:h-auto">
-              <div className="plan-top on-forest flex h-full flex-col rounded-2xl p-7 xl:p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-[18px] font-[650]">Custom build</h3>
-                  <span className="tag tag-top shrink-0 whitespace-nowrap">Premium</span>
-                </div>
-                <p className="display mt-5 text-[clamp(2rem,2.5vw,2.25rem)] leading-[1.08]">Inquire for pricing</p>
-                <p className="mt-3 text-[15px] text-mute">Designed and built around your business, and priced per project. You get the price up front, before any work starts.</p>
-                <p className="mt-6 border-t border-line pt-6 text-[13.5px] font-[650] text-lilac">Everything in Website, plus what you need:</p>
-                <ul className="mt-3 space-y-2.5 text-[15.5px]">
-                  {CUSTOM.map((it) => (
-                    <li key={it} className="flex gap-3"><span aria-hidden="true" className="text-lilac">✓</span><span>{it}</span></li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-8"><a href="#contact" className="btn btn-main w-full justify-center">Inquire</a></div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="packages" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <Reveal>
-            <p className="eyebrow">Packages</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Pick how much <span className="text-violet">you want handled</span></h2>
             <p className="mt-4 max-w-2xl text-mute">Four packages that build on each other, from a Google profile on its own to everything done for you, and add-ons you can put on any of them.</p>
           </Reveal>
+          {/* Four across on a wide screen, two by two below that, one column on a phone. */}
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1.12fr] xl:gap-4">
             {TIERS.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.06} className="h-full">
@@ -260,6 +190,7 @@ export default function Home() {
                     <span className="display text-[3.2rem] xl:text-[2.7rem]">{t.price}</span>
                     <span className="text-[15px] text-mute">{t.per}</span>
                   </p>
+                  {t.note && <p className="mt-2 text-[14.5px] text-mute">{t.note}</p>}
                   {t.lead && <p className="mt-6 border-t border-line pt-6 text-[13.5px] font-[650] text-violet">{t.lead}</p>}
                   <ul className={`space-y-2.5 text-[15.5px] ${t.lead ? 'mt-3' : 'mt-6 border-t border-line pt-6'}`}>
                     {t.items.map((it) => (
