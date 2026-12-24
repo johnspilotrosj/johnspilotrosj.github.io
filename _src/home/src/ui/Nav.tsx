@@ -3,7 +3,7 @@ const LINKS = [
   { label: 'How it works', href: '/#how' },
   { label: 'Prices', href: '/#prices' },
   /* wide screens only: with five links the row wraps between 768 and about 880 pixels */
-  { label: 'Reels and social', href: '/#social', wide: true },
+  { label: 'More services', href: '/#services', wide: true },
   { label: 'About', href: '/about/' },
 ];
 

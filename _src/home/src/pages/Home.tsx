@@ -128,16 +128,33 @@ const CUSTOM = [
    John films. */
 const SERVICES = [
   {
-    name: 'Reel editing', ask: 'Reel editing',
+    name: 'Reel editing', ask: 'Reel editing', about: 'reel editing',
     body: "You film on your phone and send me the clips. I turn them into short videos that are ready to post.",
     items: ['Tight cuts, so people keep watching', 'Captions and on-screen text', 'Clean sound', 'Sized for Instagram, Facebook and TikTok'],
   },
   {
-    name: 'Social media presence', ask: 'Social media',
+    name: 'Social media presence', ask: 'Social media', about: 'social media',
     body: "I keep your business showing up on social media, so you don't have to think about what to post.",
     items: ['Posts made from your own photos and news', 'Posted on a steady schedule', 'A profile that says what you do and how to reach you', 'Everything matches your website'],
   },
 ];
+
+/* The rest of what John sells beside websites (John, 2026-12-23: "lets keep that per inquiry for
+   pricing", then "change the website tho", and picked "Add the other services" when asked what to
+   change). Same rule as the two cards above: no price, no "from" figure, only a way to ask.
+   `ask` labels the inquiry John receives; `about` is how the contact heading names it. */
+const MORE = [
+  { name: 'Google profile and reviews', ask: 'Google profile and reviews', about: 'your Google profile and reviews', body: 'Your Google Business Profile set up or cleaned up, plus a simple way to ask happy customers for a review.' },
+  { name: 'Professional email', ask: 'Professional email', about: 'professional email', body: 'An address at your own business name, like you@yourbusiness.com, working on your phone and your computer.' },
+  { name: 'Care for the site you have', ask: 'Site care', about: 'care for your site', body: "Already have a website you want to keep? I can host it, fix what's broken and keep it up to date." },
+  { name: 'Photo day', ask: 'Photo day', about: 'a photo day', body: 'A photo shoot of your business, for your website, your Google profile and your social media.' },
+  { name: 'Missed-call text-back', ask: 'Missed-call text-back', about: 'missed-call text-back', body: "When you can't pick up, the caller gets a text from your business right away, so they don't just call the next number." },
+  { name: 'Google Ads', ask: 'Google Ads', about: 'Google Ads', body: 'Ads that show your business when someone nearby searches for what you do. I set them up and look after them.' },
+  { name: 'Branding', ask: 'Branding', about: 'branding', body: 'A logo refresh, business cards and signs, made to match your website.' },
+  { name: 'Something else', ask: 'Something else', about: 'something else', body: "Need something that isn't on this list? Ask. If it's not something I do, I'll tell you." },
+];
+
+const ABOUT: Record<string, string> = Object.fromEntries([...SERVICES, ...MORE].map((x) => [x.ask, x.about]));
 
 export default function Home() {
   /* Which service the visitor asked about, set by a card's Inquire button. Every other link to the
@@ -222,11 +239,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="social" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
+        <section id="services" className="mx-auto max-w-6xl px-5 py-16 md:px-8">
           <Reveal>
             <p className="eyebrow">More than websites</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Reels and social media, <span className="text-violet">done for you</span></h2>
-            <p className="mt-4 max-w-2xl text-mute">Two more things I do for small businesses. Each one is set up around your business, so ask and I'll tell you what yours would take.</p>
+            <h2 className="display mt-3 text-[clamp(2rem,4.4vw,3.2rem)]">Other things I can <span className="text-violet">handle for you</span></h2>
+            <p className="mt-4 max-w-2xl text-mute">Each of these is set up around your business, so there's no price list. Ask, and you get a price up front, before any work starts.</p>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {SERVICES.map((s, i) => (
@@ -243,6 +260,20 @@ export default function Home() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-8"><a href="#contact" data-ask={s.ask} className="btn btn-main w-full justify-center sm:w-auto">Inquire</a></div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          {/* Smaller cards for the rest: four across on a wide screen, two on a tablet, one on a phone. */}
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {MORE.map((m, i) => (
+              <Reveal key={m.name} delay={(i % 4) * 0.05} className="h-full">
+                <div className="on-sand flex h-full flex-col rounded-2xl p-6">
+                  <h3 className="text-[18px] font-[650] leading-snug">{m.name}</h3>
+                  <p className="mt-2 text-[15.5px] leading-relaxed text-mute">{m.body}</p>
+                  <div className="mt-auto pt-4">
+                    <a href="#contact" data-ask={m.ask} aria-label={`Inquire about ${m.about}`} className="inline-flex min-h-11 items-center gap-1.5 text-[15.5px] font-[650] text-violet underline decoration-violet/40 underline-offset-4">Inquire <span aria-hidden="true">→</span></a>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -269,7 +300,7 @@ export default function Home() {
           <div className="on-violet rounded-[28px] px-5 py-12 shadow-[0_40px_80px_-40px_rgb(91_33_182/0.75)] md:px-12 md:py-16">
             <Reveal className="text-center">
               <p className="eyebrow">{ask ? 'Inquiry' : 'Free mockup'}</p>
-              <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">{ask ? `Ask about ${ask.toLowerCase()}` : 'Want to see yours?'}</h2>
+              <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">{ask ? `Ask about ${ABOUT[ask] ?? ask.toLowerCase()}` : 'Want to see yours?'}</h2>
               <p className="mx-auto mt-4 max-w-xl">{ask ? "Tell me about your business and what you have in mind. I'll write back with what it would take." : "Tell me about your business. If it's a fit, I'll build a mockup you can click through, free."}</p>
               <p className="mx-auto mt-3 max-w-xl text-[15.5px]">Rather talk? Email <a href={`mailto:${EMAIL}`} className="font-[650] underline underline-offset-4">{EMAIL}</a> or call or text <a href={`tel:${PHONE_TEL}`} className="font-[650] underline underline-offset-4 whitespace-nowrap">{PHONE}</a>, or <a href={BOOKING} target="_blank" rel="noopener" className="font-[650] underline underline-offset-4 whitespace-nowrap">book a 30-minute call</a>.</p>
             </Reveal>
