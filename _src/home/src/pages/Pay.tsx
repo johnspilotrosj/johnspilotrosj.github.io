@@ -2,13 +2,36 @@ import Nav from '../ui/Nav';
 import Footer from '../ui/Footer';
 import Reveal from '../ui/Reveal';
 import Droop from '../ui/Droop';
-import { PAY_LINKS, linkState, payHref, payingFor, payMode } from '../pay';
+import { PAY_LINKS, linkState, payHref, payingFor, payMode, type PayKey } from '../pay';
 import { SITES } from '../sites';
 
-const OPTIONS = [
-  { key: 'build' as const, name: 'Website build', price: '$950', per: 'one time', cta: 'Pay $950', note: 'Due once you have approved your finished site, before it goes live on your domain.' },
-  { key: 'monthly' as const, name: 'Monthly plan', price: '$100', per: 'a month', cta: 'Start the monthly plan', note: 'Hosting, updates and your Google Business Profile. Cancel anytime.' },
-  { key: 'yearly' as const, name: 'Yearly plan', price: '$1,000', per: 'a year', cta: 'Pay for a year', note: 'The monthly plan, paid up front for 12 months.' },
+/* One card per package, in the order of the front page's Prices row (Home.tsx TIERS + TOP), and
+   the same prices. Website Plus has the same $950 build as Website, so it reuses that link.
+   Full Presence is inquiry-only (no number anywhere on the site), so it has no button: John
+   emails that client a link once the price is agreed. */
+const PACKAGES: { name: string; note: string; lines: { key: PayKey; price: string; per: string; cta: string }[] }[] = [
+  {
+    name: 'Get Found', note: 'No website needed. The setup comes first, then the monthly plan. Cancel anytime.',
+    lines: [
+      { key: 'foundSetup', price: '$250', per: 'setup, one time', cta: 'Pay $250' },
+      { key: 'foundMonthly', price: '$50', per: 'a month', cta: 'Start the plan' },
+    ],
+  },
+  {
+    name: 'Website', note: 'The build is due once you have approved your finished site, before it goes live on your domain. The plan is optional: hosting, updates and your Google Business Profile. Cancel anytime.',
+    lines: [
+      { key: 'build', price: '$950', per: 'one time', cta: 'Pay $950' },
+      { key: 'monthly', price: '$100', per: 'a month', cta: 'Start the plan' },
+      { key: 'yearly', price: '$1,000', per: 'a year', cta: 'Pay for a year' },
+    ],
+  },
+  {
+    name: 'Website Plus', note: 'The same $950 build, due once you have approved your finished site, then the Website Plus plan. Cancel anytime.',
+    lines: [
+      { key: 'build', price: '$950', per: 'one time', cta: 'Pay $950' },
+      { key: 'plusMonthly', price: '$200', per: 'a month', cta: 'Start the plan' },
+    ],
+  },
 ];
 
 /** A button shows only for a real Stripe link (live or test), never for a blank or mistyped one. */
@@ -41,21 +64,36 @@ export default function Pay() {
               <strong className="font-[680]">Test mode.</strong> These buttons use Stripe test links, so no real card is charged.
             </p>
           )}
-          <div className="grid gap-5 md:grid-cols-3">
-            {OPTIONS.map((o, i) => {
-              const link = PAY_LINKS[o.key];
-              const on = isOn(link);
-              return (
-                <Reveal key={o.key} delay={i * 0.06} className="h-full">
-                  <div className="on-sand flex h-full flex-col rounded-2xl p-7">
-                    <h2 className="text-[18px] font-[650]">{o.name}</h2>
-                    <p className="mt-4 flex items-baseline gap-2"><span className="display text-[2.8rem]">{o.price}</span><span className="text-mute">{o.per}</span></p>
-                    <p className="mt-3 flex-1 text-[15px] text-mute">{o.note}</p>
-                    {on && <a href={payHref(link, who?.slug)} className="btn btn-main mt-6" rel="noopener">{o.cta}</a>}
-                  </div>
-                </Reveal>
-              );
-            })}
+          <div className="grid gap-5 md:grid-cols-2">
+            {PACKAGES.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.06} className="h-full">
+                <div className="on-sand flex h-full flex-col rounded-2xl p-7">
+                  <h2 className="text-[20px] font-[650]">{p.name}</h2>
+                  <p className="mt-2 text-[15px] text-mute">{p.note}</p>
+                  <ul className="mt-5 divide-y divide-line border-t border-line">
+                    {p.lines.map((l) => {
+                      const link = PAY_LINKS[l.key];
+                      return (
+                        <li key={l.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4">
+                          <p className="flex items-baseline gap-2"><span className="display text-[2rem]">{l.price}</span><span className="text-mute">{l.per}</span></p>
+                          {isOn(link) && <a href={payHref(link, who?.slug)} aria-label={`${p.name}: ${l.cta}, ${l.price} ${l.per}`} className="btn btn-main" rel="noopener">{l.cta}</a>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+            <Reveal delay={PACKAGES.length * 0.06} className="h-full">
+              <div className="plan-top on-forest flex h-full flex-col rounded-2xl p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="text-[20px] font-[650]">Full Presence</h2>
+                  <span className="tag tag-top shrink-0 whitespace-nowrap">Top tier</span>
+                </div>
+                <p className="mt-2 text-[15px] text-mute">Priced for each business, so there is no button here. Once we have agreed what yours includes and what it costs, I'll email you your own payment link.</p>
+                <div className="mt-auto pt-6"><a href="/#contact" className="btn btn-main">Ask about Full Presence</a></div>
+              </div>
+            </Reveal>
           </div>
           {(isOn(PAY_LINKS.mlsMonthly) || isOn(PAY_LINKS.mlsYearly)) && (
             <Reveal>
@@ -72,6 +110,7 @@ export default function Pay() {
             </Reveal>
           )}
           {mode !== 'off' && <Reveal><p className="mt-6 text-[15px] text-mute">Payments are handled by Stripe. I never see or store your card number.</p></Reveal>}
+          <Reveal><p className="mt-6 text-[15px] text-mute">Add-ons (a site audit, a photo and video day, extra reels and the rest) are paid through a link I email you when you order one.</p></Reveal>
           <Reveal><p className="mt-6 text-[15px] text-mute">Chose no monthly fee? There's nothing to pay here after the build. Changes are billed one at a time. Questions? <a className="text-chalk underline decoration-violet decoration-2 underline-offset-4" href="/#contact">Send me a note</a>.</p></Reveal>
         </div>
       </main>

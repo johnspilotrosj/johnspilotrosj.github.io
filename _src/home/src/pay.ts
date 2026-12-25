@@ -21,6 +21,10 @@ export const PAY_LINKS = {
   yearly: 'https://buy.stripe.com/4gM6ozaDf9F04Mv1SEco002',     // $1,000 per year
   mlsMonthly: 'https://buy.stripe.com/28EaEP26J8AWa6Papaco003', // $150 per month, with MLS search
   mlsYearly: 'https://buy.stripe.com/5kQ6oz8v7bN8dj17cYco004',  // $1,500 per year, with MLS search
+  // Made 2026-12-25 for the Get Found and Website Plus packages (John: "update payment as well").
+  foundSetup: 'https://buy.stripe.com/7sYeV58v78AW0wf54Qco005',   // Get Found: $250 setup, one time
+  foundMonthly: 'https://buy.stripe.com/8x23cn26J5oK0wfcxico006', // Get Found: $50 per month
+  plusMonthly: 'https://buy.stripe.com/9B600b4eR18u0wfbteco007',  // Website Plus: $200 per month
 };
 
 export type PayKey = keyof typeof PAY_LINKS;

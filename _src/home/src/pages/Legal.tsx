@@ -88,6 +88,15 @@ export function Terms() {
       <Part title="After it is live">
         <p>With no monthly fee, you pay only for your domain (about $20 a year) and $20 to $50 when you want a change, depending on size. With the monthly plan, $100 a month or $1,000 a year, I handle hosting and the security certificate, domain renewal, unlimited updates (usually done the same or next business day) and your Google Business Profile. The plan has no contract and you can cancel anytime.</p>
       </Part>
+      <Part title="Website Plus: $200 a month">
+        <p>The same $950 website, paid the same way, with a bigger plan after it is live: everything in the monthly plan, plus a review QR card and link, professional email, a booking or quote form and a monthly local search report. No contract, and you can cancel anytime.</p>
+      </Part>
+      <Part title="Get Found: $250 setup, then $50 a month">
+        <p>For a business that does not need a website: your Google Business Profile set up or cleaned up, a review QR card and link, and professional email at your business name. No contract, and you can cancel the monthly plan anytime.</p>
+      </Part>
+      <Part title="Full Presence and add-ons">
+        <p>Full Presence (a photo and video day, reels and social media on top of Website Plus) is priced for each business, and you get the price before any work starts. Add-ons are listed with their prices on the front page.</p>
+      </Part>
       <Part title="Bigger jobs">
         <p>Online stores, ordering, booking, extra locations and custom features are priced per project. You get the price before any work starts.</p>
       </Part>

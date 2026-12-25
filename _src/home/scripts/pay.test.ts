@@ -44,8 +44,14 @@ test('the links in src/pay.ts are blank or real Stripe links', () => {
   }
 });
 
-test('all five plans keep their link (build, monthly, yearly, and both MLS plans)', () => {
-  assert.deepEqual(Object.keys(PAY_LINKS).sort(), ['build', 'mlsMonthly', 'mlsYearly', 'monthly', 'yearly']);
+test('all eight plans keep their link (build, monthly, yearly, both MLS plans, Get Found setup + monthly, Website Plus monthly)', () => {
+  assert.deepEqual(Object.keys(PAY_LINKS).sort(), ['build', 'foundMonthly', 'foundSetup', 'mlsMonthly', 'mlsYearly', 'monthly', 'plusMonthly', 'yearly']);
+});
+
+test('every plan has its own live link (no link is reused for two prices, none is blank)', () => {
+  const urls = Object.values(PAY_LINKS);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const [name, url] of Object.entries(PAY_LINKS)) assert.equal(linkState(url), 'live', `PAY_LINKS.${name}`);
 });
 
 test('/pay/?business=<slug> (the portal link) names the business; anything else is ignored', () => {
