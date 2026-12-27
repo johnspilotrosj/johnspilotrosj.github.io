@@ -1,10 +1,10 @@
 /* Prototype for John Spilotros and Ethan Gardner. The name and the price list are both undecided,
-   so the bar at the bottom switches them. The choice stays in the link: ?name=goodsign&prices=ethan */
+   so the bar at the bottom switches them. The choice stays in the link: ?name=thatcher&prices=ethan */
 const NAMES = {
-  goodsign: ['Good Sign', 'A sign out front, and a good omen.'],
-  smalltown: ['Small Town Site Co.', 'Says who you work for and what you make.'],
-  seeitfirst: ['See It First', 'Your offer is the name.'],
-  open: ['Open for Business', 'What every owner wants to be.'],
+  gardros: ['Gardros', 'Gardner and Spilotros in one word.'],
+  thatcher: ['Thatcher', 'The person who put the roof on.'],
+  wescott: ['Wescott', 'Has the West in it.'],
+  tolliver: ['Tolliver', 'Old family name, easy to remember.'],
 };
 /* Both lists are copied from the two live sites (spilo.xyz and ethgrd.com, December 2026). */
 const PLANS = {
@@ -38,7 +38,7 @@ const TRADES = {
 const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
 const q = new URLSearchParams(location.search);
 const pick = (v, set, d) => (Object.hasOwn(set, v) ? v : d);
-let name = pick(q.get('name'), NAMES, 'goodsign'), plan = pick(q.get('prices'), PLANS, 'john');
+let name = pick(q.get('name'), NAMES, 'gardros'), plan = pick(q.get('prices'), PLANS, 'john');
 
 function el(tag, text) { const e = document.createElement(tag); e.textContent = text; return e; }
 
