@@ -108,7 +108,7 @@ function Hero() {
    older cards (No monthly fee, Monthly plan, Custom build) are gone; don't bring them back or add
    a second row beside this one.
    `ask` labels the inquiry John receives; `about` is how the contact heading names it. */
-const TIERS = [
+export const TIERS = [
   {
     name: 'Get Found', who: 'No website needed', price: '$250', per: 'setup, then $50 a month', ask: 'Get Found', about: 'Get Found',
     note: '',
@@ -126,7 +126,7 @@ const TIERS = [
   },
 ];
 
-const TOP = {
+export const TOP = {
   name: 'Full Presence', ask: 'Full Presence', about: 'Full Presence',
   items: [
     'A full photo and video day at your business to start',
@@ -139,7 +139,7 @@ const TOP = {
   ],
 };
 
-const ADDONS = [
+export const ADDONS = [
   { name: 'Site audit', price: '$99', note: 'Credited toward a build if you buy one.' },
   { name: 'Care for a site you already have', price: '$75 a month', note: 'Hosting, fixes and updates.' },
   { name: 'Photo and video day', price: '$300', note: 'One time.' },
