@@ -119,3 +119,4 @@ footer { background: var(--deep); padding: clamp(50px, 6vw, 90px) var(--pad) 34p
   .hero { padding-top: 104px; } .hero-text p br { display: none; } .trio { gap: 4px 20px; } .face:nth-child(2) { margin: 0; } .faces { gap: 10px; } .face > div { padding: 60px 12px 10px; } .face h3 { font-size: 1.05rem; } .face a { font-size: 15px; } .faq { padding-top: 60px; }
 }
 .stamp[hidden] { display: none; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; }

@@ -156,9 +156,27 @@ export function Backdrop() {
   return <div className="backdrop" aria-hidden="true">{on && <Quiet><Suspense fallback={null}><motion.div className="backdrop-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, delay: 0.3 }}><Shader /></motion.div></Suspense></Quiet>}</div>;
 }
 
+/* Every message goes to each form listed here. First: John's Formspree form (the one spilo.xyz uses).
+   Add Ethan's own form address as the second line. It counts as sent if at least one of them took it. */
+const ENDPOINTS = ['https://formspree.io/f/mvzjjkjb'];
+const STATUS = { idle: 'No cost and no obligation.', sending: 'Sending…', sent: 'Thanks, got it. We’ll get back to you by email soon.', error: 'That didn’t send. Please try again, or call or text us.' };
 function Contact() {
-  const [tried, setTried] = useState(false);
-  const submit = (e: FormEvent) => { e.preventDefault(); setTried(true); };
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (state === 'sending') return;
+    const form = e.currentTarget;
+    setState('sending');
+    try {
+      const body = new FormData(form);
+      await Promise.any(ENDPOINTS.map(async (url) => {
+        const res = await fetch(url, { method: 'POST', body, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+      }));
+      form.reset();
+      setState('sent');
+    } catch { setState('error'); }
+  };
   return (
     <section className="contact" id="contact">
       <div>
@@ -167,13 +185,15 @@ function Contact() {
         <ul className="reach">{PEOPLE.map((p) => <li key={p.name}><img src={p.photo} alt="" width="56" height="56" loading="lazy" /><span>{p.name}<a href={`tel:${p.tel}`}>{p.phone}</a></span></li>)}</ul>
       </div>
       <Up>
-        <form onSubmit={submit}>
+        <form action={ENDPOINTS[0]} method="POST" onSubmit={submit}>
+          <input type="hidden" name="_subject" value="Parallax website inquiry" />
+          <input className="trap" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <label>Your name<input name="name" autoComplete="name" required /></label>
           <label>Business name<input name="business" autoComplete="organization" required /></label>
-          <label>Phone or email<input name="reach" required /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
           <label>Anything we should know? (optional)<textarea name="message" rows={3} /></label>
-          <button className="btn" type="submit">Get my free mockup</button>
-          <p role="status">{tried ? 'This is a prototype, so nothing was sent. Call or text us instead.' : 'No cost and no obligation.'}</p>
+          <button className="btn" type="submit" disabled={state === 'sending'}>Get my free mockup</button>
+          <p role="status">{STATUS[state]}</p>
         </form>
       </Up>
     </section>
