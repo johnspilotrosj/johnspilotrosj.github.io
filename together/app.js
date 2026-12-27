@@ -1,28 +1,4 @@
-/* Halden Web Design: prototype for John Spilotros and Ethan Gardner. The price list is undecided,
-   so the bar at the bottom switches it. The choice stays in the link: ?prices=ethan */
-/* Both lists are copied from the two live sites (spilo.xyz and ethgrd.com, December 2026). */
-const PLANS = {
-  john: {
-    terms: 'You pay for the build only after you approve the finished site, right before it goes live.',
-    fine: 'The $100 monthly plan on the Website is optional. Without it the site stays up, and you pay for changes one at a time.',
-    rows: [
-      ['Get Found', 'No website yet, just your Google listing set up or cleaned up, a review card customers can scan, and a professional email address.', '$250', 'then $50 a month'],
-      ['Website', 'Up to five pages. The monthly plan covers hosting, unlimited updates, and keeping your Google listing current.', '$950', 'then $100 a month, optional'],
-      ['Website Plus', 'Everything in Website, plus a booking or quote form, review card, professional email, and a monthly local search report.', '$950', 'then $200 a month'],
-      ['Full Presence', 'Website Plus, a photo and video day, and your social media filmed, posted and answered for you.', 'Ask us', 'priced for each business'],
-    ],
-  },
-  ethan: {
-    terms: 'Half to start, half when your site goes live. Every site includes setting up your Google listing.',
-    fine: 'Rather not pay up front? The one-page site is also $0 down and $125 a month for 12 months, with the care plan included.',
-    rows: [
-      ['One page', 'One polished homepage with your services, hours and photos, a tap-to-call button and a map.', '$750', 'one time'],
-      ['Standard', 'Up to five pages, with a menu, gallery or listings and a contact form. Good for restaurants, lodging, realtors and builders.', '$1,500', 'one time'],
-      ['Custom', 'Online booking, ordering or a store, more than five pages, or a site you can edit yourself.', '$2,500', 'and up'],
-      ['Care plan', 'Hosting, security certificate, and up to 30 minutes of small updates a month.', '$50', 'a month, optional'],
-    ],
-  },
-};
+/* Halden Web Design: prototype for John Spilotros and Ethan Gardner. */
 const TRADES = {
   food: ['#c93722', 'Come hungry.', 'See the menu'],
   shop: ['#2f6b57', 'Come on in.', 'What’s in stock'],
@@ -30,29 +6,6 @@ const TRADES = {
   stay: ['#8a5a14', 'Stay a while.', 'Check dates'],
 };
 const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
-const q = new URLSearchParams(location.search);
-const pick = (v, set, d) => (Object.hasOwn(set, v) ? v : d);
-let plan = pick(q.get('prices'), PLANS, 'john');
-
-function el(tag, text) { const e = document.createElement(tag); e.textContent = text; return e; }
-
-function render() {
-  const p = PLANS[plan];
-  $('[data-terms]').textContent = p.terms;
-  $('[data-fine]').textContent = p.fine;
-  $('[data-board]').replaceChildren(...p.rows.map(([n, what, price, note]) => {
-    const li = document.createElement('li'), s = el('strong', price);
-    s.append(el('small', note));
-    li.append(el('h3', n), el('p', what), s);
-    return li;
-  }));
-}
-function save() { history.replaceState(null, '', `?prices=${plan}${location.hash}`); render(); }
-
-$('#plan').value = plan;
-$('#plan').onchange = (e) => { plan = e.target.value; save(); $('#prices').scrollIntoView(); };
-$('#hide').onclick = () => $('.proto').remove();
-render();
 
 /* The visitor's own shop */
 function fit(sign) {

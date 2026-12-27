@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#cfe6f0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 12V6h26v6' fill='%23132b3f'/%3E%3Cpath d='M3 10h26v7a4.3 4.3 0 0 1-8.7 0 4.3 4.3 0 0 1-8.6 0 4.3 4.3 0 0 1-8.7 0z' fill='%23c93722'/%3E%3Cpath d='M5 22h22v8H5z' fill='%23f2b134'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,10 +90,15 @@
 <section class="prices" id="prices">
   <div class="prices-head">
     <h2>What it costs</h2>
-    <p data-terms></p>
+    <p>You pay for the build only after you approve the finished site, right before it goes live.</p>
   </div>
-  <ul class="board" data-board></ul>
-  <p class="fine" data-fine></p>
+  <ul class="board">
+    <li><h3>Get Found</h3><p>No website yet, just your Google listing set up or cleaned up, a review card customers can scan, and a professional email address.</p><strong>$250<small>then $50 a month</small></strong></li>
+    <li><h3>Website</h3><p>Up to five pages. The monthly plan covers hosting, unlimited updates, and keeping your Google listing current.</p><strong>$950<small>then $100 a month, optional</small></strong></li>
+    <li><h3>Website Plus</h3><p>Everything in Website, plus a booking or quote form, review card, professional email, and a monthly local search report.</p><strong>$950<small>then $200 a month</small></strong></li>
+    <li><h3>Full Presence</h3><p>Website Plus, a photo and video day, and your social media filmed, posted and answered for you.</p><strong>Ask us<small>priced for each business</small></strong></li>
+  </ul>
+  <p class="fine">The $100 monthly plan on the Website is optional. Without it the site stays up, and you pay for changes one at a time.</p>
 </section>
 
 <section class="us" id="us">
@@ -147,11 +152,6 @@
 </section>
 </main>
 
-<aside class="proto" aria-label="Prototype controls">
-  <span class="why">Prototype</span>
-  <label>Prices <select id="plan"><option value="john">John’s</option><option value="ethan">Ethan’s</option></select></label>
-  <button type="button" id="hide" aria-label="Hide prototype controls">Hide</button>
-</aside>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
