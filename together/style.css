@@ -148,7 +148,7 @@ footer span:first-child{font:700 22px/1.2 var(--sign);color:#fff}
 .proto .why{color:var(--soft);white-space:nowrap}
 .proto button{font:500 15px "Barlow",sans-serif;color:var(--soft);background:none;border:0;padding:9px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
-@media (max-width:1080px){.people{grid-template-columns:1fr}.proto .why{display:none}}
+@media (max-width:1080px){.people{grid-template-columns:1fr}}
 @media (max-width:900px){
  .top nav{display:none}.top{justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
  .hero-copy,.prices-head,.asks,.night-in{grid-template-columns:1fr}
@@ -164,6 +164,6 @@ footer span:first-child{font:700 22px/1.2 var(--sign);color:#fff}
  .yours{--w:336px}.yours .sign{height:66px;font-size:36px}.mini{height:208px;padding:24px 15px 15px}.mini p{font-size:46px}.mini-top{gap:10px}
  .board h3{font-size:31px}.board strong{font-size:38px}.board small{font-size:15px;max-width:15ch;margin-left:auto}
  .people article{grid-template-columns:1fr;gap:18px}.people img{max-width:240px}
- .proto{gap:8px;padding-left:10px}.proto label{font-size:0;gap:0}.proto select{font-size:16px;max-width:43vw}
+ .proto{gap:8px;padding-left:10px}.proto select{font-size:16px;max-width:43vw}
 }
 @media (max-width:360px){.yours{--w:308px}}

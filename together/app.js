@@ -1,11 +1,5 @@
-/* Prototype for John Spilotros and Ethan Gardner. The name and the price list are both undecided,
-   so the bar at the bottom switches them. The choice stays in the link: ?name=thatcher&prices=ethan */
-const NAMES = {
-  gardros: ['Gardros', 'Gardner and Spilotros in one word.'],
-  thatcher: ['Thatcher', 'The person who put the roof on.'],
-  wescott: ['Wescott', 'Has the West in it.'],
-  tolliver: ['Tolliver', 'Old family name, easy to remember.'],
-};
+/* Halden Web Design: prototype for John Spilotros and Ethan Gardner. The price list is undecided,
+   so the bar at the bottom switches it. The choice stays in the link: ?prices=ethan */
 /* Both lists are copied from the two live sites (spilo.xyz and ethgrd.com, December 2026). */
 const PLANS = {
   john: {
@@ -38,15 +32,11 @@ const TRADES = {
 const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
 const q = new URLSearchParams(location.search);
 const pick = (v, set, d) => (Object.hasOwn(set, v) ? v : d);
-let name = pick(q.get('name'), NAMES, 'gardros'), plan = pick(q.get('prices'), PLANS, 'john');
+let plan = pick(q.get('prices'), PLANS, 'john');
 
 function el(tag, text) { const e = document.createElement(tag); e.textContent = text; return e; }
 
 function render() {
-  const [label, why] = NAMES[name];
-  $$('[data-name]').forEach((e) => (e.textContent = label));
-  $('[data-why]').textContent = why;
-  document.title = `${label}: websites for small businesses`;
   const p = PLANS[plan];
   $('[data-terms]').textContent = p.terms;
   $('[data-fine]').textContent = p.fine;
@@ -57,11 +47,9 @@ function render() {
     return li;
   }));
 }
-function save() { history.replaceState(null, '', `?name=${name}&prices=${plan}${location.hash}`); render(); }
+function save() { history.replaceState(null, '', `?prices=${plan}${location.hash}`); render(); }
 
-$('#name').append(...Object.entries(NAMES).map(([k, [l]]) => new Option(l, k)));
-$('#name').value = name; $('#plan').value = plan;
-$('#name').onchange = (e) => { name = e.target.value; save(); };
+$('#plan').value = plan;
 $('#plan').onchange = (e) => { plan = e.target.value; save(); $('#prices').scrollIntoView(); };
 $('#hide').onclick = () => $('.proto').remove();
 render();
