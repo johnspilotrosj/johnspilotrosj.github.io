@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
-import { ADDONS, TIERS, TOP } from '../pages/Home';
+import { ADDONS, TIERS as SPILO, TOP } from '../pages/Home';
 import { Backdrop, boot, Page, Rise, Up, wait } from './base';
 
-/* Same prices as the front page of John's current site: imported, so there is one list to edit. */
+/* Packages come from the front page of John's own site, except Website Plus: $1,550 here (John, 2026-12-28).
+   spilo.xyz and its Stripe link still say $950 for it. */
+const TIERS = SPILO.map((t) => (t.name === 'Website Plus' ? { ...t, price: '$1,550' } : t));
 const id = (n: string) => n.toLowerCase().replace(/ /g, '-');
 const PAY = [
   ['When do I pay?', 'After you approve the finished site, right before it goes live. The mockup is free.'],
