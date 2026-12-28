@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { ADDONS, TIERS as SPILO, TOP } from '../pages/Home';
-import { Backdrop, boot, Page, Rise, Up, wait } from './base';
+import { boot, Page, Rise, Up, wait } from './base';
 
 /* Packages come from the front page of John's own site, except Website Plus: $1,550 here (John, 2026-12-28).
    spilo.xyz and its Stripe link still say $950 for it. */
@@ -15,9 +15,8 @@ const PAY = [
 boot(
   <Page>
     <section className="top-band">
-      <Backdrop />
       <Rise as="h1" delay={200 + wait}>Pricing</Rise>
-      <motion.nav className="glance" aria-label="Packages" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + wait / 1000, duration: 0.8 }}>
+      <motion.nav className="glance" aria-label="Packages" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + wait / 1000, duration: 0.8 }}>
         {TIERS.map((t) => <a key={t.name} href={`#${id(t.name)}`}><span>{t.name}</span><b>{t.price}</b></a>)}
         <a href={`#${id(TOP.name)}`}><span>{TOP.name}</span><b>Inquire</b></a>
       </motion.nav>

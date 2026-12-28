@@ -1,7 +1,6 @@
 /* Shared by the three Parallax pages: boot, smooth scroll, animated logo, nav, contact, footer.
-   Tools (John's list): Lenis = scrolling, anime.js = logo and headline, Motion = reveals and menus,
-   ShaderGradient = hero background, basement.studio's scrollytelling = the pinned build scene. */
-import { Component, lazy, StrictMode, Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+   Tools: Lenis = scrolling, anime.js = logo and headline, Motion = reveals and menus. */
+import { StrictMode, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { animate, createAnimatable, createTimeline, splitText, stagger } from 'animejs';
@@ -108,12 +107,12 @@ function Nav() {
   );
 }
 
-/** Words of a heading rise out of a mask, once, when it comes into view (anime.js splitText). */
+/** The page headline rises word by word, once (anime.js splitText). Section headings are still. */
 export function Rise({ as: Tag = 'h2', className, children, delay = 0 }: { as?: 'h1' | 'h2' | 'p'; className?: string; children: ReactNode; delay?: number }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const el = ref.current!;
-    if (calm) return;
+    if (calm || Tag !== 'h1') return;
     let split: ReturnType<typeof splitText> | undefined;
     let gone = false;
     el.style.opacity = '0';
@@ -129,31 +128,12 @@ export function Rise({ as: Tag = 'h2', className, children, delay = 0 }: { as?: 
     }, { threshold: 0.2 });
     watch.observe(el);
     return () => { gone = true; watch.disconnect(); split?.revert(); el.style.opacity = '1'; };
-  }, [delay]);
+  }, [delay, Tag]);
   return <Tag ref={ref} className={className}>{children}</Tag>;
 }
 
 export function Up({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  return <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
-}
-
-/* The moving background. Loaded after the page is up, skipped for reduced motion or without WebGL;
-   the CSS gradient behind it is what shows until then (or instead). */
-const Shader = lazy(() => import('./Shader'));
-class Quiet extends Component<{ children: ReactNode }, { bad: boolean }> {
-  state = { bad: false };
-  static getDerivedStateFromError() { return { bad: true }; }
-  render() { return this.state.bad ? null : this.props.children; }
-}
-export function Backdrop() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    if (calm) return;
-    const ok = !!document.createElement('canvas').getContext('webgl2');
-    const t = setTimeout(() => setOn(ok), 250);
-    return () => clearTimeout(t);
-  }, []);
-  return <div className="backdrop" aria-hidden="true">{on && <Quiet><Suspense fallback={null}><motion.div className="backdrop-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, delay: 0.3 }}><Shader /></motion.div></Suspense></Quiet>}</div>;
+  return <motion.div className={className} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
 }
 
 /* Every message goes to each form listed here. First: John's Formspree form (the one spilo.xyz uses).
