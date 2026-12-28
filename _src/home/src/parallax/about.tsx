@@ -2,12 +2,13 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Backdrop, boot, calm, Page, PEOPLE, Rise, Up, wait } from './base';
 
-/* Every fact here is one John's or Ethan's own site already states. */
+/* Facts come from John's and Ethan's own sites; Ethan's running, skiing and helping people are from John (2026-12-28). */
 const BIO = [
   ['John has spent years building websites and running digital marketing, so the design, the wording and how you show up on Google get handled together.',
     'Outside of web design, John is a Muay Thai fighter, an EMT and a student pilot. The ring taught discipline, EMT work taught staying calm when things go sideways, and flight training taught running the checklist every single time.'],
   ['Ethan lives in McCall and runs a mobile car detailing business here, so the owner’s side of this is familiar ground: the phone, the bookings, and how much depends on people finding you online.',
-    'Ethan designed and built that business’s website to do one job, get people to book.'],
+    'Ethan designed and built that business’s website to do one job, get people to book.',
+    'Outside of work, Ethan runs and skis, and is passionate about helping people.'],
 ];
 const POINTS = [
   ['We answer', 'Call or text and you get one of us. Updates are usually done the same or next business day.'],
