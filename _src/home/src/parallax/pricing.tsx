@@ -38,6 +38,6 @@ boot(
       <div><Rise>Add-ons</Rise><p>Sold to anyone, with or without a package.</p></div>
       <ul>{ADDONS.map((a, i) => <li key={a.name}><Up delay={(i % 2) * 0.06}><span>{a.name}{a.note && <small>{a.note}</small>}</span><b>{a.price}</b></Up></li>)}</ul>
     </section>
-    <section className="pay"><Rise>Paying us</Rise><dl>{PAY.map(([q, a]) => <Up key={q}><dt>{q}</dt><dd>{a}</dd></Up>)}</dl></section>
+    <section className="pay"><Rise>How paying works</Rise><dl>{PAY.map(([q, a]) => <Up key={q}><dt>{q}</dt><dd>{a}</dd></Up>)}</dl></section>
   </Page>,
 );

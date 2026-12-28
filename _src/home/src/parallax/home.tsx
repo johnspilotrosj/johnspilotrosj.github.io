@@ -5,8 +5,8 @@ import { boot, calm, Page, PEOPLE, Rise, Up } from './base';
 import Hero from './Hero';
 import BuildScene from './BuildScene';
 
-/** Loops a small anime.js timeline while the tile is on screen. */
-function useLoop(build: (el: HTMLElement) => ReturnType<typeof createTimeline>) {
+/** Plays a small anime.js timeline once, when the tile comes on screen. */
+function usePlay(build: (el: HTMLElement) => ReturnType<typeof createTimeline>) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (calm) return;
@@ -21,15 +21,15 @@ function useLoop(build: (el: HTMLElement) => ReturnType<typeof createTimeline>) 
 }
 
 function Tiles() {
-  const chat = useLoop((el) => createTimeline({ loop: true, loopDelay: 2600, defaults: { duration: 600, ease: 'outBack(1.4)' } })
-    .add(el.querySelectorAll('.say')[0], { opacity: [0, 1], scale: [0.7, 1] })
-    .add(el.querySelectorAll('.say')[1], { opacity: [0, 1], scale: [0.7, 1] }, 1400));
-  const phone = useLoop((el) => createTimeline({ loop: true, alternate: true, loopDelay: 1100, defaults: { duration: 1300, ease: 'inOutQuart' } })
+  const chat = usePlay((el) => createTimeline({ defaults: { duration: 600, ease: 'outExpo' } })
+    .add(el.querySelectorAll('.say')[0], { opacity: [0, 1], scale: [0.95, 1] })
+    .add(el.querySelectorAll('.say')[1], { opacity: [0, 1], scale: [0.95, 1] }, 1400));
+  const phone = usePlay((el) => createTimeline({ defaults: { duration: 1300, ease: 'inOutQuart' } })
     .add(el.querySelector('.device')!, { width: ['78%', '26%'] }));
-  const url = useLoop((el) => createTimeline({ loop: true, loopDelay: 2200 })
+  const url = usePlay((el) => createTimeline({})
     .add(el.querySelector('.typed')!, { width: ['0ch', '16ch'], duration: 1700, ease: 'steps(16)' }));
   return (
-    <section className="tiles">
+    <section className="tiles" id="yours">
       <Rise>Yours from day one</Rise>
       <div className="grid">
         <Up className="tile wide navy"><div className="art" ref={url}><span className="addr"><b className="typed">yourbusiness.com</b><i /></span></div><h3>Your name on the domain</h3><p>It’s registered to you, not us. If you ever leave, the site and the address go with you.</p></Up>
@@ -43,12 +43,12 @@ function Tiles() {
 
 function Us() {
   return (
-    <section className="us">
-      <div className="us-head"><Rise>Two people. No call center.</Rise><Up><p>One of us designs your site, builds it and picks up when you call.</p><a className="more" href="/together/about/">More about us</a></Up></div>
+    <section className="us" id="us">
+      <div className="us-head"><Rise>Two people, no call center</Rise><Up><p>One of us designs your site, builds it and picks up when you call.</p><a className="more" href="/together/about/">More about us</a></Up></div>
       <div className="faces">
         {PEOPLE.map((p, i) => (
           <Up key={p.name} delay={i * 0.1} className="face">
-            <motion.img src={p.photo} alt={p.name} width="480" height="600" loading="lazy" whileHover={{ scale: 1.05 }} transition={{ duration: 0.6 }} />
+            <img src={p.photo} alt={p.name} width="480" height="600" loading="lazy" />
             <div><h3>{p.name}</h3><a href={`tel:${p.tel}`}>{p.phone}</a></div>
           </Up>
         ))}
@@ -67,7 +67,7 @@ const FAQ = [
 function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="faq">
+    <section className="faq" id="questions">
       <Rise>Good questions</Rise>
       <div>
         {FAQ.map(([q, a], i) => (
