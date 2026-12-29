@@ -37,6 +37,6 @@ export const SITES: Site[] = [
   { slug: 'mccall-accounting', name: 'McCall Accounting & Tax', kind: 'Bookkeeping & tax prep', town: 'McCall', status: 'concept', href: '/mccall-accounting/', shot: '/assets/work/mccall-accounting.jpg',
     pages: [{ label: 'Bookkeeping', path: 'bookkeeping/' }, { label: 'Tax prep', path: 'tax/' }, { label: 'About', path: 'about/' }, { label: 'Contact', path: 'contact/' }] },  { slug: 'spread-the-buzz', name: 'Spread the Buzz', kind: 'Gourmet honey butter', town: 'Rexburg', status: 'concept', href: '/spread-the-buzz/', shot: '/assets/work/spread-the-buzz.jpg',
     pages: [{ label: 'Flavors', path: 'flavors/' }, { label: 'Find us', path: 'find-us/' }, { label: 'Order', path: 'order/' }] },
-  { slug: 'mikes-tees', name: "Mike's Print on Demand T-Shirts", kind: 'Custom t-shirt printing', town: 'Online shop', state: '', status: 'concept', href: '/mikes-tees/', shot: '/assets/work/mikes-tees.jpg',
+  { slug: 'print-tees', name: 'Print on Demand T-Shirts', kind: 'Custom t-shirt printing', town: 'Online shop', state: '', status: 'concept', href: '/print-tees/', shot: '/assets/work/print-tees.jpg',
     pages: [{ label: 'Design app', path: 'design/' }, { label: 'Shirts', path: '#shirts' }, { label: 'Prices', path: '#prices' }, { label: 'Questions', path: '#questions' }] },
 ];

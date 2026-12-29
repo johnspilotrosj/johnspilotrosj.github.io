@@ -1,9 +1,9 @@
-/* Mike's Print on Demand T-Shirts: the design app.
+/* Print on Demand T-Shirts: the design app.
    A Fabric.js canvas sits over a drawn shirt. Everything stays in the visitor's browser: the design
    is saved to localStorage, uploads are never sent anywhere, and the order form is a demo. */
 (function () {
   'use strict';
-  var F = window.fabric, Shirt = window.MikesShirt, Cat = window.MikesCatalog;
+  var F = window.fabric, Shirt = window.TeeShirt, Cat = window.TeeCatalog;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -14,7 +14,7 @@
   /* The canvas covers the whole shirt drawing at 3 units per drawing unit (1800 x 1920).
      The print area inside it is 570 x 760 units = 12 x 16 in, so 47.5 units make an inch. */
   var K = 3, SW = Shirt.VIEW.w * K, SH = Shirt.VIEW.h * K, UNITS_PER_INCH = 47.5;
-  var KEY = 'mikes-tees-design-v1';
+  var KEY = 'print-tees-design-v1';
   var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
   var PRINT_PX = IOS ? 3000 : 3600; /* iPhones cap canvas size, so the print file is a little smaller there */
 
@@ -395,7 +395,7 @@
   function downloadPicture() {
     syncSide();
     var side = hasArt(state.side) ? state.side : (artSides()[0] || state.side);
-    mockup(side, 1400).then(function (c) { download(c, 'mikes-shirt-' + side + '.png'); toast('Picture downloaded.'); })
+    mockup(side, 1400).then(function (c) { download(c, 'shirt-' + side + '.png'); toast('Picture downloaded.'); })
       .catch(function () { toast('The picture did not work. Try again.'); });
   }
   function downloadPrint() {
@@ -404,7 +404,7 @@
     if (!sides.length) return toast('Add something to your shirt first.');
     sides.forEach(function (side, i) {
       setTimeout(function () {
-        renderSide(side, PRINT_PX).then(function (c) { download(c, 'mikes-print-file-' + side + '-' + c.width + 'x' + c.height + '.png'); });
+        renderSide(side, PRINT_PX).then(function (c) { download(c, 'print-file-' + side + '-' + c.width + 'x' + c.height + '.png'); });
       }, i * 700);
     });
     toast(sides.length > 1 ? 'Two print files on the way, front and back.' : 'Print file downloaded.');
@@ -731,12 +731,12 @@
     var name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       msg.className = 'form-msg err';
-      msg.textContent = !name ? 'Add your name so Mike knows who the order is for.' : 'That email does not look right. Check it and try again.';
+      msg.textContent = !name ? 'Add your name so we know who the order is for.' : 'That email does not look right. Check it and try again.';
       (name ? f.elements.email : f.elements.name).focus();
       return;
     }
     msg.className = 'form-msg ok';
-    msg.textContent = 'This is a demo, so nothing was sent and you were not charged. On the live site this is where your design, sizes and contact details go to Mike.';
+    msg.textContent = 'This is a demo, so nothing was sent and you were not charged. On the live site this is where your design, sizes and contact details go to the shop.';
     msg.focus();
   });
   $('#reset').addEventListener('click', function () {
@@ -772,5 +772,5 @@
   });
 
   /* For checks from the console. */
-  window.MikesDesigner = { canvas: canvas, state: function () { return state; }, renderSide: renderSide, mockup: mockup };
+  window.TeeDesigner = { canvas: canvas, state: function () { return state; }, renderSide: renderSide, mockup: mockup };
 })();

@@ -4,11 +4,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
-/* Mike's Print on Demand T-Shirts (/mikes-tees/): the price list is one file shared by the front page
+/* Print on Demand T-Shirts (/print-tees/): the price list is one file shared by the front page
    and the design app. These tests keep the sums right and the printed price table in step with it. */
 
 const ROOT = resolve(import.meta.dirname, '../../..');
-const SITE = resolve(ROOT, 'mikes-tees');
+const SITE = resolve(ROOT, 'print-tees');
 const cat = createRequire(import.meta.url)(resolve(SITE, 'assets/catalog.js'));
 
 test('one plain shirt costs the style price, with nothing off', () => {

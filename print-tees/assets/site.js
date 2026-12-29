@@ -1,7 +1,7 @@
 /* Front page: draws the shirts, fills the prices from the catalog, and runs the small interactions. */
 (function () {
   'use strict';
-  var Shirt = window.MikesShirt, Cat = window.MikesCatalog;
+  var Shirt = window.TeeShirt, Cat = window.TeeCatalog;
 
   /* The little "Free concept" pill, on every page of this mockup. */
   var tag = document.querySelector('[data-concept]');

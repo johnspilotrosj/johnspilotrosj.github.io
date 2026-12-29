@@ -1,4 +1,4 @@
-/* Mike's Print on Demand T-Shirts: the design app. Loads after site.css and reuses its colors and buttons. */
+/* Print on Demand T-Shirts: the design app. Loads after site.css and reuses its colors and buttons. */
 .app{background:var(--paper)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .btn-block{width:100%}

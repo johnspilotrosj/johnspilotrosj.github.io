@@ -72,5 +72,5 @@
     return out.join('');
   }
 
-  root.MikesShirt = { VIEW: VIEW, AREA: AREA, INK: INK, svg: svg, lum: lum, isDark: isDark };
+  root.TeeShirt = { VIEW: VIEW, AREA: AREA, INK: INK, svg: svg, lum: lum, isDark: isDark };
 })(typeof self !== 'undefined' ? self : this);

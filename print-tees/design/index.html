@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design your shirt | Print on Demand T-Shirts</title>
+  <meta name="description" content="Design your own t-shirt: add words, upload your art, pick a shirt color and sizes, and see the price as you go.">
+  <!-- Concept preview: remove this noindex line at launch so search engines can list the site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://spilo.xyz/print-tees/design/">
+  <meta name="theme-color" content="#F4EFE4">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <!-- The fonts you can put on a shirt. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Caveat:wght@700&family=Courier+Prime:wght@700&family=Lobster&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Righteous&display=swap">
+  <link rel="stylesheet" href="../assets/site.css?v=9">
+  <link rel="stylesheet" href="../assets/designer.css?v=9">
+</head>
+<body class="app">
+<a class="skip" href="#stage">Skip to the shirt</a>
+
+<header class="bar">
+  <a class="brand" href="../" aria-label="Print on Demand T-Shirts, back to the home page">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6 8 10 2 19l7 6 4-4v21h22V21l4 4 7-6-6-9-9-4c-1 4-4 6-7 6s-6-2-7-6Z" fill="#FF4A1C" stroke="#151412" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <span class="brand-text"><b>Print on Demand</b><small>Design app</small></span>
+  </a>
+  <div class="seg" role="group" aria-label="Side of the shirt">
+    <button type="button" data-side="front" aria-pressed="true">Front</button>
+    <button type="button" data-side="back" aria-pressed="false">Back<i class="seg-dot" data-back-dot hidden aria-label="has a design"></i></button>
+  </div>
+  <div class="bar-tools">
+    <button type="button" class="icon-btn" id="undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg></button>
+    <button type="button" class="icon-btn" id="redo" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5H9.500a5.500 5.500 0 0 0 0 11H13"/></svg></button>
+  </div>
+  <div class="bar-end">
+    <span class="bar-total"><small>Total</small><b id="bar-total">$0</b></span>
+    <button type="button" class="btn btn-red btn-sm" id="review">Review<span class="wide">order</span></button>
+  </div>
+</header>
+
+<main class="work">
+
+  <section class="stage-col" aria-label="Your shirt">
+    <div class="stage" id="stage">
+      <div class="stage-shirt" id="shirt"></div>
+      <div class="print-guide" id="guide" aria-hidden="true"><span>Print area &middot; 12 &times; 16 in</span></div>
+      <div class="center-line" id="centerline" hidden aria-hidden="true"></div>
+      <div class="stage-canvas"><canvas id="c" aria-label="Design canvas. Use the tools to add text and art to the shirt."></canvas></div>
+      <div class="stage-loading" id="loading">Getting the fonts ready&hellip;</div>
+    </div>
+    <div class="selbar" id="selbar" role="toolbar" aria-label="Selected item">
+      <button type="button" data-act="dup" disabled>Duplicate</button>
+      <button type="button" data-act="center" disabled>Center</button>
+      <button type="button" data-act="fwd" disabled>Forward</button>
+      <button type="button" data-act="back" disabled>Backward</button>
+      <button type="button" data-act="flip" disabled>Flip</button>
+      <button type="button" data-act="del" class="danger" disabled>Delete</button>
+    </div>
+    <p class="hint" id="hint">Tap anything on the shirt to move, resize or change it.</p>
+  </section>
+
+  <section class="tools" aria-label="Design tools">
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" id="t-shirt" aria-controls="p-shirt" aria-selected="true">Shirt</button>
+      <button type="button" role="tab" id="t-text" aria-controls="p-text" aria-selected="false">Text</button>
+      <button type="button" role="tab" id="t-art" aria-controls="p-art" aria-selected="false">Art</button>
+      <button type="button" role="tab" id="t-layouts" aria-controls="p-layouts" aria-selected="false">Layouts</button>
+    </div>
+
+    <div class="panel" id="p-shirt" role="tabpanel" aria-labelledby="t-shirt">
+      <h2 class="panel-h">Style</h2>
+      <div class="style-list" id="styles"></div>
+      <h2 class="panel-h">Color <span class="panel-note" id="color-name"></span></h2>
+      <div class="swatches swatches-app" id="colors" role="group" aria-label="Shirt color"></div>
+    </div>
+
+    <div class="panel" id="p-text" role="tabpanel" aria-labelledby="t-text" hidden>
+      <button type="button" class="btn btn-ink btn-block" id="add-text">+ Add text</button>
+      <div id="text-empty" class="empty">Add some text, or tap text that is already on the shirt to change it.</div>
+      <div id="text-edit" hidden>
+        <label class="field"><span>Words</span><textarea id="tx-words" rows="2" spellcheck="true"></textarea></label>
+        <h2 class="panel-h">Font</h2>
+        <div class="font-grid" id="fonts" role="group" aria-label="Font"></div>
+        <h2 class="panel-h">Color</h2>
+        <div class="swatches swatches-app" id="tx-colors" role="group" aria-label="Text color"></div>
+        <label class="field field-row"><span>Size</span><input type="range" id="tx-size" min="20" max="420" step="1"><output id="tx-size-out"></output></label>
+        <label class="field field-row"><span>Spacing</span><input type="range" id="tx-space" min="-50" max="600" step="10"><output id="tx-space-out"></output></label>
+        <label class="field field-row"><span>Outline</span><input type="range" id="tx-stroke" min="0" max="16" step="1"><output id="tx-stroke-out"></output></label>
+        <div id="tx-stroke-colors-wrap" hidden>
+          <h2 class="panel-h">Outline color</h2>
+          <div class="swatches swatches-app" id="tx-stroke-colors" role="group" aria-label="Outline color"></div>
+        </div>
+        <h2 class="panel-h">Line up</h2>
+        <div class="seg seg-wide" role="group" aria-label="Text alignment" id="tx-align">
+          <button type="button" data-align="left" aria-pressed="false">Left</button>
+          <button type="button" data-align="center" aria-pressed="true">Center</button>
+          <button type="button" data-align="right" aria-pressed="false">Right</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-art" role="tabpanel" aria-labelledby="t-art" hidden>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr-only">
+        <b>Upload your art</b>
+        <span>PNG, JPG, WebP or SVG. Tap here, or drag a file onto the shirt.</span>
+      </label>
+      <p class="warn" id="dpi-warn" hidden></p>
+      <div id="art-color" hidden>
+        <h2 class="panel-h">Shape color</h2>
+        <div class="swatches swatches-app" id="art-colors" role="group" aria-label="Shape color"></div>
+      </div>
+      <h2 class="panel-h">Shapes</h2>
+      <div class="art-grid" id="shapes"></div>
+    </div>
+
+    <div class="panel" id="p-layouts" role="tabpanel" aria-labelledby="t-layouts" hidden>
+      <p class="empty">Pick a starting point, then change the words. It replaces what is on this side of the shirt. Undo brings the old design back.</p>
+      <div class="layout-grid" id="layouts"></div>
+    </div>
+  </section>
+
+  <aside class="order" aria-label="Your order">
+    <h2 class="order-h">Your order</h2>
+    <p class="order-what" id="order-what"></p>
+    <div class="sizes" id="sizes"></div>
+    <dl class="sum" id="sum"></dl>
+    <p class="nudge" id="nudge" hidden></p>
+    <button type="button" class="btn btn-red btn-block" id="review2">Review order</button>
+    <div class="order-links">
+      <button type="button" class="link-btn" id="dl-mock">Download a picture</button>
+      <button type="button" class="link-btn" id="reset">Start over</button>
+    </div>
+    <p class="saved" id="saved" role="status">Your design saves in this browser on its own.</p>
+  </aside>
+
+</main>
+
+<dialog class="review" id="review-dialog" aria-labelledby="review-title">
+  <form method="dialog" class="review-x"><button aria-label="Close">&times;</button></form>
+  <h2 id="review-title">Review your order</h2>
+  <div class="review-grid">
+    <div class="review-shots" id="review-shots"></div>
+    <div>
+      <dl class="sum" id="review-sum"></dl>
+      <div class="review-dl">
+        <button type="button" class="btn btn-line btn-sm" id="dl-mock2">Download picture</button>
+        <button type="button" class="btn btn-line btn-sm" id="dl-print">Download print file</button>
+      </div>
+      <form id="order-form" class="order-form" novalidate>
+        <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="field"><span>Anything we should know? (optional)</span><textarea name="note" rows="2"></textarea></label>
+        <button type="submit" class="btn btn-red btn-block">Send my order request</button>
+        <p class="form-msg" id="order-msg" role="status" tabindex="-1"></p>
+        <p class="demo-note">Demo form: nothing is sent and nothing is charged.</p>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="app-foot">
+  <p class="concept-note"><strong>Free concept, no cost and no obligation.</strong> John Spilotros built this design app for Print on Demand T-Shirts. It works: you can design a shirt, save it and download it. The prices, shirt styles, colors and print size are <em>samples</em> to replace with yours. The order form is a demo, so it sends nothing and charges nothing.</p>
+</footer>
+
+<aside class="concept-tag" data-concept><span><b>Free concept</b><span class="ct-more"> for Print on Demand T-Shirts</span> &middot; change anything before you buy</span><button type="button" aria-label="Hide this note" data-concept-close>&times;</button></aside>
+
+<script src="../assets/fabric.min.js?v=9"></script>
+<script src="../assets/catalog.js?v=9"></script>
+<script src="../assets/shirt.js?v=9"></script>
+<script src="../assets/designer.js?v=9"></script>
+<script>
+  /* If any part of the app failed to download, say so instead of waiting forever. */
+  if (!window.TeeDesigner) {
+    var note = document.getElementById('loading');
+    note.textContent = 'The design app did not load. Refresh the page to try again.';
+    note.hidden = false;
+  }
+</script>
+<script defer src="/assets/mockup/contact.js"></script>
+</body>
+</html>

@@ -1,10 +1,10 @@
-/* Mike's Print on Demand T-Shirts: shirt styles, colors and prices.
+/* Print on Demand T-Shirts: shirt styles, colors and prices.
    One list for the whole site, so the price table on the front page and the live price in the
-   design app can never disagree. Every number here is a SAMPLE for Mike to replace with his own. */
+   design app can never disagree. Every number here is a SAMPLE for the shop to replace with its own. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  else root.MikesCatalog = api;
+  else root.TeeCatalog = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
