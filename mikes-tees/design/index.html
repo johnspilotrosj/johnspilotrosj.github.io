@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
   <!-- The fonts you can put on a shirt. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Caveat:wght@700&family=Courier+Prime:wght@700&family=Lobster&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Righteous&display=swap">
-  <link rel="stylesheet" href="../assets/site.css?v=7">
-  <link rel="stylesheet" href="../assets/designer.css?v=7">
+  <link rel="stylesheet" href="../assets/site.css?v=8">
+  <link rel="stylesheet" href="../assets/designer.css?v=8">
 </head>
 <body class="app">
 <a class="skip" href="#stage">Skip to the shirt</a>
@@ -169,10 +169,18 @@
 
 <aside class="concept-tag" data-concept><span><b>Free concept</b><span class="ct-more"> for Mike's T-Shirts</span> &middot; change anything before you buy</span><button type="button" aria-label="Hide this note" data-concept-close>&times;</button></aside>
 
-<script src="../assets/fabric.min.js?v=7"></script>
-<script src="../assets/catalog.js?v=7"></script>
-<script src="../assets/shirt.js?v=7"></script>
-<script src="../assets/designer.js?v=7"></script>
+<script src="../assets/fabric.min.js?v=8"></script>
+<script src="../assets/catalog.js?v=8"></script>
+<script src="../assets/shirt.js?v=8"></script>
+<script src="../assets/designer.js?v=8"></script>
+<script>
+  /* If any part of the app failed to download, say so instead of waiting forever. */
+  if (!window.MikesDesigner) {
+    var note = document.getElementById('loading');
+    note.textContent = 'The design app did not load. Refresh the page to try again.';
+    note.hidden = false;
+  }
+</script>
 <script defer src="/assets/mockup/contact.js"></script>
 </body>
 </html>
