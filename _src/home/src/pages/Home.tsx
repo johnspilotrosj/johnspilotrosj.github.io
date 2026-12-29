@@ -107,6 +107,8 @@ function Hero() {
    pricing row on the page (he picked "The 4 packages" and, for the add-ons list, "Keep it"). The
    older cards (No monthly fee, Monthly plan, Custom build) are gone; don't bring them back or add
    a second row beside this one.
+   2026-12-29: John had five add-ons removed (care for an existing site, photo and video day,
+   missed-call text-back, branding refresh, extra reels). Only the two below stay; don't re-add them.
    `ask` labels the inquiry John receives; `about` is how the contact heading names it. */
 export const TIERS = [
   {
@@ -141,12 +143,7 @@ export const TOP = {
 
 export const ADDONS = [
   { name: 'Site audit', price: '$99', note: 'Credited toward a build if you buy one.' },
-  { name: 'Care for a site you already have', price: '$75 a month', note: 'Hosting, fixes and updates.' },
-  { name: 'Photo and video day', price: '$300', note: 'One time.' },
-  { name: 'Missed-call text-back', price: '$75 a month', note: "A text goes to the caller when you can't pick up." },
   { name: 'Google Ads management', price: '$250 a month', note: 'Plus your ad spend.' },
-  { name: 'Branding refresh', price: '$300', note: 'Logo, cards and signage design.' },
-  { name: 'Extra reels', price: '$100 each', note: '' },
 ];
 
 const ABOUT: Record<string, string> = { 'Get Found': 'Get Found', 'Website Plus': 'Website Plus', 'Full Presence': 'Full Presence', 'Add-ons': 'an add-on' };

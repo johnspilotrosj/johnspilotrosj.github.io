@@ -1,0 +1,1 @@
+import{n,o as t}from"./Droop-DahPWlx6.js";import{n as e}from"./Legal-BFlLnhV9.js";var r=t();n(r.jsx(e,{}));

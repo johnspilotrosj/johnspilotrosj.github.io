@@ -110,7 +110,7 @@ export default function Pay() {
             </Reveal>
           )}
           {mode !== 'off' && <Reveal><p className="mt-6 text-[15px] text-mute">Payments are handled by Stripe. I never see or store your card number.</p></Reveal>}
-          <Reveal><p className="mt-6 text-[15px] text-mute">Add-ons (a site audit, a photo and video day, extra reels and the rest) are paid through a link I email you when you order one.</p></Reveal>
+          <Reveal><p className="mt-6 text-[15px] text-mute">Add-ons (a site audit or Google Ads management) are paid through a link I email you when you order one.</p></Reveal>
           <Reveal><p className="mt-6 text-[15px] text-mute">Chose no monthly fee? There's nothing to pay here after the build. Changes are billed one at a time. Questions? <a className="text-chalk underline decoration-violet decoration-2 underline-offset-4" href="/#contact">Send me a note</a>.</p></Reveal>
         </div>
       </main>
