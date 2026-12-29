@@ -30,3 +30,8 @@ export function sitePages(s: Site): SitePage[] {
 export function pageUrl(s: Site, p: SitePage): string {
   return s.href + p.path;
 }
+
+/** Where a business is, for the line under its name: "Grangeville, Idaho", or the town alone when the site names no state. */
+export function placeOf(s: Site): string {
+  return s.state === '' ? s.town : `${s.town}, ${s.state ?? 'Idaho'}`;
+}

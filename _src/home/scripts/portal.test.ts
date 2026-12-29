@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { matchSites, pageUrl, sitePages, slugFromHash, statusLine } from '../src/portal.ts';
+import { matchSites, pageUrl, placeOf, sitePages, slugFromHash, statusLine } from '../src/portal.ts';
 import { SITES, type Site } from '../src/sites.ts';
 
 const ROOT = resolve(import.meta.dirname, '../../..'); // the built site (repo root)
@@ -48,4 +48,11 @@ test('every listed page exists on the site (and every #section is on its page)',
       if (hash) assert.ok(readFileSync(file, 'utf8').includes(`id="${hash}"`), `${s.slug}: no #${hash} on the page`);
     }
   }
+});
+
+test('the place line says Idaho unless the site names another state or none', () => {
+  const tt = SITES.find((s) => s.slug === 'triangle-tavern')!;
+  assert.equal(placeOf(tt), 'Grangeville, Idaho');
+  assert.equal(placeOf({ ...tt, town: 'Dillon', state: 'Montana' }), 'Dillon, Montana');
+  assert.equal(placeOf({ ...tt, town: 'Online shop', state: '' }), 'Online shop');
 });

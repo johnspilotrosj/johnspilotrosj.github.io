@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITES, type Site, type SitePage } from '../sites';
-import { matchSites, pageUrl, sitePages, slugFromHash, statusLine } from '../portal';
+import { matchSites, pageUrl, placeOf, sitePages, slugFromHash, statusLine } from '../portal';
 import Droop from '../ui/Droop';
 
 const changeHref = (s: Site) => `/?business=${encodeURIComponent(s.name)}#contact`;
@@ -43,7 +43,7 @@ function StageHead({ s, page, onPage }: { s: Site; page: SitePage; onPage: (p: S
         <div>
           <div className="flex items-center gap-3"><Chip s={s} /><span className="text-[14px] p-mute">{statusLine(s)}</span></div>
           <h2 className="mt-3 text-[clamp(2rem,3.4vw,2.9rem)] font-[760] leading-[1.05] tracking-[-0.02em]">{s.name}</h2>
-          <p className="mt-2 text-[16px] p-mute">{s.kind} · {s.town}, Idaho</p>
+          <p className="mt-2 text-[16px] p-mute">{s.kind} · {placeOf(s)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <a href={openHref(s, page)} className="p-btn p-btn-main">{isHome ? 'Open your site' : `Open ${page.label}`} <span aria-hidden="true">↗</span></a>
