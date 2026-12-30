@@ -16,25 +16,51 @@ test('one plain shirt costs the style price, with nothing off', () => {
   assert.equal(r.qty, 1);
   assert.equal(r.total, 2200);
   assert.equal(r.pct, 0);
-  assert.deepEqual(r.next, { min: 6, pct: 10 });
+  assert.deepEqual(r.next, { min: 6, pct: 5 });
 });
 
 test('quantity breaks count every shirt in the order, whatever the size', () => {
   assert.equal(cat.calc({ style: 'classic', sizes: { S: 2, M: 3 } }).pct, 0);
-  assert.equal(cat.calc({ style: 'classic', sizes: { S: 3, M: 3 } }).pct, 10);
-  assert.equal(cat.calc({ style: 'classic', sizes: { M: 12 } }).total, 22440); // 12 x $22 less 15%
-  assert.equal(cat.calc({ style: 'classic', sizes: { L: 24 } }).pct, 20);
+  assert.equal(cat.calc({ style: 'classic', sizes: { S: 3, M: 3 } }).pct, 5);
+  assert.equal(cat.calc({ style: 'classic', sizes: { M: 12 } }).total, 23760); // 12 x $22 less 10%
+  assert.equal(cat.calc({ style: 'classic', sizes: { L: 24 } }).pct, 15);
   const top = cat.calc({ style: 'classic', sizes: { L: 50 } });
-  assert.equal(top.pct, 25);
+  assert.equal(top.pct, 20);
   assert.equal(top.next, null);
 });
 
 test('a back print and the two biggest sizes add their own amounts per shirt', () => {
-  const r = cat.calc({ style: 'long', sizes: { M: 1, '2XL': 5 }, back: true });
-  assert.deepEqual(r.lines.map((l: { each: number }) => l.each), [3600, 3800]);
-  assert.equal(r.subtotal, 22600);
-  assert.equal(r.discount, 2260);
-  assert.equal(r.total, 20340);
+  const r = cat.calc({ style: 'long', sizes: { M: 1, '2XL': 5, '3XL': 1 }, back: true });
+  assert.deepEqual(r.lines.map((l: { each: number }) => l.each), [3800, 4000, 4200]);
+  assert.equal(r.subtotal, 28000);
+  assert.equal(r.discount, 1400);
+  assert.equal(r.total, 26600);
+});
+
+test('shipping is one price for the first shirt and a smaller one for each shirt after it', () => {
+  assert.equal(cat.ship(0), 0);
+  assert.equal(cat.ship(1), 495);
+  assert.equal(cat.ship(3), 935);
+  const r = cat.calc({ style: 'classic', sizes: { M: 2 } });
+  assert.equal(r.shipping, 715);
+  assert.equal(r.due, r.total + r.shipping);
+  assert.equal(cat.calc({ style: 'classic', sizes: {} }).due, 0);
+});
+
+test('every style has its own colors, and a color it lacks becomes the closest one it has', () => {
+  for (const st of cat.STYLES) {
+    assert.ok(st.blank && st.colors.length >= 8, `${st.name} needs a shirt model and colors`);
+    const hexes = st.colors.map((c: { hex: string }) => c.hex.toLowerCase());
+    assert.equal(new Set(hexes).size, hexes.length, `${st.name} repeats a color`);
+    for (const c of st.colors) {
+      assert.match(c.hex, /^#[0-9A-F]{6}$/i);
+      assert.equal(cat.nearestColor(st.id, c.hex), c);
+      assert.equal(cat.colorName(c.hex, st.id), c.name);
+    }
+  }
+  assert.equal(cat.nearestColor('long', '#212642').name, 'Navy'); // the classic tee's navy
+  assert.equal(cat.nearestColor('heavy', '#FDBFC7').name, 'Blossom'); // the classic tee's pink
+  assert.equal(cat.nearestColor('classic', 'not a color').name, 'White');
 });
 
 test('odd input never produces a price', () => {
@@ -45,6 +71,7 @@ test('odd input never produces a price', () => {
     const r = cat.calc({ style: 'heavy', sizes: { S: n, '3XL': 1 }, back: true });
     assert.ok(Number.isInteger(r.total) && r.total > 0, `whole cents for ${n}`);
     assert.equal(r.total, r.subtotal - r.discount);
+    assert.equal(r.due, r.total + cat.ship(n + 1));
   }
 });
 
@@ -63,7 +90,15 @@ test('the price table in the page matches the catalog', () => {
   }
   assert.ok(html.includes(`<b data-back>${cat.money(cat.BACK_PRINT_CENTS)}</b>`));
   assert.ok(html.includes(`<b data-big>${cat.money(cat.BIG_SIZE_CENTS['2XL'])}</b>`));
-  assert.ok(html.includes(`${cat.COLORS.length} colors`), 'the color count on the page is out of date');
+  assert.ok(html.includes(`<b data-big3>${cat.money(cat.BIG_SIZE_CENTS['3XL'])}</b>`));
+  assert.ok(html.includes(`<b data-ship-first>${cat.money(cat.SHIP_FIRST_CENTS)}</b>`));
+  assert.ok(html.includes(`<b data-ship-extra>${cat.money(cat.SHIP_EXTRA_CENTS)}</b>`));
+  for (const st of cat.STYLES) {
+    assert.ok(html.includes(`<span data-blank>${st.blank}</span> &middot; <span data-count>${st.colors.length} colors</span>`), `${st.name} card is out of date`);
+    assert.ok(html.includes(`<p>${st.blurb}</p>`), `${st.name} description is out of date`);
+  }
+  const twelve = cat.calc({ style: 'classic', sizes: { M: 12 } });
+  assert.ok(html.includes(`<b data-app-price>${cat.money(twelve.total)}</b><em data-app-off>${twelve.pct}% off</em>`));
 });
 
 test('the design app has everything it loads, and says the order form is a demo', () => {

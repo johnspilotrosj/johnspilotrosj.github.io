@@ -61,10 +61,10 @@
   var heroBox = document.querySelector('[data-hero-shirt]');
   var heroSw = document.querySelector('[data-hero-swatches]');
   var heroName = document.querySelector('[data-hero-color]');
-  var heroColors = ['#1F2A44', '#FFFFFF', '#1B1B1B', '#C8202F', '#1F4D36', '#F26B21', '#9CC9E8', '#F2A7BE'];
+  var heroColors = ['#212642', '#FFFFFF', '#1B1B1B', '#D0071E', '#223E25', '#FF6F32', '#C7D7EF', '#FDBFC7'];
   function paintHero(hex) {
-    heroBox.innerHTML = Shirt.svg({ color: hex, art: heroArt(hex), label: 'A ' + Cat.colorName(hex).toLowerCase() + ' t-shirt with a sample print that says Your idea goes here' });
-    heroName.textContent = Cat.colorName(hex);
+    heroBox.innerHTML = Shirt.svg({ color: hex, art: heroArt(hex), label: 'A ' + Cat.colorName(hex, 'classic').toLowerCase() + ' t-shirt with a sample print that says Your idea goes here' });
+    heroName.textContent = Cat.colorName(hex, 'classic');
     heroSw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.hex === hex)); });
   }
   if (heroBox && heroSw) {
@@ -74,8 +74,8 @@
       b.className = 'swatch';
       b.style.background = hex;
       b.dataset.hex = hex;
-      b.title = Cat.colorName(hex);
-      b.setAttribute('aria-label', Cat.colorName(hex));
+      b.title = Cat.colorName(hex, 'classic');
+      b.setAttribute('aria-label', Cat.colorName(hex, 'classic'));
       b.addEventListener('click', function () { paintHero(hex); });
       heroSw.appendChild(b);
     });
@@ -84,29 +84,35 @@
 
   /* App preview. */
   var appBox = document.querySelector('[data-app-shirt]');
-  if (appBox) appBox.innerHTML = Shirt.svg({ color: '#1F4D36', art: teamArt('#1F4D36') });
+  if (appBox) appBox.innerHTML = Shirt.svg({ color: '#223E25', art: teamArt('#223E25') });
   var appPrice = document.querySelector('[data-app-price]');
-  if (appPrice) appPrice.textContent = Cat.money(Cat.calc({ style: 'classic', sizes: { M: 12 } }).total);
+  var appOrder = Cat.calc({ style: 'classic', sizes: { M: 12 } });
+  if (appPrice) appPrice.textContent = Cat.money(appOrder.total);
+  var appOff = document.querySelector('[data-app-off]');
+  if (appOff) appOff.textContent = appOrder.pct + '% off';
 
   /* Style cards. */
-  var cardColors = { classic: '#F2C230', heavy: '#1B1B1B', long: '#2447B8' };
+  var cardColors = { classic: '#FFD667', heavy: '#DB642F', long: '#1652AC' };
   document.querySelectorAll('[data-style]').forEach(function (card) {
     var st = Cat.style(card.dataset.style);
     var art = card.querySelector('[data-style-art]');
     if (art) art.innerHTML = Shirt.svg({ shape: st.shape, color: cardColors[st.id], label: st.name });
     var from = card.querySelector('[data-from]');
     if (from) from.textContent = Cat.money(Cat.unitAt(st.id, 1));
-  });
-
-  var all = document.querySelector('[data-all-colors]');
-  if (all) Cat.COLORS.forEach(function (c) {
-    var s = document.createElement('span');
-    s.className = 'swatch';
-    s.style.background = c.hex;
-    s.title = c.name;
-    s.setAttribute('role', 'img');
-    s.setAttribute('aria-label', c.name);
-    all.appendChild(s);
+    var blank = card.querySelector('[data-blank]');
+    if (blank) blank.textContent = st.blank;
+    var count = card.querySelector('[data-count]');
+    if (count) count.textContent = st.colors.length + ' colors';
+    var row = card.querySelector('[data-style-colors]');
+    if (row) st.colors.forEach(function (c) {
+      var s = document.createElement('span');
+      s.className = 'swatch';
+      s.style.background = c.hex;
+      s.title = c.name;
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', c.name);
+      row.appendChild(s);
+    });
   });
 
   /* Price table, straight from the catalog. */
@@ -121,4 +127,10 @@
   if (back) back.textContent = Cat.money(Cat.BACK_PRINT_CENTS);
   var big = document.querySelector('[data-big]');
   if (big) big.textContent = Cat.money(Cat.BIG_SIZE_CENTS['2XL']);
+  var big3 = document.querySelector('[data-big3]');
+  if (big3) big3.textContent = Cat.money(Cat.BIG_SIZE_CENTS['3XL']);
+  var shipFirst = document.querySelector('[data-ship-first]');
+  if (shipFirst) shipFirst.textContent = Cat.money(Cat.SHIP_FIRST_CENTS);
+  var shipExtra = document.querySelector('[data-ship-extra]');
+  if (shipExtra) shipExtra.textContent = Cat.money(Cat.SHIP_EXTRA_CENTS);
 })();

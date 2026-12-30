@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=9">
+  <link rel="stylesheet" href="assets/site.css?v=11">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -126,7 +126,7 @@
         <div class="appshot-body">
           <div class="appshot-tools" aria-hidden="true"><span class="on">Shirt</span><span>Text</span><span>Art</span><span>Layouts</span></div>
           <div class="appshot-stage" data-app-shirt></div>
-          <div class="appshot-price" aria-hidden="true"><small>12 shirts</small><b data-app-price>$224.40</b><em>15% off</em></div>
+          <div class="appshot-price" aria-hidden="true"><small>12 shirts</small><b data-app-price>$237.60</b><em data-app-off>10% off</em></div>
         </div>
       </a>
     </div>
@@ -135,30 +135,32 @@
   <section class="section" id="shirts">
     <div class="wrap">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The shirts</p>
-      <h2>Three styles, 14 colors, sizes S to 3XL</h2>
+      <h2>Three styles, every color in sizes S to 3XL</h2>
       <div class="styles" data-styles>
         <article class="style-card" data-reveal data-style="classic">
           <div class="style-art" data-style-art></div>
           <h3>Classic tee</h3>
           <p>The everyday shirt. Soft, light and easy to wear.</p>
+          <p class="style-blank"><span data-blank>Bella+Canvas 3001</span> &middot; <span data-count>14 colors</span></p>
+          <div class="swatches swatches-static style-colors" data-style-colors></div>
           <p class="style-price"><b data-from="classic">$22</b> a shirt, less when you order 6 or more</p>
         </article>
         <article class="style-card" data-reveal data-style="heavy">
           <div class="style-art" data-style-art></div>
           <h3>Heavyweight tee</h3>
-          <p>Thicker fabric with a boxier fit that holds its shape.</p>
+          <p>Thicker fabric with a boxier fit and a soft, washed look.</p>
+          <p class="style-blank"><span data-blank>Comfort Colors 1717</span> &middot; <span data-count>14 colors</span></p>
+          <div class="swatches swatches-static style-colors" data-style-colors></div>
           <p class="style-price"><b data-from="heavy">$27</b> a shirt, less when you order 6 or more</p>
         </article>
         <article class="style-card" data-reveal data-style="long">
           <div class="style-art" data-style-art></div>
           <h3>Long sleeve tee</h3>
-          <p>The classic tee with full sleeves for cooler days.</p>
+          <p>A sturdy cotton tee with full sleeves for cooler days.</p>
+          <p class="style-blank"><span data-blank>Gildan 2400</span> &middot; <span data-count>12 colors</span></p>
+          <div class="swatches swatches-static style-colors" data-style-colors></div>
           <p class="style-price"><b data-from="long">$30</b> a shirt, less when you order 6 or more</p>
         </article>
-      </div>
-      <div class="colors-row" data-reveal>
-        <span class="colors-label">All 14 colors</span>
-        <div class="swatches swatches-static" data-all-colors></div>
       </div>
     </div>
   </section>
@@ -174,15 +176,16 @@
             <tr><th scope="col">Shirts in your order</th><th scope="col">1 to 5</th><th scope="col">6 to 11</th><th scope="col">12 to 23</th><th scope="col">24 to 49</th><th scope="col">50 or more</th></tr>
           </thead>
           <tbody data-price-rows>
-            <tr><th scope="row">Classic tee</th><td>$22</td><td>$19.80</td><td>$18.70</td><td>$17.60</td><td>$16.50</td></tr>
-            <tr><th scope="row">Heavyweight tee</th><td>$27</td><td>$24.30</td><td>$22.95</td><td>$21.60</td><td>$20.25</td></tr>
-            <tr><th scope="row">Long sleeve tee</th><td>$30</td><td>$27</td><td>$25.50</td><td>$24</td><td>$22.50</td></tr>
+            <tr><th scope="row">Classic tee</th><td>$22</td><td>$20.90</td><td>$19.80</td><td>$18.70</td><td>$17.60</td></tr>
+            <tr><th scope="row">Heavyweight tee</th><td>$27</td><td>$25.65</td><td>$24.30</td><td>$22.95</td><td>$21.60</td></tr>
+            <tr><th scope="row">Long sleeve tee</th><td>$30</td><td>$28.50</td><td>$27</td><td>$25.50</td><td>$24</td></tr>
           </tbody>
         </table>
       </div>
       <ul class="price-notes">
-        <li>A print on the back adds <b data-back>$6</b> a shirt.</li>
-        <li>Sizes 2XL and 3XL add <b data-big>$2</b> a shirt.</li>
+        <li>A print on the back adds <b data-back>$8</b> a shirt.</li>
+        <li>Size 2XL adds <b data-big>$2</b> a shirt and 3XL adds <b data-big3>$4</b>.</li>
+        <li>Shipping in the United States is <b data-ship-first>$4.95</b> for the first shirt and <b data-ship-extra>$2.20</b> for each one after it.</li>
         <li>Mix sizes however you like. The discount counts every shirt in the order.</li>
       </ul>
     </div>
@@ -207,10 +210,11 @@
       <div class="faq">
         <details data-reveal><summary>Is there a minimum order?</summary><p>No. Order one shirt if that is all you need. The price per shirt drops once you reach 6, 12, 24 and 50.</p></details>
         <details data-reveal><summary>What can I upload?</summary><p>A PNG, JPG, WebP or SVG file. A PNG with a see-through background works best for logos. The app tells you if a picture is too small to print sharp at the size you made it.</p></details>
-        <details data-reveal><summary>Can I print on the back too?</summary><p>Yes. Switch to Back in the design app and design it the same way. A back print adds $6 a shirt.</p></details>
+        <details data-reveal><summary>Can I print on the back too?</summary><p>Yes. Switch to Back in the design app and design it the same way. A back print adds $8 a shirt.</p></details>
         <details data-reveal><summary>Do I need an account?</summary><p>No. Your design saves in your browser on its own, so you can close the tab and pick it up later on the same device.</p></details>
         <details data-reveal><summary>Can I see it before I order?</summary><p>Yes. The app shows your design on the shirt the whole time, and you can download a picture of it to share with your group before anyone pays.</p></details>
         <details data-reveal><summary>Can I mix sizes in one order?</summary><p>Yes. Pick how many you want of each size from S to 3XL. Every shirt counts toward the quantity discount.</p></details>
+        <details data-reveal><summary>How much is shipping?</summary><p>Inside the United States it is $4.95 for the first shirt and $2.20 for each one after it. The design app adds it to your total as you build your order.</p></details>
       </div>
     </div>
   </section>
@@ -240,16 +244,16 @@
         <a href="design/">Open the design app</a>
       </div>
     </div>
-    <p class="concept-note"><strong>Free concept, no cost and no obligation.</strong> John Spilotros built this mockup for Print on Demand T-Shirts. The design app is real: you can design a shirt, save it and download it. The prices, shirt styles, colors and print size are <em>samples</em> to replace with yours. The order form is a demo, so it sends nothing and charges nothing. You can ask for any changes before you decide whether to buy.</p>
+    <p class="concept-note"><strong>Free concept, no cost and no obligation.</strong> John Spilotros built this mockup for Print on Demand T-Shirts. The design app is real: you can design a shirt, save it and download it. The shirt styles, colors and print size follow a real print supplier's catalog. The prices are <em>samples</em> to replace with yours. The order form is a demo, so it sends nothing and charges nothing. You can ask for any changes before you decide whether to buy.</p>
     <div class="footer-bottom"><span>&copy; 2026 Print on Demand T-Shirts</span><span>Concept site by John Spilotros &middot; not the live website</span></div>
   </div>
 </footer>
 
 <aside class="concept-tag" data-concept><span><b>Free concept</b><span class="ct-more"> for Print on Demand T-Shirts</span> &middot; change anything before you buy</span><button type="button" aria-label="Hide this note" data-concept-close>&times;</button></aside>
 
-<script src="assets/catalog.js?v=9"></script>
-<script src="assets/shirt.js?v=9"></script>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/catalog.js?v=11"></script>
+<script src="assets/shirt.js?v=11"></script>
+<script src="assets/site.js?v=11"></script>
 <script src="/assets/mockup/contact.js" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
 
   /* ---------- state ---------- */
   function fresh() {
-    return { v: 1, style: 'classic', color: '#1F2A44', side: 'front', designs: { front: null, back: null }, sizes: { S: 0, M: 1, L: 0, XL: 0, '2XL': 0, '3XL': 0 }, started: false };
+    return { v: 1, style: 'classic', color: '#212642', side: 'front', designs: { front: null, back: null }, sizes: { S: 0, M: 1, L: 0, XL: 0, '2XL': 0, '3XL': 0 }, started: false };
   }
   function load() {
     try {
@@ -72,6 +72,9 @@
     return null;
   }
   var state = load() || fresh();
+  /* A saved shirt keeps its color only if that style still comes in it; otherwise it takes the closest one. */
+  state.style = Cat.style(state.style).id;
+  state.color = Cat.nearestColor(state.style, state.color).hex;
   var saveFailed = false;
   function save() {
     try {
@@ -456,15 +459,29 @@
   function isText(o) { return !!o && o.kind === 'text'; }
 
   /* ---------- panels ---------- */
-  var markShirt = swatches($('#colors'), Cat.COLORS, function (hex) {
-    state.color = hex;
-    drawShirt(); drawLayoutThumbs(); save(); refreshAll();
-  });
+  /* Each style comes in its own colors, so the color row is redrawn when the style changes. */
+  var markShirt = function () {};
+  function drawColors() {
+    $('#colors').innerHTML = '';
+    markShirt = swatches($('#colors'), Cat.style(state.style).colors, function (hex) {
+      state.color = hex;
+      drawShirt(); drawLayoutThumbs(); save(); refreshAll();
+    });
+  }
+  drawColors();
   Cat.STYLES.forEach(function (st) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'style-opt'; b.dataset.id = st.id;
-    b.innerHTML = '<b>' + st.name + '</b><i>' + Cat.money(st.cents) + '</i><small>' + st.blurb + '</small>';
-    b.addEventListener('click', function () { state.style = st.id; drawShirt(); save(); refreshAll(); });
+    b.innerHTML = '<b>' + st.name + '</b><i>' + Cat.money(st.cents) + '</i><small>' + st.blurb + ' ' + st.blank + ', ' + st.colors.length + ' colors.</small>';
+    b.addEventListener('click', function () {
+      if (state.style === st.id) return;
+      var before = Cat.colorName(state.color, state.style);
+      state.style = st.id;
+      state.color = Cat.nearestColor(st.id, state.color).hex;
+      var after = Cat.colorName(state.color, st.id);
+      drawColors(); drawShirt(); drawLayoutThumbs(); save(); refreshAll();
+      if (after !== before) toast(st.name + ' does not come in ' + before + ', so it is now ' + after + '.');
+    });
     $('#styles').appendChild(b);
   });
 
@@ -669,13 +686,14 @@
     if (!r.qty) return '<dt>Pick at least one size.</dt><dd></dd>';
     var h = r.lines.map(function (l) { return '<dt>' + l.qty + ' &times; ' + l.size + ' at ' + Cat.money(l.each) + '</dt><dd>' + Cat.money(l.cents) + '</dd>'; }).join('');
     if (r.pct) h += '<dt class="off">' + r.pct + '% off for ' + r.qty + ' shirts</dt><dd class="off">' + Cat.money(-r.discount) + '</dd>';
-    h += '<dt class="tot">Total</dt><dd class="tot">' + Cat.money(r.total) + '</dd>';
+    h += '<dt>Shipping in the US</dt><dd>' + Cat.money(r.shipping) + '</dd>';
+    h += '<dt class="tot">Total</dt><dd class="tot">' + Cat.money(r.due) + '</dd>';
     return h;
   }
   function refreshAll() {
     var r = price(), st = Cat.style(state.style), h = hist[state.side];
-    $('#bar-total').textContent = Cat.money(r.total);
-    $('#order-what').textContent = st.name + ' \u00b7 ' + Cat.colorName(state.color) + ' \u00b7 ' + printLabel() + (r.back ? ' (+' + Cat.money(Cat.BACK_PRINT_CENTS) + ' a shirt)' : '');
+    $('#bar-total').textContent = Cat.money(r.due);
+    $('#order-what').textContent = st.name + ' \u00b7 ' + Cat.colorName(state.color, state.style) + ' \u00b7 ' + printLabel() + (r.back ? ' (+' + Cat.money(Cat.BACK_PRINT_CENTS) + ' a shirt)' : '');
     $('#sum').innerHTML = sumRows(r);
     var n = $('#nudge');
     n.hidden = !(r.qty && r.next);
@@ -687,7 +705,7 @@
     });
     $$('#styles .style-opt').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === state.style)); });
     markShirt(state.color);
-    $('#color-name').textContent = Cat.colorName(state.color);
+    $('#color-name').textContent = Cat.colorName(state.color, state.style);
     $$('[data-side]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.side === state.side)); });
     $('[data-back-dot]').hidden = !hasArt('back');
     $('#undo').disabled = h.i <= 0;
@@ -710,7 +728,7 @@
       fig.appendChild(img); fig.appendChild(cap); shots.appendChild(fig);
       mockup(side, 900).then(function (c) { img.src = c.toDataURL('image/jpeg', 0.9); });
     });
-    $('#review-sum').innerHTML = '<dt>Shirt</dt><dd>' + r.style.name + '</dd><dt>Color</dt><dd>' + Cat.colorName(state.color) + '</dd><dt>Print</dt><dd>' + printLabel() + '</dd>' + sumRows(r);
+    $('#review-sum').innerHTML = '<dt>Shirt</dt><dd>' + r.style.name + ' (' + r.style.blank + ')</dd><dt>Color</dt><dd>' + Cat.colorName(state.color, state.style) + '</dd><dt>Print</dt><dd>' + printLabel() + '</dd>' + sumRows(r);
     var msg = $('#order-msg');
     msg.textContent = ''; msg.className = 'form-msg';
     var dlg = $('#review-dialog');
